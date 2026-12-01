@@ -11,6 +11,8 @@ module Elevenlabs
 
           field :limit, -> { Integer }, optional: true, nullable: true
 
+          field :page, -> { Integer }, optional: true, nullable: true
+
           field :include_commit_status, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
         end
       end

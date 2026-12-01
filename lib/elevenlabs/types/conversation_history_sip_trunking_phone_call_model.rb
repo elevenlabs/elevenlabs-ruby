@@ -11,6 +11,7 @@ module Elevenlabs
       field :type, -> { ::Elevenlabs::Types::ConversationHistorySipTrunkingPhoneCallModelType }, optional: false, nullable: false
       field :call_id, -> { String }, optional: true, nullable: true
       field :call_sid, -> { String }, optional: false, nullable: false
+      field :conference_transfer_sip_call_id, -> { String }, optional: true, nullable: true
       field :sip_header_dynamic_variables, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
       def self.load(str)

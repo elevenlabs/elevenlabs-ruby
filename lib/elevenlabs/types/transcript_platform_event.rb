@@ -7,6 +7,7 @@ module Elevenlabs
 
       USER_TURN_TIMEOUT = :user_turn_timeout
       SKIP_TURN_WAIT_ELAPSED = :skip_turn_wait_elapsed
+      TURN_STOPPED = :turn_stopped
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

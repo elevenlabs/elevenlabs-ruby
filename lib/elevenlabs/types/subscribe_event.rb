@@ -8,6 +8,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::ConversationInitiationMetadata }
       member -> { ::Elevenlabs::Types::AgentResponseComplete }
       member -> { ::Elevenlabs::Types::ContextUsage }
+      member -> { ::Elevenlabs::Types::AgentSpeaker }
       member -> { ::Elevenlabs::Types::McpToolCall }
       member -> { ::Elevenlabs::Types::ClientError }
       member -> { ::Elevenlabs::Types::GuardrailTriggered }

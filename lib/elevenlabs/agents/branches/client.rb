@@ -16,6 +16,7 @@ module Elevenlabs
           query_params = {}
           query_params['include_archived'] = params[:include_archived] if params.key?(:include_archived)
           query_params['limit'] = params[:limit] if params.key?(:limit)
+          query_params['page'] = params[:page] if params.key?(:page)
           query_params['include_commit_status'] = params[:include_commit_status] if params.key?(:include_commit_status)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],

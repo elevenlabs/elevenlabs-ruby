@@ -28,6 +28,7 @@ module Elevenlabs
       DTMF_REQUEST = :dtmf_request
       AGENT_RESPONSE_COMPLETE = :agent_response_complete
       CONTEXT_USAGE = :context_usage
+      AGENT_SPEAKER = :agent_speaker
       INTERNAL_TURN_PROBABILITY = :internal_turn_probability
       INTERNAL_TENTATIVE_AGENT_RESPONSE = :internal_tentative_agent_response
 

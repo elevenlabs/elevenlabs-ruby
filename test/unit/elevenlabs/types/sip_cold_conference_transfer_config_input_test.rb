@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class SipColdConferenceTransferConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'type' => 'sip_cold_conference_transfer' }
+    wire = { 'custom_sip_headers' => [{ 'type' => 'static', 'key' => 'test-value', 'value' => 'test-value' }], 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'type' => 'sip_cold_conference_transfer' }
 
     instance = ::Elevenlabs::Types::SipColdConferenceTransferConfigInput.new(wire)
 

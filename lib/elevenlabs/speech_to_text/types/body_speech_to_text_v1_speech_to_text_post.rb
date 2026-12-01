@@ -31,6 +31,7 @@ module Elevenlabs
         field :no_verbatim, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         field :use_speaker_library, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         field :detect_speaker_roles, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+        field :infer_speaker_names, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         field :entity_redaction, -> { ::Elevenlabs::SpeechToText::Types::BodySpeechToTextV1SpeechToTextPostEntityRedaction }, optional: true, nullable: true
         field :entity_redaction_mode, -> { String }, optional: true, nullable: false
         field :keyterms, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false

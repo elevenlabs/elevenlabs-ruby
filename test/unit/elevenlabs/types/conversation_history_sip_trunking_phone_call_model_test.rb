@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConversationHistorySipTrunkingPhoneCallModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'direction' => 'inbound', 'phone_number_id' => 'test-value', 'agent_number' => 'test-value', 'external_number' => 'test-value', 'call_result' => 'answered', 'type' => 'sip_trunking', 'call_id' => 'test-value', 'call_sid' => 'test-value', 'sip_header_dynamic_variables' => { 'key' => 'test-value' } }
+    wire = { 'direction' => 'inbound', 'phone_number_id' => 'test-value', 'agent_number' => 'test-value', 'external_number' => 'test-value', 'call_result' => 'answered', 'type' => 'sip_trunking', 'call_id' => 'test-value', 'call_sid' => 'test-value', 'conference_transfer_sip_call_id' => 'test-value', 'sip_header_dynamic_variables' => { 'key' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::ConversationHistorySipTrunkingPhoneCallModel.new(wire)
 

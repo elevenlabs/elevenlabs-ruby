@@ -5,6 +5,7 @@ module Elevenlabs
     module CampaignStatus
       extend ::Elevenlabs::Internal::Types::Enum
 
+      DRAFT = :draft
       ACTIVE = :active
       PAUSED = :paused
       STOPPING = :stopping

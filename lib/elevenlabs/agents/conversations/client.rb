@@ -361,6 +361,31 @@ module Elevenlabs
           end
         end
 
+        # Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+        def stop_turn(request_options: {}, **params)
+          params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          request_body = ::Elevenlabs::Types::StopConversationTurnRequest.new(params.except(:conversation_id))
+          request_body.validate! if request_body.respond_to?(:validate!)
+          request = ::Elevenlabs::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'POST',
+            path: "v1/convai/conversations/#{URI.encode_uri_component(params[:conversation_id].to_s)}/stop",
+            body: request_body.to_h,
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ConversationTurn.load(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+
         # Stream the events of a turn as server-sent events. Send `Last-Event-ID` to resume after an event. The server keeps events for about an hour. This endpoint is in alpha and may change.
         def stream_turn_events(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)

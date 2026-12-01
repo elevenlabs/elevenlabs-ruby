@@ -13,6 +13,7 @@ module Elevenlabs
         [::Elevenlabs::Types::ConversationInitiationMetadata, { 'type' => 'conversation_initiation_metadata' }, ['conversation_initiation_metadata_event']],
         [::Elevenlabs::Types::AgentResponseComplete, { 'type' => 'agent_response_complete' }, ['agent_response_complete_event']],
         [::Elevenlabs::Types::ContextUsage, { 'type' => 'context_usage' }, ['context_usage_event']],
+        [::Elevenlabs::Types::AgentSpeaker, { 'type' => 'agent_speaker' }, ['agent_speaker_event']],
         [::Elevenlabs::Types::McpToolCall, { 'type' => 'mcp_tool_call' }, ['mcp_tool_call']],
         [::Elevenlabs::Types::ClientError, { 'type' => 'client_error' }, ['error_event']],
         [::Elevenlabs::Types::GuardrailTriggered, { 'type' => 'guardrail_triggered' }, ['guardrail_triggered_event']],

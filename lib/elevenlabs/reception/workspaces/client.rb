@@ -16,6 +16,8 @@ module Elevenlabs
           query_params = {}
           query_params['cursor'] = params[:cursor] if params.key?(:cursor)
           query_params['page_size'] = params[:page_size] if params.key?(:page_size)
+          query_params['search'] = params[:search] if params.key?(:search)
+          query_params['sort'] = params[:sort] if params.key?(:sort)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',

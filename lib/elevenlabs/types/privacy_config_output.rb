@@ -10,6 +10,7 @@ module Elevenlabs
       field :apply_to_existing_conversations, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :zero_retention_mode, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :conversation_history_redaction, -> { ::Elevenlabs::Types::ConversationHistoryRedactionConfig }, optional: true, nullable: false
+      field :user_memory, -> { ::Elevenlabs::Types::UserMemorySettingsOutput }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

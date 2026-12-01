@@ -12,6 +12,7 @@ module Elevenlabs
       field :subscription, -> { ::Elevenlabs::Types::ResellerWorkspaceSubscription }, optional: true, nullable: true
       field :charge_customer, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :has_payment_issue, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      field :owner_email, -> { String }, optional: true, nullable: true
       field :onboarding_completed_at_unix, -> { Integer }, optional: true, nullable: true
       field :metadata, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: false
 

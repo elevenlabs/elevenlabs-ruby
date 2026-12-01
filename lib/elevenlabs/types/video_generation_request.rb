@@ -11,6 +11,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::BytedanceSeedance2MiniRequest }, key: 'bytedance-seedance-v2-mini'
       member -> { ::Elevenlabs::Types::BytedanceSeedance25Request }, key: 'bytedance-seedance-v2.5'
       member -> { ::Elevenlabs::Types::CreatifyAuroraRequest }, key: 'creatify-aurora'
+      member -> { ::Elevenlabs::Types::CreatifyAurora2Request }, key: 'creatify-aurora-2'
       member -> { ::Elevenlabs::Types::Veo31FastRequest }, key: 'veo-3.1-fast-generate-001'
       member -> { ::Elevenlabs::Types::Veo31Request }, key: 'veo-3.1-generate-001'
 

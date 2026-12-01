@@ -16,6 +16,7 @@ module Elevenlabs
       field :access_info, -> { ::Elevenlabs::Types::ResourceAccessInfo }, optional: true, nullable: false
       field :current_live_percentage, -> { Float }, optional: true, nullable: false
       field :parent_branch_id, -> { String }, optional: true, nullable: true
+      field :base_branch_id, -> { String }, optional: true, nullable: true
       field :draft_exists, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :draft_created_at, -> { Integer }, optional: true, nullable: true
       field :draft_is_behind_tip, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

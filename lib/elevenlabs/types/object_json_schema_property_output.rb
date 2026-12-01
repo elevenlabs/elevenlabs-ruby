@@ -11,6 +11,7 @@ module Elevenlabs
       field :required, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
       field :properties, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::ObjectJSONSchemaPropertyOutputPropertiesValue] }, optional: true, nullable: false
       field :required_constraints, -> { ::Elevenlabs::Types::RequiredConstraints }, optional: true, nullable: false
+      field :additional_properties, -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyOutputAdditionalProperties }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

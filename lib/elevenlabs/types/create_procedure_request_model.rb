@@ -8,6 +8,7 @@ module Elevenlabs
       field :type, -> { ::Elevenlabs::Types::ProcedureType }, optional: true, nullable: false
       field :trigger, -> { String }, optional: true, nullable: true
       field :folder_parent_id, -> { String }, optional: true, nullable: true
+      field :visibility, -> { ::Elevenlabs::Types::ProcedureVisibilityInput }, optional: true, nullable: true
 
       def validate!
         ::Elevenlabs::Validator.validate_string!(name, 'name', max_length: 200)
