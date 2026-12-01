@@ -8,9 +8,10 @@ module Elevenlabs
       field :images, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ImageReference] }, optional: true, nullable: false
       field :mask, -> { ::Elevenlabs::Types::ImageReference }, optional: true, nullable: false
       field :quality, -> { ::Elevenlabs::Types::GptImage25SunburstRequestQuality }, optional: true, nullable: false
-      field :model_id, -> { ::Elevenlabs::Types::GptImage25SunburstRequestModelID }, optional: false, nullable: false
       field :aspect_ratio, -> { ::Elevenlabs::Types::GptImage25SunburstRequestAspectRatio }, optional: true, nullable: false
       field :resolution, -> { ::Elevenlabs::Types::GptImage25SunburstRequestResolution }, optional: true, nullable: false
+      field :background, -> { ::Elevenlabs::Types::GptImage25SunburstRequestBackground }, optional: true, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::GptImage25SunburstRequestModelID }, optional: false, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(images, 'images', max_items: 10)

@@ -11,6 +11,8 @@ module Elevenlabs
 
           field :search, -> { String }, optional: true, nullable: true
 
+          field :include_dependencies, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
+
           field :cursor, -> { String }, optional: true, nullable: true
         end
       end

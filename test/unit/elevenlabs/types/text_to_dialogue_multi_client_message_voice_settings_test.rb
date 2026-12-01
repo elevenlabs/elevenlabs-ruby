@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TextToDialogueMultiClientMessageVoiceSettingsTest < Minitest::Test
   def test_round_trip
-    wire = { 'stability' => 0 }
+    wire = { 'stability' => 0, 'similarity' => 0, 'clone_strength' => 0 }
 
     instance = ::Elevenlabs::Types::TextToDialogueMultiClientMessageVoiceSettings.new(wire)
 

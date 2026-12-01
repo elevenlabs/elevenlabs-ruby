@@ -7,6 +7,7 @@ module Elevenlabs
 
       discriminant :conversation_initiation_source
       member -> { ::Elevenlabs::Types::PlainPlatformMetadata }, key: 'plain_integration'
+      member -> { ::Elevenlabs::Types::SlackPlatformMetadata }, key: 'slack_integration'
       member -> { ::Elevenlabs::Types::ZendeskPlatformMetadata }, key: 'zendesk_integration'
 
       def self.load(str)

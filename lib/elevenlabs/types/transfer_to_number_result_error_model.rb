@@ -7,6 +7,7 @@ module Elevenlabs
       field :status, -> { ::Elevenlabs::Types::TransferToNumberResultErrorModelStatus }, optional: true, nullable: false
       field :error, -> { String }, optional: false, nullable: false
       field :details, -> { String }, optional: true, nullable: true
+      field :conference_transfer_sip_call_id, -> { String }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

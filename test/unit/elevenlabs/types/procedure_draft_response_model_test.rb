@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ProcedureDraftResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'procedure_id' => 'test-value', 'name' => 'test-value', 'content' => 'test-value', 'type' => 'free_form', 'trigger' => 'test-value', 'folder_parent_id' => 'test-value' }
+    wire = { 'procedure_id' => 'test-value', 'name' => 'test-value', 'content' => 'test-value', 'type' => 'free_form', 'trigger' => 'test-value', 'folder_parent_id' => 'test-value', 'visibility' => { 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' } } }
 
     instance = ::Elevenlabs::Types::ProcedureDraftResponseModel.new(wire)
 

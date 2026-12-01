@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TextToDialogueClientMessageTest < Minitest::Test
   def test_round_trip
-    wire = { 'inputs' => [{ 'text' => 'test-value', 'voice_id' => 'test-value', 'new_turn' => true }], 'flush' => true, 'close_socket' => true, 'keep_alive' => true, 'xi_api_key' => 'test-value', 'authorization' => 'test-value', 'single_use_token' => 'test-value', 'voices' => ['test-value'], 'voice_settings' => { 'stability' => 0 }, 'pronunciation_dictionary_locators' => [{ 'pronunciation_dictionary_id' => 'test-value', 'version_id' => 'test-value' }] }
+    wire = { 'inputs' => [{ 'text' => 'test-value', 'voice_id' => 'test-value', 'new_turn' => true }], 'flush' => true, 'close_socket' => true, 'keep_alive' => true, 'xi_api_key' => 'test-value', 'authorization' => 'test-value', 'single_use_token' => 'test-value', 'voices' => ['test-value'], 'voice_settings' => { 'stability' => 0, 'similarity' => 0, 'clone_strength' => 0 }, 'pronunciation_dictionary_locators' => [{ 'pronunciation_dictionary_id' => 'test-value', 'version_id' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::TextToDialogueClientMessage.new(wire)
 

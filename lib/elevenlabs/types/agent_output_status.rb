@@ -10,6 +10,7 @@ module Elevenlabs
       REQUIRES_ACTION = :requires_action
       FAILED = :failed
       TIMED_OUT = :timed_out
+      INTERRUPTED = :interrupted
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

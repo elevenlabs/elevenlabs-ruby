@@ -6,6 +6,7 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Enum
 
       GOOGLE_DRIVE = :google_drive
+      SHAREPOINT = :sharepoint
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

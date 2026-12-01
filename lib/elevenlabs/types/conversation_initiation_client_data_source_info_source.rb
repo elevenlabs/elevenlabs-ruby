@@ -35,6 +35,7 @@ module Elevenlabs
       GENESYS_BOT_CONNECTOR = :genesys_bot_connector
       SUBAGENT_TOOL = :subagent_tool
       AGENT_MESSAGES_API = :agent_messages_api
+      WEBSOCKET_API = :websocket_api
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

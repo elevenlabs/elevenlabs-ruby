@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class GptImage25FlareRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'webhook' => { 'type' => 'all' }, 'prompt' => 'test-value', 'images' => [{ 'type' => 'generation', 'generation_id' => 'test-value' }], 'mask' => { 'type' => 'generation', 'generation_id' => 'test-value' }, 'quality' => 'low', 'model_id' => 'gpt-image-2.5-flare', 'aspect_ratio' => 'auto', 'resolution' => '1K' }
+    wire = { 'webhook' => { 'type' => 'all' }, 'prompt' => 'test-value', 'images' => [{ 'type' => 'generation', 'generation_id' => 'test-value' }], 'mask' => { 'type' => 'generation', 'generation_id' => 'test-value' }, 'quality' => 'low', 'aspect_ratio' => 'auto', 'resolution' => '1K', 'background' => 'transparent', 'model_id' => 'gpt-image-2.5-flare' }
 
     instance = ::Elevenlabs::Types::GptImage25FlareRequest.new(wire)
 

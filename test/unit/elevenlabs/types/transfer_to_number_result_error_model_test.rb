@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TransferToNumberResultErrorModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'result_type' => 'transfer_to_number_error', 'status' => 'error', 'error' => 'test-value', 'details' => 'test-value' }
+    wire = { 'result_type' => 'transfer_to_number_error', 'status' => 'error', 'error' => 'test-value', 'details' => 'test-value', 'conference_transfer_sip_call_id' => 'test-value' }
 
     instance = ::Elevenlabs::Types::TransferToNumberResultErrorModel.new(wire)
 

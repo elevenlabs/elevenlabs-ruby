@@ -8,6 +8,10 @@ module Elevenlabs
           field :cursor, -> { String }, optional: true, nullable: true
 
           field :page_size, -> { Integer }, optional: true, nullable: true
+
+          field :search, -> { String }, optional: true, nullable: true
+
+          field :sort, -> { ::Elevenlabs::Types::ResellerWorkspaceSort }, optional: true, nullable: true
         end
       end
     end

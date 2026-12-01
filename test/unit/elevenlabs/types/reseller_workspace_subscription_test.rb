@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ResellerWorkspaceSubscriptionTest < Minitest::Test
   def test_round_trip
-    wire = { 'tier_id' => 'test-value', 'billing_period' => 'monthly_period', 'billing_period_end_unix' => 1, 'cancel_at_unix' => 1, 'pending_downgrade_tier' => 'test-value', 'pending_downgrade_at_unix' => 1 }
+    wire = { 'tier_id' => 'test-value', 'subscription_price_usd' => 1, 'billing_period' => 'monthly_period', 'billing_period_end_unix' => 1, 'cancel_at_unix' => 1, 'pending_downgrade_tier' => 'test-value', 'pending_downgrade_at_unix' => 1 }
 
     instance = ::Elevenlabs::Types::ResellerWorkspaceSubscription.new(wire)
 

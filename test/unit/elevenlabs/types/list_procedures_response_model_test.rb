@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ListProceduresResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'procedures' => [{ 'procedure_id' => 'test-value', 'version_id' => 'test-value', 'name' => 'test-value', 'type' => 'free_form', 'trigger' => 'test-value', 'has_draft' => true, 'referenced_tool_ids' => ['test-value'], 'referenced_kb_ids' => ['test-value'], 'referenced_procedure_ids' => ['test-value'], 'referenced_dynamic_variables' => ['test-value'], 'written_dynamic_variables' => ['test-value'], 'folder_parent_id' => 'test-value' }] }
+    wire = { 'procedures' => [{ 'procedure_id' => 'test-value', 'version_id' => 'test-value', 'name' => 'test-value', 'type' => 'free_form', 'trigger' => 'test-value', 'referenced_tool_ids' => ['test-value'], 'referenced_kb_ids' => ['test-value'], 'referenced_procedure_ids' => ['test-value'], 'referenced_dynamic_variables' => ['test-value'], 'written_dynamic_variables' => ['test-value'], 'folder_parent_id' => 'test-value', 'visibility' => { 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' } }, 'has_draft' => true }] }
 
     instance = ::Elevenlabs::Types::ListProceduresResponseModel.new(wire)
 

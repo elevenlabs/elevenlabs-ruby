@@ -27,6 +27,10 @@ module Elevenlabs
         @receptionists ||= Receptionists::Client.new(client: @client)
       end
 
+      def pronunciation_rules
+        @pronunciation_rules ||= PronunciationRules::Client.new(client: @client)
+      end
+
       def phone_numbers
         @phone_numbers ||= PhoneNumbers::Client.new(client: @client)
       end

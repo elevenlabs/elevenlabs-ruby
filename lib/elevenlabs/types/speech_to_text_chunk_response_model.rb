@@ -13,6 +13,7 @@ module Elevenlabs
       field :entities, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DetectedEntity] }, optional: true, nullable: true
       field :audio_duration_secs, -> { Float }, optional: true, nullable: true
       field :edited_transcript, -> { ::Elevenlabs::Types::SpeechToTextChunkResponseModelEditedTranscript }, optional: true, nullable: true
+      field :speaker_names, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

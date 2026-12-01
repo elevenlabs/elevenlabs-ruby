@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ResellerWorkspaceSubscription < ::Elevenlabs::Internal::Types::Model
       field :tier_id, -> { String }, optional: false, nullable: false
+      field :subscription_price_usd, -> { Float }, optional: true, nullable: true
       field :billing_period, -> { ::Elevenlabs::Types::ResellerWorkspaceSubscriptionBillingPeriod }, optional: false, nullable: true
       field :billing_period_end_unix, -> { Integer }, optional: false, nullable: false
       field :cancel_at_unix, -> { Integer }, optional: true, nullable: true

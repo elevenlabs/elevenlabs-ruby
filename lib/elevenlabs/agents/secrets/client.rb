@@ -17,6 +17,7 @@ module Elevenlabs
           query_params['page_size'] = params[:page_size] if params.key?(:page_size)
           query_params['dependency_limit'] = params[:dependency_limit] if params.key?(:dependency_limit)
           query_params['search'] = params[:search] if params.key?(:search)
+          query_params['include_dependencies'] = params[:include_dependencies] if params.key?(:include_dependencies)
           query_params['cursor'] = params[:cursor] if params.key?(:cursor)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],

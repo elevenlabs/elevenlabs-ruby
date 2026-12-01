@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TransferToNumberResultSipSuccessModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'result_type' => 'transfer_to_number_sip_success', 'status' => 'success', 'transfer_number' => 'test-value', 'reason' => 'test-value', 'note' => 'test-value' }
+    wire = { 'result_type' => 'transfer_to_number_sip_success', 'status' => 'success', 'transfer_number' => 'test-value', 'reason' => 'test-value', 'note' => 'test-value', 'conference_transfer_sip_call_id' => 'test-value' }
 
     instance = ::Elevenlabs::Types::TransferToNumberResultSipSuccessModel.new(wire)
 

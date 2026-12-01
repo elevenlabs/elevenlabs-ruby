@@ -768,6 +768,7 @@ Update Convai Settings
 - `rag_retention_period_days`
 - `conversation_embedding_retention_days`
 - `default_livekit_stack`
+- `user_memory`
 
 ### `elevenlabs.voices.settings.get`
 
@@ -2455,6 +2456,7 @@ Create transcript
 - `no_verbatim`
 - `use_speaker_library`
 - `detect_speaker_roles`
+- `infer_speaker_names`
 - `entity_redaction`
 - `entity_redaction_mode`
 - `keyterms`
@@ -2675,6 +2677,17 @@ Get Conversation Turn
 
 - `conversation_id` (required)
 - `turn_id` (required)
+
+### `elevenlabs.agents.conversations.stop_turn`
+
+`POST /v1/convai/conversations/{conversation_id}/stop`
+
+Stop Conversation Turn
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `turn_id`
 
 ### `elevenlabs.agents.conversations.stream_turn_events`
 
@@ -4378,6 +4391,7 @@ Get Convai Workspace Secrets
 - `page_size`
 - `dependency_limit`
 - `search`
+- `include_dependencies`
 - `cursor`
 
 ### `elevenlabs.agents.secrets.create`
@@ -4759,6 +4773,7 @@ List Agent Branches
 - `agent_id` (required)
 - `include_archived`
 - `limit`
+- `page`
 - `include_commit_status`
 
 ### `elevenlabs.agents.branches.create`
@@ -5217,6 +5232,17 @@ List Outbound Campaign Leads
 - `disposition`
 - `cursor`
 
+### `elevenlabs.agents.outbound_campaigns.leads.create`
+
+`POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+
+Add Leads To An Outbound Campaign
+
+**Parameters:**
+
+- `campaign_id` (required)
+- `recipients` (required)
+
 ### `elevenlabs.agents.outbound_campaigns.leads.get`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
@@ -5429,6 +5455,7 @@ Create Procedure
 - `type`
 - `trigger`
 - `folder_parent_id`
+- `visibility`
 
 ### `elevenlabs.agents.procedures.compile`
 
@@ -5466,6 +5493,19 @@ Remove Procedure
 - `agent_id` (required)
 - `branch_id` (required)
 - `procedure_id` (required)
+
+### `elevenlabs.agents.procedures.update_visibility`
+
+`PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility`
+
+Update Procedure Visibility
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id` (required)
+- `procedure_id` (required)
+- `visibility` (required)
 
 ### `elevenlabs.agents.procedures.list`
 
@@ -5544,6 +5584,70 @@ Run Conversation Evaluation
 - `scope`
 - `evaluated_agent_id`
 - `evaluated_branch_id`
+
+## Agents UserMemory
+
+### `elevenlabs.agents.user_memory.erase`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/erase`
+
+Erase User Memory
+
+**Parameters:**
+
+- `agent_id` (required)
+- `user_id` (required)
+- `opt_out`
+
+### `elevenlabs.agents.user_memory.export`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/export`
+
+Export User Memory
+
+**Parameters:**
+
+- `agent_id` (required)
+- `user_id` (required)
+
+## Agents UserMemory Facts
+
+### `elevenlabs.agents.user_memory.facts.delete`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}`
+
+Delete User Memory Fact
+
+**Parameters:**
+
+- `agent_id` (required)
+- `fact_id` (required)
+
+## Agents UserMemory Entities
+
+### `elevenlabs.agents.user_memory.entities.delete`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}`
+
+Delete User Memory Entity
+
+**Parameters:**
+
+- `agent_id` (required)
+- `entity_id` (required)
+
+## Agents AgentsUsers
+
+### `elevenlabs.agents.agents_users.find_by_identity`
+
+`POST /v1/convai/users/find-by-identity`
+
+Find Agents User By Identity
+
+**Parameters:**
+
+- `namespace`
+- `value` (required)
 
 ## EnvironmentVariables
 
@@ -6924,6 +7028,29 @@ Delete Transfer Rule
 - `rule_id` (required)
 - `xi_workspace_id` (required)
 
+## Reception PronunciationRules
+
+### `elevenlabs.reception.pronunciation_rules.get`
+
+`GET /v1/reception/pronunciation-rules`
+
+Get Pronunciation Rules
+
+**Parameters:**
+
+- `xi_workspace_id` (required)
+
+### `elevenlabs.reception.pronunciation_rules.set`
+
+`PUT /v1/reception/pronunciation-rules`
+
+Set Pronunciation Rules
+
+**Parameters:**
+
+- `xi_workspace_id` (required)
+- `rules` (required)
+
 ## Reception Holidays
 
 ### `elevenlabs.reception.holidays.list`
@@ -7169,6 +7296,8 @@ List Reseller Workspaces
 
 - `cursor`
 - `page_size`
+- `search`
+- `sort`
 
 ### `elevenlabs.reception.workspaces.create`
 

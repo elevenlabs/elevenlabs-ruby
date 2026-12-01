@@ -426,6 +426,14 @@ module Elevenlabs
         @procedures ||= Procedures::Client.new(client: @client)
       end
 
+      def user_memory
+        @user_memory ||= UserMemory::Client.new(client: @client)
+      end
+
+      def agents_users
+        @agents_users ||= AgentsUsers::Client.new(client: @client)
+      end
+
       def realtime
         @realtime ||= Realtime::Client.new(client: @client)
       end

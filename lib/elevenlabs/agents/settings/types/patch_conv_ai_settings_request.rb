@@ -11,6 +11,7 @@ module Elevenlabs
           field :rag_retention_period_days, -> { Integer }, optional: true, nullable: false
           field :conversation_embedding_retention_days, -> { Integer }, optional: true, nullable: true
           field :default_livekit_stack, -> { ::Elevenlabs::Types::LivekitStackType }, optional: true, nullable: false
+          field :user_memory, -> { ::Elevenlabs::Types::WorkspaceUserMemorySettings }, optional: true, nullable: false
 
           def validate!
             ::Elevenlabs::Validator.validate_integer!(rag_retention_period_days, 'rag_retention_period_days', max: 30)

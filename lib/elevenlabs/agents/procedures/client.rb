@@ -128,6 +128,31 @@ module Elevenlabs
           end
         end
 
+        # Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+        def update_visibility(request_options: {}, **params)
+          params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          request_body = ::Elevenlabs::Agents::Procedures::Types::UpdateProcedureVisibilityRequestModel.new(params.except(:agent_id, :branch_id, :procedure_id))
+          request_body.validate! if request_body.respond_to?(:validate!)
+          request = ::Elevenlabs::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'PATCH',
+            path: "v1/convai/agents/#{URI.encode_uri_component(params[:agent_id].to_s)}/branches/#{URI.encode_uri_component(params[:branch_id].to_s)}/procedures/#{URI.encode_uri_component(params[:procedure_id].to_s)}/visibility",
+            body: request_body.to_h.except('agent_id', 'branch_id', 'procedure_id'),
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ProcedureDraftResponseModel.load(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+
         def drafts
           @drafts ||= Drafts::Client.new(client: @client)
         end
