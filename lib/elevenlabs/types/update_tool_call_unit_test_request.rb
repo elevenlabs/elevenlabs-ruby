@@ -3,15 +3,22 @@
 module Elevenlabs
   module Types
     class UpdateToolCallUnitTestRequest < ::Elevenlabs::Internal::Types::Model
+      # Metadata of a conversation this test was created from (if applicable).
       field :from_conversation_metadata, -> { ::Elevenlabs::Types::TestFromConversationMetadataInput }, optional: true, nullable: false
+      # Dynamic variables to replace in the agent config during testing
       field :dynamic_variables, -> { Object }, optional: true, nullable: false
       field :chat_history, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationHistoryTranscriptCommonModelInput] }, optional: true, nullable: false
+      # Simulate the test as if the conversation originated from this channel.
       field :conversation_initiation_source, -> { ::Elevenlabs::Types::ConversationInitiationSource }, optional: true, nullable: false
+      # The environment to resolve environment-specific variable values against when running this test (URL, headers, auth connections). If not provided, defaults to 'production'. For simulation tests, simulation_environment takes precedence when set.
       field :environment, -> { String }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::UpdateToolCallUnitTestRequestType }, optional: true, nullable: false
+      # How to evaluate the agent's tool call (if any). If empty, the tool call is not evaluated.
       field :tool_call_parameters, -> { ::Elevenlabs::Types::UnitTestToolCallEvaluationModelInput }, optional: true, nullable: false
+      # If set to True this test will pass if any tool call returned by the LLM matches the criteria. Otherwise it will fail if more than one tool is returned by the agent.
       field :check_any_tool_matches, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
       field :name, -> { String }, optional: false, nullable: false
+      # The ID of the parent folder. If not provided, the test will be moved to the root level.
       field :parent_folder_id, -> { String }, optional: true, nullable: true
 
       def validate!

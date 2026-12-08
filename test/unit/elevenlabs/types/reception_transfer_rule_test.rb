@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ReceptionTransferRuleTest < Minitest::Test
   def test_round_trip
-    wire = { 'label' => 'test-value', 'phone_number' => 'test-value', 'condition' => 'test-value', 'post_dial_digits' => 'test-value', 'id' => 'test-value', 'created_at_unix' => 1 }
+    wire = { 'label' => 'test-value', 'phone_number' => 'test-value', 'condition' => 'test-value', 'post_dial_digits' => 'test-value', 'id' => 'test-value', 'created_at_unix' => 1, 'updated_at_unix' => 1 }
 
     instance = ::Elevenlabs::Types::ReceptionTransferRule.new(wire)
 

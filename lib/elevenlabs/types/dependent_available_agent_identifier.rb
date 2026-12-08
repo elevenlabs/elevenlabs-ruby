@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DependentAvailableAgentIdentifier < ::Elevenlabs::Internal::Types::Model
+      # If the agent is a transitive dependent, contains IDs of the resources that the agent depends on directly.
       field :referenced_resource_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false

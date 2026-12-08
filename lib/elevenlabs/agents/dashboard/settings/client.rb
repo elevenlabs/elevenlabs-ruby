@@ -10,6 +10,10 @@ module Elevenlabs
           end
 
           # Retrieve Convai dashboard settings for the workspace
+          #
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetConvAiDashboardSettingsResponseModel]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
@@ -31,6 +35,11 @@ module Elevenlabs
           end
 
           # Update Convai dashboard settings for the workspace
+          #
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Dashboard::Settings::Types::PatchConvAiDashboardSettingsRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetConvAiDashboardSettingsResponseModel]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             request_body = ::Elevenlabs::Agents::Dashboard::Settings::Types::PatchConvAiDashboardSettingsRequest.new(params)

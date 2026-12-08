@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Create a voice clone and add it to your Voices
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Ivc::Types::AddVoiceRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::AddVoiceIvcResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           body = ::Elevenlabs::Internal::Multipart::FormData.new

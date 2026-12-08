@@ -12,6 +12,11 @@ module Elevenlabs
           end
 
           # Creates a folder for organizing agent tests.
+          #
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Folders::Types::BodyCreateAgentTestFolderV1ConvaiAgentTestingFoldersPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::CreateAgentTestFolderResponseModel]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             request_body = ::Elevenlabs::Agents::Tests::Folders::Types::BodyCreateAgentTestFolderV1ConvaiAgentTestingFoldersPost.new(params)
@@ -37,8 +42,15 @@ module Elevenlabs
           end
 
           # Gets an agent test folder by ID, including its folder path.
+          #
+          # @param folder_id [String] The folder ID.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetAgentTestFolderResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :folder_id' if params[:folder_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -59,8 +71,16 @@ module Elevenlabs
           end
 
           # Updates an agent test folder. Currently only supports updating the folder name.
+          #
+          # @param folder_id [String] The folder ID.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Folders::Types::BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIDPatch}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetAgentTestFolderResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :folder_id' if params[:folder_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::Tests::Folders::Types::BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIDPatch.new(params.except(:folder_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -84,8 +104,16 @@ module Elevenlabs
           end
 
           # Deletes an agent test folder by ID. Use force=true to delete a non-empty folder and all its contents.
+          #
+          # @param folder_id [String] The folder ID.
+          # @param force [Boolean, nil] Force delete. Required for deleting non-empty folders.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [nil]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :folder_id' if params[:folder_id].to_s.empty?
             query_params = {}
             query_params['force'] = params[:force] if params.key?(:force)
             request = ::Elevenlabs::Internal::JSON::Request.new(

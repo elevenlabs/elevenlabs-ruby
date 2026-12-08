@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class VoiceDesignPreviewResponse < ::Elevenlabs::Internal::Types::Model
+      # The previews of the generated voices.
       field :previews, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::VoicePreviewResponseModel] }, optional: false, nullable: false
+      # The text used to preview the voices.
       field :text, -> { String }, optional: false, nullable: false
 
       def self.load(str)

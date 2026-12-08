@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Every owner-editable field, working hours included.
     class OwnerListStaffParams < ::Elevenlabs::Internal::Types::Model
       field :list_kwargs, -> { Object }, optional: true, nullable: false
       field :smb_tool_type, -> { ::Elevenlabs::Types::OwnerListStaffParamsSmbToolType }, optional: true, nullable: false

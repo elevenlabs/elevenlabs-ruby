@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class SpeechEngineAuthConfig < ::Elevenlabs::Internal::Types::Model
+      # If true, starting a conversation with the speech engine requires a signed URL or token from an authorized caller, rather than only its ID
       field :enable_auth, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

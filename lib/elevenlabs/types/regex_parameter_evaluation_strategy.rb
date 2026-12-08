@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class RegexParameterEvaluationStrategy < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::RegexParameterEvaluationStrategyType }, optional: false, nullable: false
+      # A regex pattern to match the agent's response against.
       field :pattern, -> { String }, optional: false, nullable: false
 
       def self.load(str)

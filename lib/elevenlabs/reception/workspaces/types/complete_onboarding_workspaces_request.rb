@@ -5,6 +5,7 @@ module Elevenlabs
     module Workspaces
       module Types
         class CompleteOnboardingWorkspacesRequest < ::Elevenlabs::Internal::Types::Model
+          # ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
           field :workspace_id, -> { String }, optional: false, nullable: false
         end
       end

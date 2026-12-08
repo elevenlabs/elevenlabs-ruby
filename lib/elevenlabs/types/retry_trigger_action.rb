@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class RetryTriggerAction < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::RetryTriggerActionType }, optional: true, nullable: false
+      # Custom feedback to inject into the agent when retrying after guardrail trigger.
       field :feedback, -> { String }, optional: true, nullable: false
 
       def self.load(str)

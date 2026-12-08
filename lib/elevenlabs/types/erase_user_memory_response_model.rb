@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class EraseUserMemoryResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The agent remembers nothing about the user from before this time.
       field :erased_at_unix_secs, -> { Integer }, optional: false, nullable: false
+      # Whether the agent's memory is off for this user in future conversations.
       field :opted_out, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

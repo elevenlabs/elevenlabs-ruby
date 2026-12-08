@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class StopConversationTurnRequest < ::Elevenlabs::Internal::Types::Model
+      # The turn to stop. If you omit it, the endpoint stops the latest turn of the conversation. Send it so that a late stop cannot stop a newer turn.
       field :turn_id, -> { String }, optional: true, nullable: true
 
       def validate!

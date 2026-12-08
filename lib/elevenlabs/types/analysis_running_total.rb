@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Cumulative LLM cost of running post-call analysis on this conversation.
     class AnalysisRunningTotal < ::Elevenlabs::Internal::Types::Model
       field :price, -> { Float }, optional: true, nullable: false
       field :charge, -> { Integer }, optional: true, nullable: false

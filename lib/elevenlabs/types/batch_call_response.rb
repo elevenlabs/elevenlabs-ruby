@@ -21,6 +21,7 @@ module Elevenlabs
       field :status, -> { ::Elevenlabs::Types::BatchCallStatus }, optional: false, nullable: false
       field :retry_count, -> { Integer }, optional: false, nullable: false
       field :telephony_call_config, -> { ::Elevenlabs::Types::TelephonyCallConfigOutput }, optional: false, nullable: false
+      # Maximum number of simultaneous calls for this batch. When set, dispatch is governed by this limit rather than workspace/agent capacity percentages.
       field :target_concurrency_limit, -> { Integer }, optional: false, nullable: true
       field :agent_name, -> { String }, optional: false, nullable: false
       field :branch_name, -> { String }, optional: false, nullable: true

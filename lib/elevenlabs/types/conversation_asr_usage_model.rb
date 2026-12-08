@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Aggregated ASR usage for a conversation (analytics-only, not billing).
     class ConversationAsrUsageModel < ::Elevenlabs::Internal::Types::Model
       field :asr_model, -> { String }, optional: true, nullable: true
       field :total_transcription_calls, -> { Integer }, optional: true, nullable: false

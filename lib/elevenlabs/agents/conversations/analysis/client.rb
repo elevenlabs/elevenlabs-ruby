@@ -12,8 +12,15 @@ module Elevenlabs
           end
 
           # Run the analysis for a conversation using the agent's current evaluation criteria and data collection settings.
+          #
+          # @param conversation_id [String] ID of the conversation
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetConversationResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def run(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'POST',
@@ -34,8 +41,16 @@ module Elevenlabs
           end
 
           # Rerun a specific evaluation for a conversation.
+          #
+          # @param conversation_id [String] ID of the conversation
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Analysis::Types::RunConversationEvaluationsRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetConversationResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def run_evaluation(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::Conversations::Analysis::Types::RunConversationEvaluationsRequest.new(params.except(:conversation_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(

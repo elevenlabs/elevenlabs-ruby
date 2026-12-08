@@ -5,10 +5,14 @@ module Elevenlabs
     class UserEvaluationAnalysisItem < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :source, -> { ::Elevenlabs::Types::UserEvaluationAnalysisItemSource }, optional: true, nullable: false
+      # LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
       field :llm, -> { ::Elevenlabs::Types::Llm }, optional: true, nullable: false
       field :kind, -> { ::Elevenlabs::Types::UserEvaluationAnalysisItemKind }, optional: true, nullable: false
+      # The prompt used to evaluate the conversation.
       field :conversation_goal_prompt, -> { String }, optional: false, nullable: false
+      # Whether the attaching agent's knowledge base is used when evaluating this criterion.
       field :use_knowledge_base, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # How this criterion is scored (binary or numeric_uniform).
       field :scoring, -> { ::Elevenlabs::Types::UserEvaluationAnalysisItemScoring }, optional: true, nullable: false
 
       def validate!

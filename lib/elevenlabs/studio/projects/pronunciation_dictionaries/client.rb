@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Create a set of pronunciation dictionaries acting on a project. This will automatically mark text within this project as requiring reconverting where the new dictionary would apply or the old one no longer does.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::PronunciationDictionaries::Types::BodyCreatePronunciationDictionariesV1StudioProjectsProjectIDPronunciationDictionariesPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::CreatePronunciationDictionaryResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             request_body = ::Elevenlabs::Studio::Projects::PronunciationDictionaries::Types::BodyCreatePronunciationDictionariesV1StudioProjectsProjectIDPronunciationDictionariesPost.new(params.except(:project_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(

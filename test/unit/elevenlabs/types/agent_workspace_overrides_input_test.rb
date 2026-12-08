@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AgentWorkspaceOverridesInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'conversation_initiation_client_data_webhook' => { 'url' => 'test-value', 'request_headers' => { 'key' => 'test-value' } }, 'webhooks' => { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'exclude_transcript' => true, 'send_audio' => true } }
+    wire = { 'conversation_initiation_client_data_webhook' => { 'url' => 'test-value', 'request_headers' => { 'key' => 'test-value' } }, 'webhooks' => { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'include_envelope' => true, 'exclude_transcript' => true, 'send_audio' => true } }
 
     instance = ::Elevenlabs::Types::AgentWorkspaceOverridesInput.new(wire)
 

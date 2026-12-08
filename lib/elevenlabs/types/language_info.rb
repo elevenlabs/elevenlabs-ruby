@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class LanguageInfo < ::Elevenlabs::Internal::Types::Model
+      # The language code (e.g. 'en', 'fr', 'es-ES').
       field :code, -> { String }, optional: false, nullable: false
+      # The human-readable language name (e.g. 'English', 'French', 'Spanish (Spain)').
       field :label, -> { String }, optional: false, nullable: false
 
       def self.load(str)

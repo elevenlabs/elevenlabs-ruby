@@ -2,8 +2,10 @@
 
 module Elevenlabs
   module Types
+    # Platform limit with usage stored in Firestore. Example: credit usage tracked in Firestore.
     class StoredUsagePlatformLimit < ::Elevenlabs::Internal::Types::Model
       field :limit, -> { Integer }, optional: true, nullable: true
+      # Current usage
       field :usage, -> { Integer }, optional: true, nullable: false
 
       def self.load(str)

@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # A media generation that has not finished yet.
     class MediaGenerationInProgressResponse < ::Elevenlabs::Internal::Types::Model
+      # The unique identifier of the generation.
       field :id, -> { String }, optional: false, nullable: false
+      # The lifecycle status of the generation. It ends at `completed` or `failed`.
       field :status, -> { ::Elevenlabs::Types::MediaGenerationInProgressResponseStatus }, optional: false, nullable: false
 
       def self.load(str)

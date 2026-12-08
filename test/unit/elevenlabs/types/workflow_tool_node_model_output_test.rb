@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowToolNodeModelOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'tool', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'tools' => [{ 'tool_id' => 'test-value', 'schema_overrides' => { 'key' => { 'source' => 'constant', 'constant_value' => 'test-value' } } }] }
+    wire = { 'type' => 'tool', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'tools' => [{ 'tool_id' => 'test-value', 'schema_overrides' => { 'key' => { 'source' => 'constant', 'constant_value' => 'test-value' } } }] }
 
     instance = ::Elevenlabs::Types::WorkflowToolNodeModelOutput.new(wire)
 

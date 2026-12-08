@@ -20,8 +20,15 @@ module Elevenlabs
         #
         # @return [Enumerator]
         # @deprecated
+        # @param dubbing_id [String] ID of the dubbing project.
+        # @param language_code [String] ID of the language.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :dubbing_id' if params[:dubbing_id].to_s.empty?
+          raise ArgumentError, 'missing keyword: :language_code' if params[:language_code].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',

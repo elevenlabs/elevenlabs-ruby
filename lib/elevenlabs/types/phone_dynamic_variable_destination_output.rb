@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class PhoneDynamicVariableDestinationOutput < ::Elevenlabs::Internal::Types::Model
+      # Phone number, SIP URI, or the dynamic variable name that resolves to one.
       field :destination, -> { String }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::PhoneDynamicVariableDestinationOutputType }, optional: false, nullable: false
 

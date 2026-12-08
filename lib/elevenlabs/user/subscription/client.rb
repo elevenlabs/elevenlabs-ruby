@@ -9,6 +9,10 @@ module Elevenlabs
         end
 
         # Gets extended information about the users subscription
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::Subscription]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],

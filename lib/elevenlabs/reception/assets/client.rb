@@ -11,6 +11,11 @@ module Elevenlabs
         end
 
         # List the workspace's bookable assets, such as rooms or equipment.
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::ReceptionAssetResource>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -36,6 +41,12 @@ module Elevenlabs
         end
 
         # Create a bookable asset, such as a room or a piece of equipment.
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Assets::Types::ReceptionCreateAssetRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionAssetResource]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -64,8 +75,16 @@ module Elevenlabs
         end
 
         # Get an asset by ID.
+        #
+        # @param asset_id [String] ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionAssetResource]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :asset_id' if params[:asset_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -89,8 +108,17 @@ module Elevenlabs
         end
 
         # Update an asset. Only the fields sent are changed.
+        #
+        # @param asset_id [String] ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Assets::Types::ReceptionUpdateAssetRequestPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionAssetResource]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :asset_id' if params[:asset_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request_body = ::Elevenlabs::Reception::Assets::Types::ReceptionUpdateAssetRequestPatch.new(params.except(:asset_id, :xi_workspace_id))
@@ -117,8 +145,16 @@ module Elevenlabs
         end
 
         # Delete an asset.
+        #
+        # @param asset_id [String] ID of the asset. Returned when you create one; list them with `GET /v1/reception/assets`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => String}]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :asset_id' if params[:asset_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(

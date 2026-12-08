@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Cancel a single client's registration for a group session.
     class CancelGroupSessionRegistrationParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::CancelGroupSessionRegistrationParamsSmbToolType }, optional: true, nullable: false
 

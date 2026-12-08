@@ -28,7 +28,9 @@ module Elevenlabs
       field :id, -> { String }, optional: true, nullable: true
       field :created_at_unix_ms, -> { Integer }, optional: true, nullable: true
       field :triggered_guardrails, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TriggeredGuardrailCommonModel] }, optional: true, nullable: false
+      # Deprecated: the first attachment on this turn. Use `file_inputs` to see every attachment.
       field :file_input, -> { ::Elevenlabs::Types::ConversationHistoryTranscriptFileInputResponseModel }, optional: true, nullable: true
+      # All files attached to this turn, in the order the user attached them.
       field :file_inputs, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationHistoryTranscriptFileInputResponseModel] }, optional: true, nullable: false
       field :contextual_update_info, -> { ::Elevenlabs::Types::ContextualUpdateInfo }, optional: true, nullable: true
       field :reasoned, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

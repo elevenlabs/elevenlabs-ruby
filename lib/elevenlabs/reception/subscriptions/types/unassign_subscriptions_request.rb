@@ -5,6 +5,7 @@ module Elevenlabs
     module Subscriptions
       module Types
         class UnassignSubscriptionsRequest < ::Elevenlabs::Internal::Types::Model
+          # ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
           field :workspace_id, -> { String }, optional: false, nullable: false
         end
       end

@@ -18,8 +18,24 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param voice_id [String] ID of the voice to be used. Use the [Get voices](/docs/api-reference/voices/search) endpoint list all the available voices.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. This will mean history features are unavailable for this request, including request stitching. Zero retention mode may only be used by enterprise customers.
+      # @param optimize_streaming_latency [Integer, nil] You can turn on latency optimizations at some cost of quality. The best possible final latency varies by model. Possible values:
+      #   0 - default mode (no latency optimizations)
+      #   1 - normal latency optimizations (about 50% of possible latency improvement of option 3)
+      #   2 - strong latency optimizations (about 75% of possible latency improvement of option 3)
+      #   3 - max latency optimizations
+      #   4 - max latency optimizations, but also with text normalizer turned off for even more latency savings (best latency, but can mispronounce eg numbers and dates).
+      #
+      #   Defaults to None.
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM and WAV formats with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def convert(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
         query_params = {}
         query_params['enable_logging'] = params[:enable_logging] if params.key?(:enable_logging)
         query_params['optimize_streaming_latency'] = params[:optimize_streaming_latency] if params.key?(:optimize_streaming_latency)
@@ -56,8 +72,24 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param voice_id [String] ID of the voice to be used. Use the [Get voices](/docs/api-reference/voices/search) endpoint list all the available voices.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. This will mean history features are unavailable for this request, including request stitching. Zero retention mode may only be used by enterprise customers.
+      # @param optimize_streaming_latency [Integer, nil] You can turn on latency optimizations at some cost of quality. The best possible final latency varies by model. Possible values:
+      #   0 - default mode (no latency optimizations)
+      #   1 - normal latency optimizations (about 50% of possible latency improvement of option 3)
+      #   2 - strong latency optimizations (about 75% of possible latency improvement of option 3)
+      #   3 - max latency optimizations
+      #   4 - max latency optimizations, but also with text normalizer turned off for even more latency savings (best latency, but can mispronounce eg numbers and dates).
+      #
+      #   Defaults to None.
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechStreamRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def stream(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
         query_params = {}
         query_params['enable_logging'] = params[:enable_logging] if params.key?(:enable_logging)
         query_params['optimize_streaming_latency'] = params[:optimize_streaming_latency] if params.key?(:optimize_streaming_latency)

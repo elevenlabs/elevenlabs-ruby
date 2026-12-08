@@ -6,7 +6,9 @@ module Elevenlabs
       module Document
         module Types
           class BodyUpdateFileDocumentV1ConvaiKnowledgeBaseDocumentationIDUpdateFilePatch < ::Elevenlabs::Internal::Types::Model
+            # The id of a document from the knowledge base. This is returned on document addition.
             field :documentation_id, -> { String }, optional: false, nullable: false
+            # Documentation that the agent will have access to in order to interact with users.
             field :file, -> { String }, optional: false, nullable: false
 
             def self.load(str)

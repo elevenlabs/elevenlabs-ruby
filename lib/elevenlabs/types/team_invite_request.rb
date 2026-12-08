@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class TeamInviteRequest < ::Elevenlabs::Internal::Types::Model
+      # The email address to invite.
       field :email, -> { String }, optional: false, nullable: false
+      # The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
       field :role, -> { ::Elevenlabs::Types::TeamInviteRequestRole }, optional: true, nullable: false
 
       def validate!

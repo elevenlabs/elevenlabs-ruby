@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Represents a message from a multi-voice agent.
     class ConversationHistoryMultivoiceMessageModel < ::Elevenlabs::Internal::Types::Model
       field :parts, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationHistoryMultivoiceMessagePartModel] }, optional: false, nullable: false
 

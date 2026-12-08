@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SoftTimeoutConfigOverrideConfig < ::Elevenlabs::Internal::Types::Model
+      # Whether to allow overriding the message field.
       field :message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Whether to allow overriding the additional_soft_timeout_messages field.
       field :additional_soft_timeout_messages, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

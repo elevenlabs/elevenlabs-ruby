@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # The workspace's pronunciation rules, shared by every receptionist and the assistant.
     class ReceptionPronunciationRulesResponse < ::Elevenlabs::Internal::Types::Model
+      # The full list of pronunciation rules; sending it replaces the stored list.
       field :rules, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ReceptionPronunciationRule] }, optional: true, nullable: false
 
       def validate!

@@ -16,6 +16,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::StartProcedureToolConfig }, key: 'start_procedure'
       member -> { ::Elevenlabs::Types::TransferToAgentToolConfigInput }, key: 'transfer_to_agent'
       member -> { ::Elevenlabs::Types::TransferToNumberToolConfigInput }, key: 'transfer_to_number'
+      member -> { ::Elevenlabs::Types::UpdateStateToolConfigInput }, key: 'update_state'
       member -> { ::Elevenlabs::Types::VoicemailDetectionToolConfig }, key: 'voicemail_detection'
 
       def self.load(str)

@@ -3,9 +3,13 @@
 module Elevenlabs
   module Types
     class AutoSyncInfo < ::Elevenlabs::Internal::Types::Model
+      # Minimum frequency (in days) at which the document is refreshed. The actual interval may be shorter, never longer.
       field :minimum_frequency_days, -> { Integer }, optional: true, nullable: false
+      # Whether to remove the document if the URL becomes unavailable
       field :auto_remove, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Number of consecutive sync failures
       field :consec_failures, -> { Integer }, optional: true, nullable: false
+      # Unix timestamp for the next scheduled sync or None (in case of folders)
       field :next_refresh_by, -> { Integer }, optional: true, nullable: true
 
       def validate!

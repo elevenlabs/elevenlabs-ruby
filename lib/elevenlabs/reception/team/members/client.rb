@@ -12,6 +12,11 @@ module Elevenlabs
           end
 
           # List the workspace's members, suspended members last.
+          #
+          # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [Array<::Elevenlabs::Types::ReceptionTeamMemberResponse>]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             headers = {}
@@ -37,8 +42,17 @@ module Elevenlabs
           end
 
           # Promote a member to admin or demote an admin to member.
+          #
+          # @param user_id [String] User ID of the member to update
+          # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Team::Members::Types::BodySmbUpdateTeamMemberRole}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [Hash{String => String}]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update_role(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :user_id' if params[:user_id].to_s.empty?
             headers = {}
             headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
             request_body = ::Elevenlabs::Reception::Team::Members::Types::BodySmbUpdateTeamMemberRole.new(params.except(:user_id, :xi_workspace_id))
@@ -63,8 +77,16 @@ module Elevenlabs
           end
 
           # Remove a member from the workspace. Their seat goes to a suspended member, if any.
+          #
+          # @param user_id [String] User ID of the member to remove
+          # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [Hash{String => String}]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def remove(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :user_id' if params[:user_id].to_s.empty?
             headers = {}
             headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
             request = ::Elevenlabs::Internal::JSON::Request.new(

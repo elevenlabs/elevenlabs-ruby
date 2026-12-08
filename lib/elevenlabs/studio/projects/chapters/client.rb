@@ -12,8 +12,15 @@ module Elevenlabs
           end
 
           # Returns a list of a Studio project's chapters.
+          #
+          # @param project_id [String] The ID of the Studio project.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetChaptersResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -34,8 +41,16 @@ module Elevenlabs
           end
 
           # Creates a new chapter either as blank or from a URL.
+          #
+          # @param project_id [String] The ID of the Studio project.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Chapters::Types::BodyCreateChapterV1StudioProjectsProjectIDChaptersPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AddChapterResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             request_body = ::Elevenlabs::Studio::Projects::Chapters::Types::BodyCreateChapterV1StudioProjectsProjectIDChaptersPost.new(params.except(:project_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -59,8 +74,17 @@ module Elevenlabs
           end
 
           # Returns information about a specific chapter.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ChapterWithContentResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -81,8 +105,18 @@ module Elevenlabs
           end
 
           # Updates a chapter.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Chapters::Types::BodyUpdateChapterV1StudioProjectsProjectIDChaptersChapterIDPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::EditChapterResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
             request_body = ::Elevenlabs::Studio::Projects::Chapters::Types::BodyUpdateChapterV1StudioProjectsProjectIDChaptersChapterIDPost.new(params.except(:project_id, :chapter_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -106,8 +140,17 @@ module Elevenlabs
           end
 
           # Deletes a chapter.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::DeleteChapterResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',
@@ -128,8 +171,17 @@ module Elevenlabs
           end
 
           # Starts conversion of a specific chapter.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConvertChapterResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def convert(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'POST',

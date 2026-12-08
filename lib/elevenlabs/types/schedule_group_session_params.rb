@@ -2,6 +2,12 @@
 
 module Elevenlabs
   module Types
+    # Schedule a single instance of a group service.
+    #
+    # The session's duration is derived from the parent service so the assistant
+    # only has to pin start time, the (optional) instructor / room, and the
+    # location. Participants register separately via
+    # ``register_for_group_session``.
     class ScheduleGroupSessionParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::ScheduleGroupSessionParamsSmbToolType }, optional: true, nullable: false
 

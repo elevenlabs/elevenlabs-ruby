@@ -19,8 +19,13 @@ module Elevenlabs
         # from this call.
         #
         # @return [Enumerator]
+        # @param generated_voice_id [String] The generated_voice_id to stream.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def stream(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :generated_voice_id' if params[:generated_voice_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',

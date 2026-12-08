@@ -11,8 +11,16 @@ module Elevenlabs
         end
 
         # Retrieve the widget configuration for an agent
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param conversation_signature [String, nil] An expiring token that enables a websocket conversation to start. These can be generated for an agent using the /v1/convai/conversation/get_signed_url endpoint
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetAgentEmbedResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           query_params = {}
           query_params['conversation_signature'] = params[:conversation_signature] if params.key?(:conversation_signature)
           request = ::Elevenlabs::Internal::JSON::Request.new(

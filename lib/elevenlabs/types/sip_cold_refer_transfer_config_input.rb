@@ -3,10 +3,13 @@
 module Elevenlabs
   module Types
     class SipColdReferTransferConfigInput < ::Elevenlabs::Internal::Types::Model
+      # Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.
       field :custom_sip_headers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SipColdReferTransferConfigInputCustomSipHeadersItem] }, optional: true, nullable: false
       field :transfer_destination, -> { ::Elevenlabs::Types::SipColdReferTransferConfigInputTransferDestination }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::SipColdReferTransferConfigInputType }, optional: true, nullable: false
+      # User-to-User Information (RFC 7433) attached to the REFER. Carries call context such as CRM identifiers or escalation reason across the transfer boundary.
       field :uui, -> { ::Elevenlabs::Types::UuiTransferConfig }, optional: true, nullable: false
+      # Play a ringing tone on the original call leg while the REFER completes. Disable if the receiving SBC/contact center should not hear it; the caller then hears silence until the transfer completes.
       field :play_dialtone, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def validate!

@@ -12,8 +12,22 @@ module Elevenlabs
           end
 
           # Get paginated list of tool executions for a specific tool.
+          #
+          # @param tool_id [String] ID of the requested tool.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param page_size [Integer, nil] How many documents to return at maximum. Can not exceed 100, defaults to 30.
+          # @param is_error [Boolean, nil] Filter by error status. If not provided, returns all executions.
+          # @param agent_id [String, nil] Filter by agent ID.
+          # @param branch_id [String, nil] Filter by agent branch ID.
+          # @param start_time [Float, nil] Filter executions from this Unix timestamp (inclusive).
+          # @param end_time [Float, nil] Filter executions until this Unix timestamp (inclusive).
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetToolExecutionsPageResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :tool_id' if params[:tool_id].to_s.empty?
             query_params = {}
             query_params['cursor'] = params[:cursor] if params.key?(:cursor)
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)

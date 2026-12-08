@@ -12,8 +12,15 @@ module Elevenlabs
           end
 
           # Retrieves the delivered files for a completed order. Returns an empty list if the order is not yet completed.
+          #
+          # @param order_id [String] The ID of the order.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::OrderDeliverablesResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :order_id' if params[:order_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',

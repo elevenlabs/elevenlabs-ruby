@@ -11,6 +11,10 @@ module Elevenlabs
         end
 
         # Gets the default settings for voices. "similarity_boost" corresponds to"Clarity + Similarity Enhancement" in the web app and "stability" corresponds to "Stability" slider in the web app.
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::VoiceSettings]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get_default(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -31,8 +35,15 @@ module Elevenlabs
         end
 
         # Returns the settings for a specific voice. "similarity_boost" corresponds to"Clarity + Similarity Enhancement" in the web app and "stability" corresponds to "Stability" slider in the web app.
+        #
+        # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::VoiceSettings]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -53,8 +64,16 @@ module Elevenlabs
         end
 
         # Edit your settings for a specific voice. "similarity_boost" corresponds to "Clarity + Similarity Enhancement" in the web app and "stability" corresponds to "Stability" slider in the web app.
+        #
+        # @param voice_id [String] ID of the voice to be used. You can use the [Get voices](/docs/api-reference/voices/search) endpoint list all the available voices.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Types::VoiceSettings}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::EditVoiceSettingsResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
           request_body = ::Elevenlabs::Types::VoiceSettings.new(params.except(:voice_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(

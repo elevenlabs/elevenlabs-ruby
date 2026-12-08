@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # The result of a target-translation edit: the updated segment and the new revision.
     class DubbingTargetSegmentUpdateResponse < ::Elevenlabs::Internal::Types::Model
+      # One segment of a target transcript: a source segment plus its translation.
       field :segment, -> { ::Elevenlabs::Types::DubbingTargetTranscriptSegment }, optional: false, nullable: false
+      # The target's revision after this edit.
       field :revision, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Per-category breakdown of ``platform_charge`` (the analogue of ``llm_usage``).
     class PlatformUsage < ::Elevenlabs::Internal::Types::Model
       field :category_usage, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::PlatformCategoryUsage] }, optional: true, nullable: false
 

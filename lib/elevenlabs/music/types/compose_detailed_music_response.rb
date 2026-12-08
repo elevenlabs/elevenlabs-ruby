@@ -3,6 +3,7 @@
 module Elevenlabs
   module Music
     module Types
+      # Raw multipart/mixed response data that clients must parse. Contains two parts separated by boundary: 1) application/json part with composition_plan and song_metadata 2) audio/* part with binary audio data and Content-Disposition header
       class ComposeDetailedMusicResponse < ::Elevenlabs::Internal::Types::Model
         field :composition_plan, -> { Object }, optional: true, nullable: false
         field :song_metadata, -> { Object }, optional: true, nullable: false

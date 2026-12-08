@@ -9,6 +9,12 @@ module Elevenlabs
         end
 
         # Create a composition plan for music generation. Usage of this endpoint does not cost any credits but is subject to rate limiting depending on your tier.
+        #
+        # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::CompositionPlan::Types::BodyGenerateCompositionPlanV1MusicPlanPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Music::CompositionPlan::Types::CreateCompositionPlanResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

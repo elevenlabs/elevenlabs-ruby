@@ -3,16 +3,24 @@
 module Elevenlabs
   module Types
     class UpdateResponseUnitTestRequest < ::Elevenlabs::Internal::Types::Model
+      # Metadata of a conversation this test was created from (if applicable).
       field :from_conversation_metadata, -> { ::Elevenlabs::Types::TestFromConversationMetadataInput }, optional: true, nullable: false
+      # Dynamic variables to replace in the agent config during testing
       field :dynamic_variables, -> { Object }, optional: true, nullable: false
       field :chat_history, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationHistoryTranscriptCommonModelInput] }, optional: true, nullable: false
+      # Simulate the test as if the conversation originated from this channel.
       field :conversation_initiation_source, -> { ::Elevenlabs::Types::ConversationInitiationSource }, optional: true, nullable: false
+      # The environment to resolve environment-specific variable values against when running this test (URL, headers, auth connections). If not provided, defaults to 'production'. For simulation tests, simulation_environment takes precedence when set.
       field :environment, -> { String }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::UpdateResponseUnitTestRequestType }, optional: true, nullable: false
+      # A prompt that evaluates whether the agent's response is successful. Should return True or False.
       field :success_condition, -> { String }, optional: true, nullable: false
+      # Non-empty list of example responses that should be considered successful
       field :success_examples, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AgentSuccessfulResponseExample] }, optional: true, nullable: false
+      # Non-empty list of example responses that should be considered failures
       field :failure_examples, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AgentFailureResponseExample] }, optional: true, nullable: false
       field :name, -> { String }, optional: false, nullable: false
+      # The ID of the parent folder. If not provided, the test will be moved to the root level.
       field :parent_folder_id, -> { String }, optional: true, nullable: true
 
       def validate!

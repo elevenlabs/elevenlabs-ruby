@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class DateOverridePolicy < ::Elevenlabs::Internal::Types::Model
+      # First local date the override applies on.
       field :start_date, -> { String }, optional: false, nullable: false
+      # Last local date the override applies on, inclusive.
       field :end_date, -> { String }, optional: false, nullable: false
+      # Calling windows on every day from `start_date` to `end_date`, replacing the weekly ones. Empty means no calls on those days.
       field :intervals, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::CallingIntervalPolicy] }, optional: true, nullable: false
       field :name, -> { String }, optional: true, nullable: true
 

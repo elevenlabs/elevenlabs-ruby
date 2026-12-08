@@ -16,6 +16,7 @@ module Elevenlabs
       field :offset_ms, -> { Integer }, optional: false, nullable: false
       field :duration_ms, -> { Integer }, optional: false, nullable: false
       field :order, -> { String }, optional: false, nullable: false
+      # Defines asset positioning and transformation on canvas.
       field :canvas_placement, -> { ::Elevenlabs::Types::CanvasPlacement }, optional: false, nullable: false
       field :animation, -> { ::Elevenlabs::Types::ClipAnimation }, optional: true, nullable: false
       field :opacity, -> { Float }, optional: true, nullable: false

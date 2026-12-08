@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ReplicateVoiceToIsolatedEnvironmentResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Voice ID of the replicated voice in the target residency.
       field :voice_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

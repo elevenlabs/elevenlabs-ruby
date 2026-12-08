@@ -7,6 +7,7 @@ module Elevenlabs
       field :audio_base64, -> { String }, optional: false, nullable: false, api_name: 'audio_base_64'
       field :commit, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :previous_text, -> { String }, optional: true, nullable: true
+      # A library of terms to recognize more accurately, supported by Scribe v3 Live models. Only set this on the first audio chunk, not as a query parameter. At most 10,000 terms are allowed, each at most 50 characters.
       field :keyterm_library, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
 
       def self.load(str)

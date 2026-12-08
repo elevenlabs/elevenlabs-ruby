@@ -12,6 +12,7 @@ module Elevenlabs
       field :tool_choice, -> { ::Elevenlabs::Types::OpenAiSessionConfigInputToolChoice }, optional: true, nullable: false
       field :temperature, -> { Float }, optional: true, nullable: false
       field :max_response_output_tokens, -> { ::Elevenlabs::Types::OpenAiSessionConfigInputMaxResponseOutputTokens }, optional: true, nullable: false
+      # Maximum wall-clock duration of the session in seconds. The session is closed with code 1000 once it is exceeded.
       field :max_duration_seconds, -> { Integer }, optional: true, nullable: false
       field :turn_detection, -> { ::Elevenlabs::Types::OpenAiSessionConfigInputTurnDetection }, optional: true, nullable: true
       field :tracing, -> { ::Elevenlabs::Types::OpenAiSessionConfigInputTracing }, optional: true, nullable: true

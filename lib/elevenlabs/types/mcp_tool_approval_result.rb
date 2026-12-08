@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class McpToolApprovalResult < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::McpToolApprovalResultType }, optional: true, nullable: false
+      # The ID of the tool call this approval responds to.
       field :tool_call_id, -> { String }, optional: false, nullable: false
+      # Whether the user approved the tool call.
       field :is_approved, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

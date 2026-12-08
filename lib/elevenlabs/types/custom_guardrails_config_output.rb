@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Config container for custom guardrails list
     class CustomGuardrailsConfigOutput < ::Elevenlabs::Internal::Types::Model
       field :configs, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::CustomGuardrailConfig] }, optional: true, nullable: false
 

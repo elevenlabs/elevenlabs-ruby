@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class AttachedUserDataCollectionRef < ::Elevenlabs::Internal::Types::Model
       field :source, -> { ::Elevenlabs::Types::AttachedUserDataCollectionRefSource }, optional: false, nullable: false
+      # Id of the referenced user data-collection item.
       field :analysis_item_id, -> { String }, optional: false, nullable: false
+      # Pinned item version. 'latest' tracks the item's latest published version.
       field :version_id, -> { String }, optional: true, nullable: false
       field :scope, -> { ::Elevenlabs::Types::AnalysisScope }, optional: true, nullable: false
 

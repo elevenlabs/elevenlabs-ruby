@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SipTrunkCredentialsRequestModel < ::Elevenlabs::Internal::Types::Model
+      # SIP trunk username
       field :username, -> { String }, optional: false, nullable: false
+      # SIP trunk password - if not specified, then remain unchanged
       field :password, -> { String }, optional: true, nullable: true
 
       def self.load(str)

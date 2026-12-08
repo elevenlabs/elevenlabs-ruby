@@ -6,7 +6,9 @@ module Elevenlabs
       module Folders
         module Types
           class BodyCreateAgentTestFolderV1ConvaiAgentTestingFoldersPost < ::Elevenlabs::Internal::Types::Model
+            # The name of the folder to create
             field :name, -> { String }, optional: false, nullable: false
+            # The ID of the parent folder. If not provided, the folder will be created at the root level.
             field :parent_folder_id, -> { String }, optional: true, nullable: true
 
             def self.load(str)

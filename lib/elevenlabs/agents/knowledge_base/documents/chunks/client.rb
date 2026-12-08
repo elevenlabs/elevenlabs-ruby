@@ -13,8 +13,18 @@ module Elevenlabs
             end
 
             # Get all RAG chunks for a specific knowledge base document.
+            #
+            # @param documentation_id [String] The id of a document from the knowledge base. This is returned on document addition.
+            # @param embedding_model [String] The embedding model used to retrieve the chunk.
+            # @param page_size [Integer, nil] How many documents to return at maximum. Can not exceed 100, defaults to 30.
+            # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::KnowledgeBaseDocumentChunksResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def list(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :documentation_id' if params[:documentation_id].to_s.empty?
               query_params = {}
               query_params['embedding_model'] = params[:embedding_model] if params.key?(:embedding_model)
               query_params['page_size'] = params[:page_size] if params.key?(:page_size)

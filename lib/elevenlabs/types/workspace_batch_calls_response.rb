@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class WorkspaceBatchCallsResponse < ::Elevenlabs::Internal::Types::Model
       field :batch_calls, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::BatchCallResponse] }, optional: false, nullable: false
+      # The next document, used to paginate through the batch calls
       field :next_doc, -> { String }, optional: true, nullable: true
+      # Whether there are more batch calls to paginate through
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

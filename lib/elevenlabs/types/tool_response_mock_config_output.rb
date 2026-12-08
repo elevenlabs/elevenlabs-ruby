@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class ToolResponseMockConfigOutput < ::Elevenlabs::Internal::Types::Model
+      # If the list is empty, the mock will always activate.
       field :parameter_conditions, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::UnitTestToolCallParameter] }, optional: true, nullable: false
+      # The return value the LLM sees when this mock is active.
       field :mock_result, -> { String }, optional: false, nullable: false
+      # If true, the mock result is surfaced to the LLM as a tool error rather than a successful result.
       field :is_error, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

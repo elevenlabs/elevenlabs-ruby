@@ -10,6 +10,12 @@ module Elevenlabs
       end
 
       # Create an agent from a config object
+      #
+      # @param enable_versioning [Boolean, nil] Deprecated: all agents are versioned. This parameter is ignored.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::BodyCreateAgentV1ConvaiAgentsCreatePost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::CreateAgentResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -38,8 +44,18 @@ module Elevenlabs
       end
 
       # Retrieve config for an agent
+      #
+      # @param agent_id [String] The id of an agent. This is returned on agent creation.
+      # @param version_id [String, nil] The ID of the agent version to use
+      # @param branch_id [String, nil] The ID of the branch to use
+      # @param include_procedure_generated_workflow_elements [Boolean, nil] Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetAgentResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
         query_params = {}
         query_params['version_id'] = params[:version_id] if params.key?(:version_id)
         query_params['branch_id'] = params[:branch_id] if params.key?(:branch_id)
@@ -65,8 +81,19 @@ module Elevenlabs
       end
 
       # Patches an Agent settings
+      #
+      # @param agent_id [String] The id of an agent. This is returned on agent creation.
+      # @param enable_versioning_if_not_enabled [Boolean, nil] Deprecated: all agents are versioned. This parameter is ignored.
+      # @param branch_id [String, nil] The ID of the branch to use
+      # @param include_procedure_generated_workflow_elements [Boolean, nil] Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::UpdateAgentRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetAgentResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
         query_params = {}
         query_params['enable_versioning_if_not_enabled'] = params[:enable_versioning_if_not_enabled] if params.key?(:enable_versioning_if_not_enabled)
         query_params['branch_id'] = params[:branch_id] if params.key?(:branch_id)
@@ -95,8 +122,16 @@ module Elevenlabs
       end
 
       # Delete an agent
+      #
+      # @param agent_id [String] The id of an agent. This is returned on agent creation.
+      # @param force [Boolean, nil] If set to true, the agent is deleted even if other agents use it as a subagent, and it is removed from those agents and their branches.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [nil]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
         query_params = {}
         query_params['force'] = params[:force] if params.key?(:force)
         request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -120,6 +155,19 @@ module Elevenlabs
       end
 
       # Returns a list of your agents and their metadata.
+      #
+      # @param page_size [Integer, nil] How many Agents to return at maximum. Can not exceed 100, defaults to 30.
+      # @param search [String, nil] Search by agents name.
+      # @param archived [Boolean, nil] Filter agents by archived status
+      # @param show_only_owned_agents [Boolean, nil] If set to true, the endpoint will omit any agents that were shared with you by someone else and include only the ones you own. Deprecated: use created_by_user_id instead.
+      # @param created_by_user_id [String, nil] Filter agents by creator user ID. When set, only agents created by this user are returned. Takes precedence over show_only_owned_agents. Use '@me' to refer to the authenticated user.
+      # @param tags [Array<String>, nil] Filter agents by tag. Repeat the parameter to match any of several tags.
+      # @param sort_direction [String, nil] The direction to sort the results
+      # @param sort_by [String, nil] The field to sort the results by
+      # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetAgentsPageResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -153,8 +201,16 @@ module Elevenlabs
       end
 
       # Create a new agent by duplicating an existing one. The new agent gets a copy of every unarchived branch of the source agent, each with the same name and description and starting from the latest version on that branch. The live traffic split is copied onto the new branches, with any share held by a branch that was not copied moved to main. Version history, drafts, archived branches, past traffic splits and experiments are not copied.
+      #
+      # @param agent_id [String] The id of an agent. This is returned on agent creation.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIDDuplicatePost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::CreateAgentResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def duplicate(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
         request_body = ::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIDDuplicatePost.new(params.except(:agent_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -178,8 +234,16 @@ module Elevenlabs
       end
 
       # Run selected tests on the agent with provided configuration. If the agent configuration is provided, it will be used to override default agent configuration.
+      #
+      # @param agent_id [String] The id of an agent. This is returned on agent creation.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::RunAgentTestsRequestModel}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetTestSuiteInvocationResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def run_tests(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
         request_body = ::Elevenlabs::Agents::Types::RunAgentTestsRequestModel.new(params.except(:agent_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -203,6 +267,10 @@ module Elevenlabs
       end
 
       # Provides total size and other information of RAG indexes used by knowledgebase documents
+      #
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::RagIndexOverviewResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def rag_index_overview(request_options: {}, **params)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -224,8 +292,15 @@ module Elevenlabs
       end
 
       # Provides information about all RAG indexes of the specified knowledgebase document.
+      #
+      # @param documentation_id [String] The id of a document from the knowledge base. This is returned on document addition.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::RagDocumentIndexesResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get_document_rag_indexes(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :documentation_id' if params[:documentation_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -246,8 +321,17 @@ module Elevenlabs
       end
 
       # Delete RAG index for the knowledgebase document.
+      #
+      # @param documentation_id [String] The id of a document from the knowledge base. This is returned on document addition.
+      # @param rag_index_id [String] The id of RAG index of document from the knowledge base.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::RagDocumentIndexResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete_document_rag_index(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :documentation_id' if params[:documentation_id].to_s.empty?
+        raise ArgumentError, 'missing keyword: :rag_index_id' if params[:rag_index_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',
@@ -344,6 +428,10 @@ module Elevenlabs
 
       def users
         @users ||= Users::Client.new(client: @client)
+      end
+
+      def issues
+        @issues ||= Issues::Client.new(client: @client)
       end
 
       def triage_tickets

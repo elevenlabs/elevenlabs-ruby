@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CreateOrderRequest < ::Elevenlabs::Internal::Types::Model
+      # When true, creates a sandbox order that auto-progresses without producer intervention.
       field :sandbox, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

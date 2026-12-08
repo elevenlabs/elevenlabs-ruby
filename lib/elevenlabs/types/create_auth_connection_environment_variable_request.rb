@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class CreateAuthConnectionEnvironmentVariableRequest < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::CreateAuthConnectionEnvironmentVariableRequestType }, optional: false, nullable: false
+      # Unique label for the environment variable.
       field :label, -> { String }, optional: false, nullable: false
+      # Environment-specific auth connection references. Must include 'production' key.
       field :values, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::EnvironmentVariableAuthConnectionValueRequest] }, optional: false, nullable: false
 
       def self.load(str)

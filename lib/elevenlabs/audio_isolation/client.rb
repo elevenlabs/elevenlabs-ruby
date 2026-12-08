@@ -18,6 +18,9 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioIsolation::Types::AudioIsolationRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def convert(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -40,6 +43,13 @@ module Elevenlabs
       end
 
       # Returns a list of all your audio isolation generations.
+      #
+      # @param page_size [Integer, nil] How many history items to return at maximum. Defaults to 100.
+      # @param page [Integer, nil] Page number for search pagination (1-based). Only used when search is provided.
+      # @param search [String, nil] Optional search term used for filtering audio isolation history (title/text).
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetAudioIsolationHistoryResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -67,8 +77,15 @@ module Elevenlabs
       end
 
       # Deletes a specific audio isolation history item and the associated media files.
+      #
+      # @param history_item_id [String] Identifier of the audio isolation history item.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [nil]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :history_item_id' if params[:history_item_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',
@@ -93,6 +110,9 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioIsolation::Types::AudioIsolationStreamRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def stream(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new

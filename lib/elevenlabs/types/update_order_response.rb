@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class UpdateOrderResponse < ::Elevenlabs::Internal::Types::Model
+      # The updated order name.
       field :name, -> { String }, optional: false, nullable: false
 
       def self.load(str)

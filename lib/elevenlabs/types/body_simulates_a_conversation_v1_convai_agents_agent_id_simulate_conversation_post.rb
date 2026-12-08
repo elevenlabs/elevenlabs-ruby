@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class BodySimulatesAConversationV1ConvaiAgentsAgentIDSimulateConversationPost < ::Elevenlabs::Internal::Types::Model
+      # A specification that will be used to simulate a conversation between an agent and an AI user.
       field :simulation_specification, -> { ::Elevenlabs::Types::ConversationSimulationSpecification }, optional: false, nullable: false
+      # A list of evaluation criteria to test
       field :extra_evaluation_criteria, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PromptEvaluationCriteria] }, optional: true, nullable: true
+      # Maximum number of new turns to generate in the conversation simulation
       field :new_turns_limit, -> { Integer }, optional: true, nullable: false
 
       def validate!

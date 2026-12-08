@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Configuration for conversational events
     class ConversationInitiationClientDataConversationConfigOverrideConversation < ::Elevenlabs::Internal::Types::Model
+      # If enabled audio will not be processed and only text will be used, use to avoid audio pricing.
       field :text_only, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # The maximum duration of a conversation in seconds
       field :max_duration_seconds, -> { Integer }, optional: true, nullable: false
 
       def self.load(str)

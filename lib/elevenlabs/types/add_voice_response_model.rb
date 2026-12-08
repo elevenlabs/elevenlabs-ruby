@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AddVoiceResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the voice.
       field :voice_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

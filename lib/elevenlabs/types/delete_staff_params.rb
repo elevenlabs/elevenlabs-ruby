@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Delete an existing staff member from the system.
     class DeleteStaffParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::DeleteStaffParamsSmbToolType }, optional: true, nullable: false
 

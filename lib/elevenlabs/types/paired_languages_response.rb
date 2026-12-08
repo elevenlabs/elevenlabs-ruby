@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class PairedLanguagesResponse < ::Elevenlabs::Internal::Types::Model
+      # Indicates this response contains source-to-destination language pairs.
       field :kind, -> { ::Elevenlabs::Types::PairedLanguagesResponseKind }, optional: true, nullable: false
+      # The list of available source-to-destination language mappings.
       field :language_pairs, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::LanguagePairInfo] }, optional: false, nullable: false
 
       def self.load(str)

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AgentDeploymentRequest < ::Elevenlabs::Internal::Types::Model
+      # List of deployment requests
       field :requests, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AgentDeploymentRequestItem] }, optional: false, nullable: false
 
       def self.load(str)

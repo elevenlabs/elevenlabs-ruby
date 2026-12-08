@@ -4,6 +4,8 @@ module Elevenlabs
   module Types
     class CommittedTranscriptEntities < ::Elevenlabs::Internal::Types::Model
       field :message_type, -> { ::Elevenlabs::Types::CommittedTranscriptEntitiesMessageType }, optional: true, nullable: false
+      # Zero-based audio channel index, present on multichannel sessions.
+      field :channel_index, -> { Integer }, optional: true, nullable: true
       field :text, -> { String }, optional: false, nullable: false
       field :entities, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::CommittedTranscriptEntitiesEntitiesItem] }, optional: true, nullable: false
 

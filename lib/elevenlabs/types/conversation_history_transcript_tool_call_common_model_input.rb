@@ -6,6 +6,7 @@ module Elevenlabs
       field :type, -> { ::Elevenlabs::Types::ToolType }, optional: true, nullable: true
       field :request_id, -> { String }, optional: false, nullable: false
       field :tool_name, -> { String }, optional: false, nullable: false
+      # ID of the called tool. Not set for tools without an ID, such as system tools.
       field :tool_id, -> { String }, optional: true, nullable: true
       field :params_as_json, -> { String }, optional: false, nullable: false
       field :tool_has_been_called, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false

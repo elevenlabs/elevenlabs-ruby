@@ -6,6 +6,7 @@ module Elevenlabs
       module Analysis
         module Types
           class RunAnalysisRequest < ::Elevenlabs::Internal::Types::Model
+            # ID of the conversation
             field :conversation_id, -> { String }, optional: false, nullable: false
           end
         end

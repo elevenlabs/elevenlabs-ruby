@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Create a new client in the system.
     class CreateClientParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::CreateClientParamsSmbToolType }, optional: true, nullable: false
 

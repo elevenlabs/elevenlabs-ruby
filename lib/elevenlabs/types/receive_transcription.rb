@@ -16,6 +16,8 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::RedactedTranscript }
       member -> { ::Elevenlabs::Types::EditedTranscript }
       member -> { ::Elevenlabs::Types::ScribeWarning }
+      member -> { ::Elevenlabs::Types::KeytermsUpdated }
+      member -> { ::Elevenlabs::Types::KeytermsUpdateRejected }
       member -> { ::Elevenlabs::Types::ScribeError }
       member -> { ::Elevenlabs::Types::ScribeAuthError }
       member -> { ::Elevenlabs::Types::ScribeQuotaExceededError }

@@ -11,6 +11,13 @@ module Elevenlabs
         end
 
         # List the workspace's products, optionally filtered by group or active state.
+        #
+        # @param group [String, nil] Only products filed under the group with this label.
+        # @param is_active [Boolean, nil] Only active (`true`) or inactive (`false`) products.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::ReceptionProduct>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -40,6 +47,12 @@ module Elevenlabs
         end
 
         # Create a product the receptionist can quote and take orders for. A product created with `track_quantity` starts with nothing on hand; add stock with the stock endpoints.
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Products::Types::ReceptionCreateProductRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionProduct]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -68,8 +81,16 @@ module Elevenlabs
         end
 
         # Get a product by ID.
+        #
+        # @param product_id [String] ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionProduct]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :product_id' if params[:product_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -93,8 +114,17 @@ module Elevenlabs
         end
 
         # Update a product's catalog fields. Only the fields sent are changed. On-hand quantities are not part of this call; use the stock endpoints.
+        #
+        # @param product_id [String] ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Products::Types::ReceptionUpdateProductRequestPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionProduct]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :product_id' if params[:product_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request_body = ::Elevenlabs::Reception::Products::Types::ReceptionUpdateProductRequestPatch.new(params.except(:product_id, :xi_workspace_id))
@@ -121,8 +151,16 @@ module Elevenlabs
         end
 
         # Delete a product.
+        #
+        # @param product_id [String] ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => String}]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :product_id' if params[:product_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(

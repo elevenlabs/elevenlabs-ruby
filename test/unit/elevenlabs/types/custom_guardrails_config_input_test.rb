@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CustomGuardrailsConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'configs' => [{ 'is_enabled' => true, 'name' => 'test-value', 'prompt' => 'test-value', 'execution_mode' => 'streaming', 'model' => 'gemini-2.5-flash-lite', 'service_tier' => 'standard', 'history_message_count' => 0, 'trigger_action' => { 'type' => 'end_call' }, 'evaluate_full_response_only' => true }] }
+    wire = { 'configs' => [{ 'is_enabled' => true, 'name' => 'test-value', 'prompt' => 'test-value', 'execution_mode' => 'streaming', 'model' => 'gemini-2.5-flash-lite', 'service_tier' => 'standard', 'history_message_count' => 0, 'trigger_action' => { 'type' => 'end_call' }, 'include_rationale' => true, 'evaluate_full_response_only' => true }] }
 
     instance = ::Elevenlabs::Types::CustomGuardrailsConfigInput.new(wire)
 

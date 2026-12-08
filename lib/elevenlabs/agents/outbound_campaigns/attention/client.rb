@@ -12,6 +12,14 @@ module Elevenlabs
           end
 
           # List problems in the workspace's outbound campaigns that need you to act, such as an agent or phone number that can no longer be used, newest first. A campaign with an open item holds back the calls it affects.
+          #
+          # @param campaign_id [String, nil] Only this campaign's items.
+          # @param include_resolved [Boolean, nil] Include items that are already resolved.
+          # @param page_size [Integer, nil] How many items to return at most.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AttentionPageResponse]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             query_params = {}
@@ -40,8 +48,15 @@ module Elevenlabs
           end
 
           # Place the calls a retryable attention item holds back, once its cause is fixed. Resumes the campaign.
+          #
+          # @param attention_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AttentionView]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def retry_(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :attention_id' if params[:attention_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'POST',
@@ -62,8 +77,16 @@ module Elevenlabs
           end
 
           # Close an attention item that can't be retried, recording how it was handled.
+          #
+          # @param attention_id [String]
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::OutboundCampaigns::Attention::Types::AttentionResolutionRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AttentionView]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def resolve(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :attention_id' if params[:attention_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::OutboundCampaigns::Attention::Types::AttentionResolutionRequest.new(params.except(:attention_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(

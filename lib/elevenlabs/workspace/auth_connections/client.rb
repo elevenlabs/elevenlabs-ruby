@@ -11,6 +11,10 @@ module Elevenlabs
         end
 
         # Get all auth connections for the workspace
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ListAuthConnectionsResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -32,6 +36,11 @@ module Elevenlabs
         end
 
         # Create a new OAuth2 auth connection for the workspace
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Workspace::AuthConnections::Types::CreateAuthConnectionsRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Workspace::AuthConnections::Types::CreateAuthConnectionsResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -55,8 +64,16 @@ module Elevenlabs
         end
 
         # Update an auth connection
+        #
+        # @param auth_connection_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Workspace::AuthConnections::Types::UpdateAuthConnectionsRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Workspace::AuthConnections::Types::UpdateAuthConnectionsResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :auth_connection_id' if params[:auth_connection_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'PATCH',
@@ -78,8 +95,15 @@ module Elevenlabs
         end
 
         # Delete an auth connection
+        #
+        # @param auth_connection_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :auth_connection_id' if params[:auth_connection_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

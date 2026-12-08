@@ -6,6 +6,7 @@ module Elevenlabs
       field :format, -> { ::Elevenlabs::Types::OpenAiAudioInputFormat }, optional: true, nullable: false
       field :transcription, -> { ::Elevenlabs::Types::OpenAiAudioInputTranscription }, optional: true, nullable: true
       field :turn_detection, -> { ::Elevenlabs::Types::OpenAiTurnDetection }, optional: true, nullable: true
+      # ``BURSTY`` clients stream ahead of wall time, so decisions use the audio clock.
       field :pacing, -> { ::Elevenlabs::Types::AudioInputPacing }, optional: true, nullable: false
 
       def self.load(str)

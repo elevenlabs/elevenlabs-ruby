@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Removes a member from the specified group. Requires `group_members_manage` permission.
+          #
+          # @param group_id [String] The ID of the target group.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Workspace::Groups::Members::Types::BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIDMembersRemovePost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::DeleteWorkspaceGroupMemberResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def remove(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :group_id' if params[:group_id].to_s.empty?
             request_body = ::Elevenlabs::Workspace::Groups::Members::Types::BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIDMembersRemovePost.new(params.except(:group_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -37,8 +45,16 @@ module Elevenlabs
           end
 
           # Adds a member of your workspace to the specified group. Requires `group_members_manage` permission.
+          #
+          # @param group_id [String] The ID of the target group.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Workspace::Groups::Members::Types::AddMemberToGroupRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AddWorkspaceGroupMemberResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def add(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :group_id' if params[:group_id].to_s.empty?
             request_body = ::Elevenlabs::Workspace::Groups::Members::Types::AddMemberToGroupRequest.new(params.except(:group_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(

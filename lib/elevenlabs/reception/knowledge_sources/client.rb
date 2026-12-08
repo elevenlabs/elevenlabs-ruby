@@ -11,6 +11,11 @@ module Elevenlabs
         end
 
         # List all knowledge sources for the current workspace
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::ReceptionKnowledgeSource>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -36,6 +41,12 @@ module Elevenlabs
         end
 
         # Upload a file as a knowledge source
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::KnowledgeSources::Types::BodySmbUploadKnowledgeSource}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionKnowledgeSource]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def upload(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -64,8 +75,16 @@ module Elevenlabs
         end
 
         # Get a specific knowledge source by ID
+        #
+        # @param source_id [String] ID of the knowledge source. Returned when you add one; list them with `GET /v1/reception/knowledge-sources`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionKnowledgeSource]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :source_id' if params[:source_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -89,8 +108,16 @@ module Elevenlabs
         end
 
         # Delete a knowledge source
+        #
+        # @param source_id [String] ID of the knowledge source. Returned when you add one; list them with `GET /v1/reception/knowledge-sources`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => String}]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :source_id' if params[:source_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -112,6 +139,12 @@ module Elevenlabs
         end
 
         # Add a URL as a knowledge source
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::KnowledgeSources::Types::AddURLRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionKnowledgeSource]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def add_url(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}

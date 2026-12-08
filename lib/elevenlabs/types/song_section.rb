@@ -3,11 +3,17 @@
 module Elevenlabs
   module Types
     class SongSection < ::Elevenlabs::Internal::Types::Model
+      # The name of the section. Must be between 1 and 100 characters.
       field :section_name, -> { String }, optional: false, nullable: false
+      # The styles and musical directions that should be present in this section. Use English language for best result.
       field :positive_local_styles, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+      # The styles and musical directions that should not be present in this section. Use English language for best result.
       field :negative_local_styles, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+      # The duration of the section in milliseconds. Must be between 3000ms and 120000ms.
       field :duration_ms, -> { Integer }, optional: false, nullable: false
+      # The lyrics of the section. Max 30 lines per section and max 200 characters per line.
       field :lines, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+      # Optional source to extract the section from. Used for inpainting.
       field :source_from, -> { ::Elevenlabs::Types::SectionSource }, optional: true, nullable: true
 
       def validate!

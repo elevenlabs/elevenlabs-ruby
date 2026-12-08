@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class DoDubbingResponse < ::Elevenlabs::Internal::Types::Model
+      # The ID of the dubbing project.
       field :dubbing_id, -> { String }, optional: false, nullable: false
+      # The expected duration of the dubbing project in seconds.
       field :expected_duration_sec, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

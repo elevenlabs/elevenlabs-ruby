@@ -4,9 +4,12 @@ module Elevenlabs
   module Types
     class WorkflowUpdateStateNodeModelInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::WorkflowUpdateStateNodeModelInputType }, optional: true, nullable: false
+      # Human-readable label for the node used throughout the UI.
+      field :label, -> { String }, optional: false, nullable: true
       field :position, -> { ::Elevenlabs::Types::PositionInput }, optional: true, nullable: false
+      # The ids of outgoing edges in the order they should be evaluated.
       field :edge_order, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
-      field :label, -> { String }, optional: false, nullable: false
+      # State updates applied when the workflow reaches this node. A node accepts at most 50 updates.
       field :updates, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkflowStateUpdateInput] }, optional: false, nullable: false
 
       def validate!

@@ -5,9 +5,13 @@ module Elevenlabs
     module CompositionPlan
       module Types
         class BodyGenerateCompositionPlanV1MusicPlanPost < ::Elevenlabs::Internal::Types::Model
+          # When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
           field :enable_logging, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
+          # A simple text prompt to compose a plan from.
           field :prompt, -> { String }, optional: false, nullable: false
+          # The length of the composition plan to generate in milliseconds. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
           field :music_length_ms, -> { Integer }, optional: true, nullable: true
+          # An optional composition plan to use as a source for the new composition plan.
           field :source_composition_plan, -> { ::Elevenlabs::Music::CompositionPlan::Types::BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan }, optional: true, nullable: true
           field :model_id, -> { ::Elevenlabs::Types::MusicModelID }, optional: true, nullable: false
 

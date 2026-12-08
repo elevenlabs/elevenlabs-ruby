@@ -13,8 +13,18 @@ module Elevenlabs
             end
 
             # Retrieve the first 30 seconds of voice sample audio with or without noise removal.
+            #
+            # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+            # @param sample_id [String] Sample ID to be used
+            # @param remove_background_noise [Boolean, nil] If set will remove background noise for voice samples using our audio isolation model. If the samples do not include background noise, it can make the quality worse.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::VoiceSamplePreviewResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :sample_id' if params[:sample_id].to_s.empty?
               query_params = {}
               query_params['remove_background_noise'] = params[:remove_background_noise] if params.key?(:remove_background_noise)
               request = ::Elevenlabs::Internal::JSON::Request.new(

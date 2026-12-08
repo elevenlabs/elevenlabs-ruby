@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ContextualUpdateInfo < ::Elevenlabs::Internal::Types::Model
+      # Client-supplied identifier grouping related contextual updates.
       field :context_id, -> { String }, optional: false, nullable: false
+      # True when this contextual update has been replaced by a newer update with the same context_id.
       field :is_superseded, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

@@ -6,7 +6,9 @@ module Elevenlabs
       module Folders
         module Types
           class BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIDPatch < ::Elevenlabs::Internal::Types::Model
+            # The folder ID.
             field :folder_id, -> { String }, optional: false, nullable: false
+            # The new name for the folder
             field :name, -> { String }, optional: false, nullable: false
 
             def self.load(str)

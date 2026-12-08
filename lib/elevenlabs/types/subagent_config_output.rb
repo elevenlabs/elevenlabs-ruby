@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SubagentConfigOutput < ::Elevenlabs::Internal::Types::Model
+      # Agents this agent can hand a single turn to.
       field :agents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SubAgentOutput] }, optional: true, nullable: false
+      # Lets this agent hand a single turn to a fresh copy of itself.
       field :self_subagent, -> { ::Elevenlabs::Types::SelfSubagent }, optional: true, nullable: false
 
       def validate!

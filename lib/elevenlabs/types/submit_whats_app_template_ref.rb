@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Names the approved Meta template to send. The server loads the template
+    # itself, so the client never supplies its components.
     class SubmitWhatsAppTemplateRef < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
+      # The template's language code, such as `en_US`.
       field :language, -> { String }, optional: false, nullable: false
 
       def validate!

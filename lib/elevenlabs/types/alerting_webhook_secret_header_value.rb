@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # A custom webhook header value, encrypted at rest.
     class AlertingWebhookSecretHeaderValue < ::Elevenlabs::Internal::Types::Model
       field :encrypted_value, -> { String }, optional: false, nullable: false
       field :nonce, -> { String }, optional: false, nullable: false

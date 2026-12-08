@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DeleteUserVoiceCollectionResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the deleted voice collection.
       field :collection_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

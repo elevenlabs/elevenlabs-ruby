@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Look up a client by their exact phone number.
     class GetClientByPhoneParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::GetClientByPhoneParamsSmbToolType }, optional: true, nullable: false
 

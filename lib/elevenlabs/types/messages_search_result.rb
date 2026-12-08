@@ -2,6 +2,11 @@
 
 module Elevenlabs
   module Types
+    # transcript_index: index of the message in the conversation transcript
+    # chunk_text: text of the transcript; transcript messages if very long could have several chunks.
+    # chunk_highlights: chunk_text split into matched/unmatched segments for highlighting.
+    #     Only populated for keyword/text search, not semantic search.
+    # score: similarity score of the message to the search query
     class MessagesSearchResult < ::Elevenlabs::Internal::Types::Model
       field :conversation_id, -> { String }, optional: false, nullable: false
       field :agent_id, -> { String }, optional: false, nullable: false

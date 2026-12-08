@@ -9,7 +9,7 @@ module Elevenlabs
       field :tool_description, -> { String }, optional: true, nullable: true
       field :parameters, -> { Object }, optional: false, nullable: false
       field :timestamp, -> { String }, optional: true, nullable: false
-      field :state, -> { ::Elevenlabs::Types::McpToolCallMcpToolCall1State }, optional: false, nullable: false
+      field :state, -> { ::Elevenlabs::Types::McpToolCallClientEventLoadingDataState }, optional: false, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

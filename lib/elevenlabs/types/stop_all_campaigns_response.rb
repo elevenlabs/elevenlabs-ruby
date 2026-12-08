@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class StopAllCampaignsResponse < ::Elevenlabs::Internal::Types::Model
       field :stopped_campaign_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+      # Campaigns whose calls already placed are still finishing.
       field :stopping_campaign_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
       def self.load(str)

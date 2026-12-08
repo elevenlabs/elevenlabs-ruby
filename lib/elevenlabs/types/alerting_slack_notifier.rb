@@ -5,7 +5,9 @@ module Elevenlabs
     class AlertingSlackNotifier < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AlertingSlackNotifierType }, optional: true, nullable: false
       field :integration_type, -> { ::Elevenlabs::Types::AlertingSlackNotifierIntegrationType }, optional: true, nullable: false
+      # ID of the workspace integration connection to deliver alert lifecycle notifications to. The connection's integration must have the monitoring capability and match ``integration_type``.
       field :connection_id, -> { String }, optional: false, nullable: false
+      # ID of the Slack channel to post alert notifications to, e.g. ``C0123456789``. The Slack app must be a member of the channel and have the ``chat:write`` scope, or ``chat:write.public`` for public channels it has not joined.
       field :channel_id, -> { String }, optional: false, nullable: false
 
       def validate!

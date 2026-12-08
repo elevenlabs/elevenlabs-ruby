@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class OpenAiAudioInputFormat < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::OpenAiAudioFormat }, optional: true, nullable: false
+      # Sample rate in Hz of `audio/pcm` input. Only 24000 is supported; G.711 formats are always 8000 and ignore this field.
       field :rate, -> { Integer }, optional: true, nullable: false
 
       def self.load(str)

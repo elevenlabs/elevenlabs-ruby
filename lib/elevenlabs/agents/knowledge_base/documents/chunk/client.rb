@@ -13,8 +13,18 @@ module Elevenlabs
             end
 
             # Get details about a specific documentation part used by RAG.
+            #
+            # @param documentation_id [String] The id of a document from the knowledge base. This is returned on document addition.
+            # @param chunk_id [String] The id of a document RAG chunk from the knowledge base.
+            # @param embedding_model [String, nil] The embedding model used to retrieve the chunk.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::KnowledgeBaseDocumentChunkResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :documentation_id' if params[:documentation_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chunk_id' if params[:chunk_id].to_s.empty?
               query_params = {}
               query_params['embedding_model'] = params[:embedding_model] if params.key?(:embedding_model)
               request = ::Elevenlabs::Internal::JSON::Request.new(

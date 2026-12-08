@@ -2,15 +2,20 @@
 
 module Elevenlabs
   module Types
+    # One charge to the reseller's card, paying for one workspace's invoice.
     class ResellerInvoiceSummary < ::Elevenlabs::Internal::Types::Model
       field :invoice_id, -> { String }, optional: false, nullable: false
+      # The workspace this charge paid for.
       field :workspace_id, -> { String }, optional: false, nullable: true
       field :workspace_name, -> { String }, optional: false, nullable: false
+      # `open` while the card is still being retried; `void` once retries ran out and the workspace's plan was ended.
       field :status, -> { ::Elevenlabs::Types::ResellerInvoiceStatus }, optional: false, nullable: false
+      # Invoice total, in the currency's minor unit.
       field :amount_cents, -> { Integer }, optional: false, nullable: false
       field :currency, -> { String }, optional: false, nullable: false
       field :created_unix, -> { Integer }, optional: false, nullable: false
       field :paid_unix, -> { Integer }, optional: true, nullable: true
+      # Stripe's hosted payment page, only while open.
       field :pay_url, -> { String }, optional: true, nullable: true
       field :pdf_url, -> { String }, optional: true, nullable: true
 

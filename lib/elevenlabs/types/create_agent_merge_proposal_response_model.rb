@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CreateAgentMergeProposalResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the created merge_proposal
       field :created_merge_proposal_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

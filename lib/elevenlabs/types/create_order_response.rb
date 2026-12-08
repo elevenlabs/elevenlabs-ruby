@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class CreateOrderResponse < ::Elevenlabs::Internal::Types::Model
       field :order_id, -> { String }, optional: false, nullable: false
+      # Whether this is a sandbox order.
       field :sandbox, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def validate!

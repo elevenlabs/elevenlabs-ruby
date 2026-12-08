@@ -3,9 +3,13 @@
 module Elevenlabs
   module Types
     class AvatarContextResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the avatar.
       field :avatar_id, -> { String }, optional: true, nullable: true
+      # The ID of the avatar style.
       field :avatar_style_id, -> { String }, optional: true, nullable: true
+      # The name of the avatar.
       field :avatar_name, -> { String }, optional: true, nullable: true
+      # The name of the avatar style.
       field :avatar_style_name, -> { String }, optional: true, nullable: true
 
       def self.load(str)

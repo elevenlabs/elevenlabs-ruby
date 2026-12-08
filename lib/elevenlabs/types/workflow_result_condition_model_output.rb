@@ -3,8 +3,10 @@
 module Elevenlabs
   module Types
     class WorkflowResultConditionModelOutput < ::Elevenlabs::Internal::Types::Model
+      # Optional human-readable label for the condition used throughout the UI.
       field :label, -> { String }, optional: false, nullable: true
       field :type, -> { ::Elevenlabs::Types::WorkflowResultConditionModelOutputType }, optional: false, nullable: false
+      # Whether all tools in the previously executed tool node were executed successfully.
       field :successful, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

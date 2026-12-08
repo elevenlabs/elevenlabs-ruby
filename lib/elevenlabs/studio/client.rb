@@ -8,6 +8,12 @@ module Elevenlabs
       end
 
       # Create and auto-convert a podcast project. Currently, the LLM cost is covered by us but you will still be charged for the audio generation. In the future, you will be charged for both the LLM and audio generation costs.
+      #
+      # @param safety_identifier [String, nil] Used for moderation. Your workspace must be allowlisted to use this feature.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Types::BodyCreatePodcastV1StudioPodcastsPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::PodcastProjectResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create_podcast(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         headers = {}

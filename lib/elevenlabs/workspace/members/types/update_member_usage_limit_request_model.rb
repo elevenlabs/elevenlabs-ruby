@@ -5,7 +5,9 @@ module Elevenlabs
     module Members
       module Types
         class UpdateMemberUsageLimitRequestModel < ::Elevenlabs::Internal::Types::Model
+          # User ID of the target user.
           field :user_id, -> { String }, optional: false, nullable: false
+          # Monthly credit usage limit for the member. Set to null to remove the limit.
           field :usage_limit, -> { Integer }, optional: false, nullable: true
 
           def validate!

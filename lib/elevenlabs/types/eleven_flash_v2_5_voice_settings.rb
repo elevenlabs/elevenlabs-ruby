@@ -2,9 +2,13 @@
 
 module Elevenlabs
   module Types
+    # Overrides for the voice's saved settings, applied to one generation.
     class ElevenFlashV25VoiceSettings < ::Elevenlabs::Internal::Types::Model
+      # How consistent the voice stays across generations. Lower values give more expressive, varied speech.
       field :stability, -> { Float }, optional: true, nullable: true
+      # How closely the output adheres to the original voice.
       field :similarity_boost, -> { Float }, optional: true, nullable: true
+      # The speed of the generated speech, where 1.0 is the voice's natural pace.
       field :speed, -> { Float }, optional: true, nullable: true
 
       def validate!

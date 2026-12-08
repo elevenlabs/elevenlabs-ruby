@@ -2,12 +2,22 @@
 
 module Elevenlabs
   module Types
+    # A `string` output, delivered as `content` once completed.
     class TemplateStringOutput < ::Elevenlabs::Internal::Types::Model
+      # The id of the generation behind this output. Pass it as a `generation` reference to use the output as an input elsewhere.
       field :id, -> { String }, optional: false, nullable: false
+      # Where a run, or one of its outputs, is in its lifecycle. The run's is rolled
+      # up from its outputs' (``aggregate_output_statuses``). A class rather than a
+      # ``Literal`` so it publishes as one named enum instead of being inlined into
+      # every kind.
       field :status, -> { ::Elevenlabs::Types::TemplateRunStatus }, optional: false, nullable: false
+      # The category of failure. Present only when `status` is `failed`.
       field :failure_reason, -> { ::Elevenlabs::Types::TemplateStringOutputFailureReason }, optional: true, nullable: true
+      # A human-readable description of the failure. Present only when `status` is `failed`. Failed generations are not charged.
       field :error_message, -> { String }, optional: true, nullable: true
+      # The kind of output: the `type` of the port's `content_schema`.
       field :type, -> { ::Elevenlabs::Types::TemplateStringOutputType }, optional: false, nullable: false
+      # The generated text. Present only when `status` is `completed`.
       field :content, -> { String }, optional: true, nullable: true
 
       def self.load(str)

@@ -11,6 +11,10 @@ module Elevenlabs
         end
 
         # Returns all the voice collections the user has access to, sorted by title.
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetUserVoiceCollectionsResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -32,6 +36,11 @@ module Elevenlabs
         end
 
         # Creates a new voice collection. The caller becomes its admin.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Collections::Types::BodyCreateVoiceCollectionV1VoicesCollectionsPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::UserVoiceCollectionResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Voices::Collections::Types::BodyCreateVoiceCollectionV1VoicesCollectionsPost.new(params)
@@ -57,8 +66,15 @@ module Elevenlabs
         end
 
         # Returns a voice collection the user has access to.
+        #
+        # @param collection_id [String] Collection ID.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::UserVoiceCollectionResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :collection_id' if params[:collection_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -79,8 +95,16 @@ module Elevenlabs
         end
 
         # Updates the title and icon of a voice collection. Fields that are omitted are left unchanged. Requires editor access to the collection.
+        #
+        # @param collection_id [String] Collection ID.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Collections::Types::BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIDPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::UserVoiceCollectionResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :collection_id' if params[:collection_id].to_s.empty?
           request_body = ::Elevenlabs::Voices::Collections::Types::BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIDPatch.new(params.except(:collection_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -104,8 +128,15 @@ module Elevenlabs
         end
 
         # Deletes a voice collection. The voices in it are not deleted. Requires admin access to the collection.
+        #
+        # @param collection_id [String] Collection ID.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::DeleteUserVoiceCollectionResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :collection_id' if params[:collection_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',
@@ -126,8 +157,17 @@ module Elevenlabs
         end
 
         # Adds a voice to a voice collection. Adding a voice that is already in the collection succeeds without changes. Requires editor access to the collection.
+        #
+        # @param collection_id [String] Collection ID.
+        # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::AddVoiceToUserVoiceCollectionResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def add_voice(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :collection_id' if params[:collection_id].to_s.empty?
+          raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'POST',
@@ -148,8 +188,17 @@ module Elevenlabs
         end
 
         # Removes a voice from a voice collection. The voice itself is not deleted. Requires editor access to the collection.
+        #
+        # @param collection_id [String] Collection ID.
+        # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::RemoveVoiceFromUserVoiceCollectionResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def remove_voice(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :collection_id' if params[:collection_id].to_s.empty?
+          raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

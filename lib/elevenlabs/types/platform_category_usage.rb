@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Accumulated charge for a single :class:`PlatformCategory`.
     class PlatformCategoryUsage < ::Elevenlabs::Internal::Types::Model
       field :credits, -> { Integer }, optional: true, nullable: false
       field :price, -> { Float }, optional: true, nullable: false

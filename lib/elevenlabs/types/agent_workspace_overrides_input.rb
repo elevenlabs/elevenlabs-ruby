@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AgentWorkspaceOverridesInput < ::Elevenlabs::Internal::Types::Model
+      # The webhook to send conversation initiation client data to
       field :conversation_initiation_client_data_webhook, -> { ::Elevenlabs::Types::ConversationInitiationClientDataWebhook }, optional: true, nullable: true
       field :webhooks, -> { ::Elevenlabs::Types::ConvAiWebhooks }, optional: true, nullable: false
 

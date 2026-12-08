@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class CallingIntervalPolicy < ::Elevenlabs::Internal::Types::Model
+      # Local start time, as `HH:MM`.
       field :start, -> { String }, optional: false, nullable: false
+      # Local end time, as `HH:MM`; `24:00` ends at midnight.
       field :end_, -> { String }, optional: false, nullable: false, api_name: 'end'
 
       def validate!

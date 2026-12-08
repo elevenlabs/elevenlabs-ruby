@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstNumberNodeInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstNumberNodeInputType }, optional: true, nullable: false
+      # Value of this literal.
       field :value, -> { ::Elevenlabs::Types::AstNumberNodeInputValue }, optional: false, nullable: false
 
       def self.load(str)

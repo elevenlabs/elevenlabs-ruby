@@ -2,20 +2,32 @@
 
 module Elevenlabs
   module Types
+    # A client tool is one that sends an event to the user's client to trigger something client side
     class ClientToolConfigInput < ::Elevenlabs::Internal::Types::Model
+      # The type of tool
       field :type, -> { ::Elevenlabs::Types::ClientToolConfigInputType }, optional: true, nullable: false
       field :name, -> { String }, optional: false, nullable: false
+      # Description of when the tool should be used and what it does.
       field :description, -> { String }, optional: false, nullable: false
+      # The maximum time in seconds to wait for the tool call to complete. Must be between 1 and 120 seconds (inclusive), or -1 to wait for the client's response indefinitely (requires expects_response).
       field :response_timeout_secs, -> { Integer }, optional: true, nullable: false
+      # DEPRECATED: use `interruption_mode` instead. If true, the user will not be able to interrupt the agent while this tool is running.
       field :disable_interruptions, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :interruption_mode, -> { ::Elevenlabs::Types::ToolInterruptionMode }, optional: true, nullable: false
+      # DEPRECATED: use `pre_tool_speech` instead. If true, the agent will speak before the tool call.
       field :force_pre_tool_speech, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :pre_tool_speech, -> { ::Elevenlabs::Types::PreToolSpeechMode }, optional: true, nullable: false
+      # Configuration for extracting values from tool responses and assigning them to dynamic variables
       field :assignments, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DynamicVariableAssignment] }, optional: true, nullable: false
+      # Predefined tool call sound type to play during tool execution. If not specified, no tool call sound will be played.
       field :tool_call_sound, -> { ::Elevenlabs::Types::ToolCallSoundType }, optional: true, nullable: false
+      # Determines how the tool call sound should be played.
       field :tool_call_sound_behavior, -> { ::Elevenlabs::Types::ToolCallSoundBehavior }, optional: true, nullable: false
+      # Controls how tool errors are processed before being shared with the agent.
       field :tool_error_handling_mode, -> { ::Elevenlabs::Types::ToolErrorHandlingMode }, optional: true, nullable: false
+      # Schema for any parameters to pass to the client
       field :parameters, -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyInput }, optional: true, nullable: false
+      # If true, calling this tool should block the conversation until the client responds with some response which is passed to the llm. If false then we will continue the conversation without waiting for the client to respond, this is useful to show content to a user but not block the conversation
       field :expects_response, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :dynamic_variables, -> { ::Elevenlabs::Types::DynamicVariablesConfig }, optional: true, nullable: false
       field :execution_mode, -> { ::Elevenlabs::Types::ToolExecutionMode }, optional: true, nullable: false

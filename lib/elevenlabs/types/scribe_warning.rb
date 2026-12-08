@@ -4,6 +4,8 @@ module Elevenlabs
   module Types
     class ScribeWarning < ::Elevenlabs::Internal::Types::Model
       field :message_type, -> { ::Elevenlabs::Types::ScribeWarningMessageType }, optional: true, nullable: false
+      # Zero-based audio channel index, present on multichannel sessions.
+      field :channel_index, -> { Integer }, optional: true, nullable: true
       field :warning, -> { String }, optional: false, nullable: false
 
       def self.load(str)

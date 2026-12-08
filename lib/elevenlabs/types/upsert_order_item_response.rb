@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class UpsertOrderItemResponse < ::Elevenlabs::Internal::Types::Model
       field :item_id, -> { String }, optional: false, nullable: false
+      # The quoted price for this item.
       field :quote, -> { ::Elevenlabs::Types::QuoteInfo }, optional: true, nullable: false
 
       def validate!

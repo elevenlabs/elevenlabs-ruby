@@ -9,6 +9,19 @@ module Elevenlabs
         end
 
         # Get distinct users from conversations with pagination.
+        #
+        # @param agent_id [String, nil] Agent id (agent_…) or speech engine external id (seng_), resolved to the same underlying resource.
+        # @param branch_id [String, nil] Filter conversations by branch ID.
+        # @param call_start_before_unix [Integer, nil] Unix timestamp (in seconds) to filter conversations up to this start date.
+        # @param call_start_after_unix [Integer, nil] Unix timestamp (in seconds) to filter conversations after to this start date.
+        # @param search [String, nil] Search/filter by user ID (exact match).
+        # @param page_size [Integer, nil] How many users to return at maximum. Defaults to 30.
+        # @param sort_by [String, nil] The field to sort the results by. Defaults to last_contact_unix_secs.
+        # @param sort_direction [String, nil] The direction to sort the results
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetConversationUsersPageResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

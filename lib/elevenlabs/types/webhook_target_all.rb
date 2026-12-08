@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Deliver the result to all of the workspace's configured flows webhooks.
     class WebhookTargetAll < ::Elevenlabs::Internal::Types::Model
+      # Send the result to all of the workspace's configured flows webhooks.
       field :type, -> { ::Elevenlabs::Types::WebhookTargetAllType }, optional: false, nullable: false
 
       def self.load(str)

@@ -2,8 +2,10 @@
 
 module Elevenlabs
   module Types
+    # The output of a prior generation on this API.
     class GenerationReference < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::GenerationReferenceType }, optional: false, nullable: false
+      # The ID of the generation whose output to use, as returned when the generation was created.
       field :generation_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

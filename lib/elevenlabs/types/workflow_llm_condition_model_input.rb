@@ -3,8 +3,10 @@
 module Elevenlabs
   module Types
     class WorkflowLlmConditionModelInput < ::Elevenlabs::Internal::Types::Model
+      # Optional human-readable label for the condition used throughout the UI.
       field :label, -> { String }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::WorkflowLlmConditionModelInputType }, optional: true, nullable: false
+      # Condition to evaluate
       field :condition, -> { String }, optional: false, nullable: false
 
       def self.load(str)

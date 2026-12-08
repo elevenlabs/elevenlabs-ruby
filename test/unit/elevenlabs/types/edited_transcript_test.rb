@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class EditedTranscriptTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'test-value', 'text' => 'test-value', 'edited_text' => 'test-value' }
+    wire = { 'message_type' => 'test-value', 'channel_index' => 1, 'text' => 'test-value', 'edited_text' => 'test-value' }
 
     instance = ::Elevenlabs::Types::EditedTranscript.new(wire)
 

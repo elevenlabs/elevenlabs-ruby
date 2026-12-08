@@ -2,8 +2,10 @@
 
 module Elevenlabs
   module Types
+    # A voice this workspace can use.
     class VoiceReference < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::VoiceReferenceType }, optional: false, nullable: false
+      # The ID of a voice in this workspace.
       field :voice_id, -> { String }, optional: false, nullable: false
 
       def validate!

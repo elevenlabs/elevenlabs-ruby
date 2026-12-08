@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Definition for a tool the client can call.
     class Tool < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :title, -> { String }, optional: true, nullable: true

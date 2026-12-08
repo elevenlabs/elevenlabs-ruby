@@ -6,6 +6,7 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :smb_tool_type
+      member -> { ::Elevenlabs::Types::AnswerKnowledgeGapParams }, key: 'answer_knowledge_gap'
       member -> { ::Elevenlabs::Types::CancelCalendarEventParams }, key: 'cancel_calendar_event'
       member -> { ::Elevenlabs::Types::CancelGroupSessionForAllParams }, key: 'cancel_group_session_for_all'
       member -> { ::Elevenlabs::Types::CancelGroupSessionRegistrationParams }, key: 'cancel_group_session_registration'
@@ -47,6 +48,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::GetClientAppointmentsParams }, key: 'get_client_appointments'
       member -> { ::Elevenlabs::Types::GetClientByPhoneParams }, key: 'get_client_by_phone'
       member -> { ::Elevenlabs::Types::GetClientOrdersParams }, key: 'get_client_orders'
+      member -> { ::Elevenlabs::Types::GetConversationDetailsParams }, key: 'get_conversation_details'
       member -> { ::Elevenlabs::Types::GetOrderByConfirmationNumberParams }, key: 'get_order_by_confirmation_number'
       member -> { ::Elevenlabs::Types::GetScheduleParams }, key: 'get_schedule'
       member -> { ::Elevenlabs::Types::GetWorkspacePlanParams }, key: 'get_workspace_plan'
@@ -61,11 +63,14 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::ListCustomerFacingAgentsParams }, key: 'list_customer_facing_agents'
       member -> { ::Elevenlabs::Types::ListGroupSessionsParams }, key: 'list_group_sessions'
       member -> { ::Elevenlabs::Types::ListHolidaysParams }, key: 'list_holidays'
+      member -> { ::Elevenlabs::Types::ListKnowledgeGapsParams }, key: 'list_knowledge_gaps'
       member -> { ::Elevenlabs::Types::ListLocationsParams }, key: 'list_locations'
+      member -> { ::Elevenlabs::Types::ListNewActivityParams }, key: 'list_new_activity'
       member -> { ::Elevenlabs::Types::ListProductsParams }, key: 'list_products'
       member -> { ::Elevenlabs::Types::ListServicesParams }, key: 'list_services'
       member -> { ::Elevenlabs::Types::ListStaffParams }, key: 'list_staff'
       member -> { ::Elevenlabs::Types::ListTransferRulesParams }, key: 'list_transfer_rules'
+      member -> { ::Elevenlabs::Types::MarkActivityReadParams }, key: 'mark_activity_read'
       member -> { ::Elevenlabs::Types::OptInSmsReminderParams }, key: 'opt_in_sms_reminder'
       member -> { ::Elevenlabs::Types::OptOutSmsReminderParams }, key: 'opt_out_sms_reminder'
       member -> { ::Elevenlabs::Types::OwnerGetClientAppointmentsParams }, key: 'owner_get_client_appointments'

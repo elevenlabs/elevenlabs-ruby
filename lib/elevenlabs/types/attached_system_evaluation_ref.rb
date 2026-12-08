@@ -6,6 +6,7 @@ module Elevenlabs
       field :source, -> { ::Elevenlabs::Types::AttachedSystemEvaluationRefSource }, optional: false, nullable: false
       field :analysis_item_id, -> { ::Elevenlabs::Types::SystemEvaluationID }, optional: false, nullable: false
       field :scope, -> { ::Elevenlabs::Types::AnalysisScope }, optional: true, nullable: false
+      # Optional relative weight for aggregate scoring.
       field :weight, -> { Float }, optional: true, nullable: true
 
       def self.load(str)

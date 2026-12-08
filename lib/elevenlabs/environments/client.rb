@@ -10,6 +10,10 @@ module Elevenlabs
       end
 
       # List the workspace environments, including 'production'.
+      #
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::EnvironmentsListResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -31,6 +35,11 @@ module Elevenlabs
       end
 
       # Create a workspace environment. Variables without a value for it fall back to their production value.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Environments::Types::CreateEnvironmentRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::EnvironmentResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         request_body = ::Elevenlabs::Environments::Types::CreateEnvironmentRequest.new(params)
@@ -56,8 +65,15 @@ module Elevenlabs
       end
 
       # Delete a workspace environment and remove its values from all environment variables. 'production' cannot be deleted.
+      #
+      # @param environment [String] Name of the environment to delete, e.g. 'staging'.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [nil]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :environment' if params[:environment].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',

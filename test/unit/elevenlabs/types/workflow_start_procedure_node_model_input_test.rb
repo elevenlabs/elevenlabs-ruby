@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowStartProcedureNodeModelInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'start_procedure', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'procedure_id' => 'test-value' }
+    wire = { 'type' => 'start_procedure', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'procedure_id' => 'test-value' }
 
     instance = ::Elevenlabs::Types::WorkflowStartProcedureNodeModelInput.new(wire)
 

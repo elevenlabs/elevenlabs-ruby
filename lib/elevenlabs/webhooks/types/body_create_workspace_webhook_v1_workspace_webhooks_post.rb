@@ -4,6 +4,7 @@ module Elevenlabs
   module Webhooks
     module Types
       class BodyCreateWorkspaceWebhookV1WorkspaceWebhooksPost < ::Elevenlabs::Internal::Types::Model
+        # Settings for creating an HMAC-authenticated webhook
         field :settings, -> { ::Elevenlabs::Types::WebhookHmacSettings }, optional: false, nullable: false
 
         def self.load(str)

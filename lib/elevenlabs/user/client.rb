@@ -8,11 +8,20 @@ module Elevenlabs
       end
 
       # Gets information about the user
+      #
+      # @param include_picture [Boolean, nil] Whether to include `picture`, the photo from the user's sign-in provider.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::User]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
+        params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params['include_picture'] = params[:include_picture] if params.key?(:include_picture)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
           path: 'v1/user',
+          query: query_params,
           request_options: request_options,
         )
         response = @client.send(request)

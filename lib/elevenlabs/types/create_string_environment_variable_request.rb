@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class CreateStringEnvironmentVariableRequest < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::CreateStringEnvironmentVariableRequestType }, optional: false, nullable: false
+      # Unique label for the environment variable.
       field :label, -> { String }, optional: false, nullable: false
+      # Environment-specific values. Must include 'production' key.
       field :values, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: false, nullable: false
 
       def self.load(str)

@@ -5,6 +5,7 @@ module Elevenlabs
     module Invites
       module Types
         class BodyDeleteExistingInvitationV1WorkspaceInvitesDelete < ::Elevenlabs::Internal::Types::Model
+          # The email of the customer
           field :email, -> { String }, optional: false, nullable: false
 
           def self.load(str)

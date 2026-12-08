@@ -10,6 +10,11 @@ module Elevenlabs
       end
 
       # Creates a new pronunciation dictionary from a lexicon .PLS file
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Types::AddPronunciationDictionaryRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AddPronunciationDictionaryResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create_from_file(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -38,6 +43,11 @@ module Elevenlabs
       end
 
       # Creates a new pronunciation dictionary from provided rules.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Types::BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AddPronunciationDictionaryResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create_from_rules(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         request_body = ::Elevenlabs::PronunciationDictionaries::Types::BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPost.new(params)
@@ -63,8 +73,15 @@ module Elevenlabs
       end
 
       # Get metadata for a pronunciation dictionary
+      #
+      # @param pronunciation_dictionary_id [String] The id of the pronunciation dictionary
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetPronunciationDictionaryWithRulesResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :pronunciation_dictionary_id' if params[:pronunciation_dictionary_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -85,8 +102,16 @@ module Elevenlabs
       end
 
       # Partially update the pronunciation dictionary without changing the version
+      #
+      # @param pronunciation_dictionary_id [String] The id of the pronunciation dictionary
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Types::BodyUpdatePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDPatch}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetPronunciationDictionaryMetadataResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :pronunciation_dictionary_id' if params[:pronunciation_dictionary_id].to_s.empty?
         request_body = ::Elevenlabs::PronunciationDictionaries::Types::BodyUpdatePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDPatch.new(params.except(:pronunciation_dictionary_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -118,8 +143,15 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param dictionary_id [String] The id of the pronunciation dictionary
+      # @param version_id [String] The id of the pronunciation dictionary version
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def download(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :dictionary_id' if params[:dictionary_id].to_s.empty?
+        raise ArgumentError, 'missing keyword: :version_id' if params[:version_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -136,6 +168,15 @@ module Elevenlabs
       end
 
       # Get a list of the pronunciation dictionaries you have access to and their metadata
+      #
+      # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+      # @param page_size [Integer, nil] How many pronunciation dictionaries to return at maximum. Can not exceed 100, defaults to 30.
+      # @param sort [String, nil] Which field to sort by, one of 'created_at_unix' or 'name'.
+      # @param sort_direction [String, nil] Which direction to sort the voices in. 'ascending' or 'descending'.
+      # @param include_archived [Boolean, nil] Whether to include archived pronunciation dictionaries in the response.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetPronunciationDictionariesMetadataResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}

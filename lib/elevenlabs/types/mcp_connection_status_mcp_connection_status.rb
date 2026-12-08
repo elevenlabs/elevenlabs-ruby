@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # MCP connection status with array of integration statuses.
     class McpConnectionStatusMcpConnectionStatus < ::Elevenlabs::Internal::Types::Model
       field :integrations, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::McpConnectionStatusMcpConnectionStatusIntegrationsItem] }, optional: true, nullable: false
 

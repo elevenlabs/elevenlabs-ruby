@@ -5,7 +5,9 @@ module Elevenlabs
     class MessagesSearchResponse < ::Elevenlabs::Internal::Types::Model
       field :meta, -> { ::Elevenlabs::Types::ListResponseMeta }, optional: true, nullable: false
       field :results, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::MessagesSearchResult] }, optional: false, nullable: false
+      # Cursor for the next page of results
       field :next_cursor, -> { String }, optional: true, nullable: true
+      # Whether there are more results available
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

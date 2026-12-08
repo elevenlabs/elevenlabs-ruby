@@ -6,6 +6,7 @@ module Elevenlabs
       field :type, -> { ::Elevenlabs::Types::StateUpdateInputType }, optional: true, nullable: false
       field :variable_name, -> { String }, optional: false, nullable: false
       field :expression, -> { ::Elevenlabs::Types::AstNodeInput }, optional: false, nullable: false
+      # When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.
       field :required, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

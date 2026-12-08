@@ -9,6 +9,10 @@ module Elevenlabs
         end
 
         # The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::ResellerTierResponse>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],

@@ -101,10 +101,6 @@ module Elevenlabs
       @webhooks ||= Webhooks::Client.new(client: @raw_client)
     end
 
-    def music
-      @music ||= Music::Client.new(client: @raw_client)
-    end
-
     def speech_to_text
       @speech_to_text ||= SpeechToText::Client.new(client: @raw_client)
     end
@@ -135,6 +131,10 @@ module Elevenlabs
 
     def customer_support
       @customer_support ||= CustomerSupport::Client.new(client: @raw_client)
+    end
+
+    def music
+      @music ||= Music::Client.new(client: @raw_client)
     end
 
     def productions

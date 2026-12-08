@@ -4,7 +4,9 @@ module Elevenlabs
   module Agents
     module Types
       class BodyDuplicateAgentV1ConvaiAgentsAgentIDDuplicatePost < ::Elevenlabs::Internal::Types::Model
+        # The id of an agent. This is returned on agent creation.
         field :agent_id, -> { String }, optional: false, nullable: false
+        # A name to make the agent easier to find
         field :name, -> { String }, optional: true, nullable: true
 
         def self.load(str)

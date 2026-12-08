@@ -11,6 +11,14 @@ module Elevenlabs
         end
 
         # List the dubbing projects in your workspace that you can access, newest first, cursor-paginated. Listed projects carry no `language_ids`; fetch a project, or list its language targets, to see them.
+        #
+        # @param cursor [String, nil] Pass the `next_cursor` from a previous response to fetch the page after it. Omit for the first page.
+        # @param page_size [Integer, nil] Number of projects per page. Clamped to between 1 and 100 rather than rejected, so a larger value returns a full page.
+        # @param status [String, nil] Filter to projects in this status: `queued`, `preparing`, `ready`, or `failed`. Omit to return every status.
+        # @param sort_direction [String, nil] Sort by creation time; newest first by default.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::DubbingProjectListResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -45,6 +53,11 @@ module Elevenlabs
         # Creating a project incurs a minimum charge of one language: you are charged for at least one language's dubbing when the project is created, before any output exists. This charge prepays the first language target — the first target you add, or the one queued via `target_language`, consumes it — and each additional language is charged separately.
         #
         # Preparation can take minutes on a long source, so we recommend passing `webhook_ids` to be notified when the project turns `ready` or `failed`, rather than polling for it.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Dubbing::Project::Types::BodyCreateDubbingProjectV1DubbingProjectPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::DubbingProjectResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -78,8 +91,15 @@ module Elevenlabs
         end
 
         # Full project detail, including the IDs of every language target under it. To follow a project to `ready`, we recommend a `webhook_ids` subscription rather than polling this endpoint.
+        #
+        # @param project_id [String] Identifier of the dubbing project to fetch.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::DubbingProjectResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -100,8 +120,15 @@ module Elevenlabs
         end
 
         # Delete a project, every language target under it, and their stored media and outputs. This cannot be undone, and a dub already running is still billed.
+        #
+        # @param project_id [String] Identifier of the dubbing project to delete.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [nil]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

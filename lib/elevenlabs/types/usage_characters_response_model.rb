@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class UsageCharactersResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The time axis with unix timestamps for each day.
       field :time, -> { ::Elevenlabs::Internal::Types::Array[Integer] }, optional: false, nullable: false
+      # The usage of each breakdown type along the time axis.
       field :usage, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Internal::Types::Array[Float]] }, optional: false, nullable: false
 
       def self.load(str)

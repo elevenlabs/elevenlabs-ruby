@@ -2,6 +2,14 @@
 
 module Elevenlabs
   module Types
+    # Additional properties describing a Tool to clients.
+    #
+    # `NOTE`: all properties in ToolAnnotations are **hints**.
+    # They are not guaranteed to provide a faithful description of
+    # tool behavior (including descriptive properties like `title`).
+    #
+    # Clients should never make tool use decisions based on ToolAnnotations
+    # received from untrusted servers.
     class ToolAnnotations < ::Elevenlabs::Internal::Types::Model
       field :title, -> { String }, optional: true, nullable: true
       field :read_only_hint, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true, api_name: 'readOnlyHint'

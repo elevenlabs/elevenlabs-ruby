@@ -5,6 +5,7 @@ module Elevenlabs
     module KnowledgeBase
       module Types
         class BodyComputeRagIndexesInBatchV1ConvaiKnowledgeBaseRagIndexPost < ::Elevenlabs::Internal::Types::Model
+          # List of requested RAG indexes. Minimum 1, maximum 100 items.
           field :items, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::GetOrCreateRagIndexRequestModel] }, optional: false, nullable: false
 
           def validate!

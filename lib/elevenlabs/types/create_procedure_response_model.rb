@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CreateProcedureResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the created procedure
       field :procedure_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

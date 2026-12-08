@@ -8,6 +8,7 @@ module Elevenlabs
       field :content_type, -> { String }, optional: true, nullable: true
       field :mood_and_style, -> { String }, optional: true, nullable: true
       field :composition_notes, -> { String }, optional: true, nullable: true
+      # Readable text overlaid or shown in the image, if any.
       field :visible_text, -> { String }, optional: true, nullable: true
       field :subjects, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ImageSubject] }, optional: true, nullable: false
 

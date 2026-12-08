@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class UserMessageInputItem < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::UserMessageInputItemType }, optional: false, nullable: false
+      # The parts of the message: at most one text part and up to 5 file parts.
       field :content, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::UserMessageInputItemContentItem] }, optional: false, nullable: false
 
       def validate!

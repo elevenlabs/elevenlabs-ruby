@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class CreateAgentBranchResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the created branch
       field :created_branch_id, -> { String }, optional: false, nullable: false
+      # ID of the first version on the created branch
       field :created_version_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

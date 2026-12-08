@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Update an existing client's information.
     class UpdateClientParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::UpdateClientParamsSmbToolType }, optional: true, nullable: false
 

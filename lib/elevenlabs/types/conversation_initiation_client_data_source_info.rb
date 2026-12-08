@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Information about the source of conversation initiation
     class ConversationInitiationClientDataSourceInfo < ::Elevenlabs::Internal::Types::Model
+      # Source of the conversation initiation
       field :source, -> { ::Elevenlabs::Types::ConversationInitiationClientDataSourceInfoSource }, optional: true, nullable: false
+      # The SDK version number
       field :version, -> { String }, optional: true, nullable: false
 
       def validate!

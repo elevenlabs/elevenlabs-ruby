@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ImageAvatar < ::Elevenlabs::Internal::Types::Model
+      # The type of the avatar
       field :type, -> { ::Elevenlabs::Types::ImageAvatarType }, optional: true, nullable: false
+      # The URL of the avatar
       field :url, -> { String }, optional: true, nullable: false
 
       def self.load(str)

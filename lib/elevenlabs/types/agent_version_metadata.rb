@@ -11,6 +11,7 @@ module Elevenlabs
       field :time_committed_secs, -> { Integer }, optional: false, nullable: false
       field :parents, -> { ::Elevenlabs::Types::AgentVersionParents }, optional: false, nullable: false
       field :access_info, -> { ::Elevenlabs::Types::ResourceAccessInfo }, optional: true, nullable: false
+      # For a merge into the main branch, the people who published the merged changes on the source branch (access_info is whoever ran the merge). Null when not recorded.
       field :merged_authors, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ResourceAccessInfo] }, optional: true, nullable: true
 
       def self.load(str)

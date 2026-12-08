@@ -6,7 +6,9 @@ module Elevenlabs
       module Tags
         module Types
           class CreateConversationTagRequestModel < ::Elevenlabs::Internal::Types::Model
+            # Display title of the tag.
             field :title, -> { String }, optional: false, nullable: false
+            # Optional free-text description.
             field :description, -> { String }, optional: true, nullable: true
 
             def validate!

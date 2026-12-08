@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class PendingCancellationResponseModel < ::Elevenlabs::Internal::Types::Model
       field :kind, -> { ::Elevenlabs::Types::PendingCancellationResponseModelKind }, optional: true, nullable: false
+      # The timestamp of the cancellation.
       field :timestamp_seconds, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

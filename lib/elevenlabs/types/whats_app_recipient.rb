@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed.
     class WhatsAppRecipient < ::Elevenlabs::Internal::Types::Model
       field :phone, -> { String }, optional: true, nullable: true
       field :bsuid, -> { String }, optional: true, nullable: true

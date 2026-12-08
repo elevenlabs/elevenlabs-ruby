@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class DefaultSharingGroupConfig < ::Elevenlabs::Internal::Types::Model
+      # The ID of the group to share with
       field :group_id, -> { String }, optional: false, nullable: false
+      # The permission level to grant to the group
       field :permission_level, -> { ::Elevenlabs::Types::DefaultSharingGroupConfigPermissionLevel }, optional: false, nullable: false
 
       def self.load(str)

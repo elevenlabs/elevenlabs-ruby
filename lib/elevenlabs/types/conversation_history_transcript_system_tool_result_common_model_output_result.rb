@@ -26,6 +26,8 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::TransferToNumberResultExotelSuccessModel }, key: 'transfer_to_number_exotel_success'
       member -> { ::Elevenlabs::Types::TransferToNumberResultSipSuccessModel }, key: 'transfer_to_number_sip_success'
       member -> { ::Elevenlabs::Types::TransferToNumberResultTwilioSuccessModel }, key: 'transfer_to_number_twilio_success'
+      member -> { ::Elevenlabs::Types::UpdateStateToolErrorModelOutput }, key: 'update_state_error'
+      member -> { ::Elevenlabs::Types::UpdateStateToolSuccessModelOutput }, key: 'update_state_success'
       member -> { ::Elevenlabs::Types::VoiceMailDetectionResultSuccessModel }, key: 'voicemail_detection_success'
 
       def self.load(str)

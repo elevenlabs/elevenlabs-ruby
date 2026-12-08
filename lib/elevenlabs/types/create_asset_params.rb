@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class CreateAssetParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::CreateAssetParamsSmbToolType }, optional: true, nullable: false
+      # Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
       field :per_resource_timezones, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Execution-related properties for a tool (2025-11-25 only).
     class ToolExecution < ::Elevenlabs::Internal::Types::Model
       field :task_support, -> { ::Elevenlabs::Types::ToolExecutionTaskSupport }, optional: true, nullable: true, api_name: 'taskSupport'
 

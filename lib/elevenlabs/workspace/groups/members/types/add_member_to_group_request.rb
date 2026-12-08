@@ -6,7 +6,9 @@ module Elevenlabs
       module Members
         module Types
           class AddMemberToGroupRequest < ::Elevenlabs::Internal::Types::Model
+            # The ID of the target group.
             field :group_id, -> { String }, optional: false, nullable: false
+            # The email of the target workspace member.
             field :email, -> { String }, optional: false, nullable: false
 
             def self.load(str)

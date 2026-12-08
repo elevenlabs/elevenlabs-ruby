@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class LlmUsageOutput < ::Elevenlabs::Internal::Types::Model
+      # Token usage and USD price per LLM, keyed by model ID and broken down by token category.
       field :model_usage, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::LlmInputOutputTokensUsage] }, optional: true, nullable: false
 
       def self.load(str)

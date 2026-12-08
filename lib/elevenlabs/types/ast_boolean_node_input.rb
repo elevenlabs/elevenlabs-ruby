@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstBooleanNodeInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstBooleanNodeInputType }, optional: true, nullable: false
+      # Value of this literal.
       field :value, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

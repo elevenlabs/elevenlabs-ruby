@@ -5,7 +5,9 @@ module Elevenlabs
     module Collections
       module Types
         class BodyCreateVoiceCollectionV1VoicesCollectionsPost < ::Elevenlabs::Internal::Types::Model
+          # Title of the collection to create/update.
           field :title, -> { String }, optional: false, nullable: false
+          # Icon of the collection to create/update.
           field :icon, -> { String }, optional: false, nullable: false
 
           def validate!

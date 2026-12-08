@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Handle an outbound call via Twilio
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Twilio::Types::BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TwilioOutboundCallResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def outbound_call(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Twilio::Types::BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost.new(params)
@@ -34,6 +39,11 @@ module Elevenlabs
         end
 
         # Register a Twilio call and return TwiML to connect the call
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Twilio::Types::BodyRegisterATwilioCallAndReturnTwiMlV1ConvaiTwilioRegisterCallPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def register_call(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Twilio::Types::BodyRegisterATwilioCallAndReturnTwiMlV1ConvaiTwilioRegisterCallPost.new(params)

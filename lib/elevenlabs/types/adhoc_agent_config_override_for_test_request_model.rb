@@ -5,6 +5,7 @@ module Elevenlabs
     class AdhocAgentConfigOverrideForTestRequestModel < ::Elevenlabs::Internal::Types::Model
       field :conversation_config, -> { ::Elevenlabs::Types::ConversationalConfig }, optional: true, nullable: false
       field :platform_settings, -> { ::Elevenlabs::Types::AgentPlatformSettingsRequestModel }, optional: true, nullable: false
+      # A workflow to run instead of the agent's. It replaces the agent's workflow whole.
       field :workflow, -> { ::Elevenlabs::Types::AgentWorkflowRequestModel }, optional: true, nullable: false
 
       def self.load(str)

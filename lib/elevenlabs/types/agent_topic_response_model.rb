@@ -11,6 +11,7 @@ module Elevenlabs
       field :x2d, -> { Float }, optional: true, nullable: true, api_name: 'x_2d'
       field :y2d, -> { Float }, optional: true, nullable: true, api_name: 'y_2d'
       field :metrics, -> { ::Elevenlabs::Types::TopicMetricsAggregate }, optional: true, nullable: true
+      # Success rate across the topic's evaluation criteria, weighted by scored conversations. Returned regardless of include_evaluation_criteria.
       field :success_rate, -> { Float }, optional: true, nullable: true
 
       def self.load(str)

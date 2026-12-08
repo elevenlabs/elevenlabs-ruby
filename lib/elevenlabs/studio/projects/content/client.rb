@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Updates Studio project content.
+          #
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Content::Types::BodyUpdateStudioProjectContentV1StudioProjectsProjectIDContentPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::EditProjectResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             body = ::Elevenlabs::Internal::Multipart::FormData.new
             body.add(name: 'from_url', value: params[:from_url]) if params.key?(:from_url)
             body.add_file(name: 'from_document', file: params[:from_document]) if params.key?(:from_document)

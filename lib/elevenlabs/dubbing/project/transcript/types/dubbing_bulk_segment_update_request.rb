@@ -5,8 +5,11 @@ module Elevenlabs
     module Project
       module Transcript
         module Types
+          # Edit several source segments at once, applied atomically (all succeed or none do).
           class DubbingBulkSegmentUpdateRequest < ::Elevenlabs::Internal::Types::Model
+            # Identifier of the dubbing project.
             field :project_id, -> { String }, optional: false, nullable: false
+            # Map of segment ID to the partial update to apply to that segment. At least one entry and at most 500.
             field :segments, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::DubbingSegmentUpdateRequest] }, optional: false, nullable: false
 
             def self.load(str)

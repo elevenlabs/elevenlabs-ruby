@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class GetVoiceAccentsResponseModel < ::Elevenlabs::Internal::Types::Model
+      # A list of available voice accents.
       field :accents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::VoiceAccentResponseModel] }, optional: false, nullable: false
 
       def self.load(str)

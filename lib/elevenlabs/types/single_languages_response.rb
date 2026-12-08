@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SingleLanguagesResponse < ::Elevenlabs::Internal::Types::Model
+      # Indicates this response contains single languages (not source-to-destination pairs).
       field :kind, -> { ::Elevenlabs::Types::SingleLanguagesResponseKind }, optional: true, nullable: false
+      # The list of available languages.
       field :languages, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::LanguageInfo] }, optional: false, nullable: false
 
       def self.load(str)

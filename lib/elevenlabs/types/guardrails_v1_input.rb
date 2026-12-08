@@ -7,6 +7,7 @@ module Elevenlabs
       field :focus, -> { ::Elevenlabs::Types::FocusGuardrail }, optional: true, nullable: false
       field :prompt_injection, -> { ::Elevenlabs::Types::PromptInjectionGuardrail }, optional: true, nullable: false
       field :content, -> { ::Elevenlabs::Types::ContentGuardrailInput }, optional: true, nullable: false
+      # Container for custom guardrails, matching ModerationGuardrail pattern
       field :custom, -> { ::Elevenlabs::Types::CustomGuardrailInput }, optional: true, nullable: false
 
       def self.load(str)

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class PostDialDigitsDynamicVariable < ::Elevenlabs::Internal::Types::Model
+      # The dynamic variable name to resolve
       field :value, -> { String }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::PostDialDigitsDynamicVariableType }, optional: true, nullable: false
 

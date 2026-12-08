@@ -5,11 +5,17 @@ module Elevenlabs
     module MergeProposals
       module Types
         class BodyUpdateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDPatch < ::Elevenlabs::Internal::Types::Model
+          # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
+          # Unique identifier for the merge_proposal.
           field :merge_proposal_id, -> { String }, optional: false, nullable: false
+          # New title for the merge_proposal.
           field :title, -> { String }, optional: true, nullable: true
+          # New description for the merge_proposal.
           field :description, -> { String }, optional: true, nullable: true
+          # Replacement list of user IDs to request a review from.
           field :requested_reviewer_user_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
+          # When true, close the merge_proposal without merging.
           field :close, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
           def validate!

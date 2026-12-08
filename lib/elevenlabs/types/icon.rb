@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # An optionally-sized icon for display in a user interface (2025-11-25+).
     class Icon < ::Elevenlabs::Internal::Types::Model
       field :src, -> { String }, optional: false, nullable: false
       field :mime_type, -> { String }, optional: true, nullable: true, api_name: 'mimeType'

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # The template a business-initiated conversation opened with, and how far it got.
     class WhatsAppOpeningMessage < ::Elevenlabs::Internal::Types::Model
       field :template_name, -> { String }, optional: false, nullable: false
       field :wamid, -> { String }, optional: true, nullable: true

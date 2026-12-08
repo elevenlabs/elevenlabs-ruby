@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Change the seat count of an existing group session registration.
     class UpdateGroupSessionSeatsParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::UpdateGroupSessionSeatsParamsSmbToolType }, optional: true, nullable: false
 

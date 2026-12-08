@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AudioRefChunk < ::Elevenlabs::Internal::Types::Model
+      # The ID of the song to source the chunk from. You can find the song ID in the response headers when you generate a song.
       field :song_id, -> { String }, optional: false, nullable: false
       field :range, -> { ::Elevenlabs::Types::TimeRange }, optional: false, nullable: false
 

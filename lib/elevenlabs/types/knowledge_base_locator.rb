@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class KnowledgeBaseLocator < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::KnowledgeBaseDocumentType }, optional: false, nullable: false
+      # The name of the knowledge base
       field :name, -> { String }, optional: false, nullable: false
+      # The ID of the knowledge base
       field :id, -> { String }, optional: false, nullable: false
       field :usage_mode, -> { ::Elevenlabs::Types::DocumentUsageModeEnum }, optional: true, nullable: false
 

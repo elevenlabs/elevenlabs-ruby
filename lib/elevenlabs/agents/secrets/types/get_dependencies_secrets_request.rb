@@ -9,8 +9,10 @@ module Elevenlabs
 
           field :resource_type, -> { ::Elevenlabs::Types::SecretDependencyResourceType }, optional: false, nullable: false
 
+          # How many dependency items to return per page.
           field :page_size, -> { Integer }, optional: true, nullable: true
 
+          # Used for fetching next page. Cursor is returned in the response.
           field :cursor, -> { String }, optional: true, nullable: true
         end
       end

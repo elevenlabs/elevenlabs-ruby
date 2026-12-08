@@ -4,7 +4,10 @@ module Elevenlabs
   module Types
     class WorkflowStartNodeModelOutput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::WorkflowStartNodeModelOutputType }, optional: false, nullable: false
+      # Human-readable label for the node used throughout the UI.
+      field :label, -> { String }, optional: false, nullable: true
       field :position, -> { ::Elevenlabs::Types::PositionOutput }, optional: false, nullable: false
+      # The ids of outgoing edges in the order they should be evaluated.
       field :edge_order, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
       def self.load(str)

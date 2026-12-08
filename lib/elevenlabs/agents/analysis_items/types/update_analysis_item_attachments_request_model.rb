@@ -5,6 +5,7 @@ module Elevenlabs
     module AnalysisItems
       module Types
         class UpdateAnalysisItemAttachmentsRequestModel < ::Elevenlabs::Internal::Types::Model
+          # ID of the requested analysis item.
           field :analysis_item_id, -> { String }, optional: false, nullable: false
           field :source, -> { ::Elevenlabs::Types::AnalysisItemSource }, optional: false, nullable: false
           field :attach, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AnalysisItemAttachmentDestination] }, optional: true, nullable: false

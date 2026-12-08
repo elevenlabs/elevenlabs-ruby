@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstDynamicVariableNodeOutput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstDynamicVariableNodeOutputType }, optional: false, nullable: false
+      # The name of the dynamic variable.
       field :name, -> { String }, optional: false, nullable: false
 
       def self.load(str)

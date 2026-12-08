@@ -6,7 +6,9 @@ module Elevenlabs
       module Documents
         module Types
           class BodyBulkMoveEntitiesToFolderV1ConvaiKnowledgeBaseBulkMovePost < ::Elevenlabs::Internal::Types::Model
+            # The ids of documents or folders from the knowledge base.
             field :document_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+            # The folder to move the entities to. If not set, the entities will be moved to the root folder.
             field :move_to, -> { String }, optional: true, nullable: true
 
             def validate!

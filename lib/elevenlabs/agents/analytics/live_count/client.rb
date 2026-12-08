@@ -10,6 +10,12 @@ module Elevenlabs
           end
 
           # Get the live count of the ongoing conversations.
+          #
+          # @param agent_id [String, nil] The id of an agent to restrict the analytics to.
+          # @param agent_ids [Array<String>, nil] Restrict analytics to the union of the given agents. Takes precedence over `agent_id` when both are supplied.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetLiveCountResponse]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             query_params = {}

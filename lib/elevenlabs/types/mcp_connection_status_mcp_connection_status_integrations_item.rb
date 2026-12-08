@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Status of a single MCP integration/server.
     class McpConnectionStatusMcpConnectionStatusIntegrationsItem < ::Elevenlabs::Internal::Types::Model
       field :integration_id, -> { String }, optional: false, nullable: false
       field :integration_type, -> { ::Elevenlabs::Types::McpConnectionStatusMcpConnectionStatusIntegrationsItemIntegrationType }, optional: false, nullable: false

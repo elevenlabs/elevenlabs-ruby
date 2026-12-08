@@ -11,8 +11,16 @@ module Elevenlabs
         end
 
         # Calculates expected number of LLM tokens needed for the specified agent.
+        #
+        # @param agent_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::LlmUsage::Types::LlmUsageCalculatorRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::LlmUsageCalculatorResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def calculate_for_agent(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           request_body = ::Elevenlabs::Agents::LlmUsage::Types::LlmUsageCalculatorRequestModel.new(params.except(:agent_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -36,6 +44,11 @@ module Elevenlabs
         end
 
         # Returns a list of LLM models and the expected cost for using them based on the provided values.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::LlmUsage::Types::LlmUsageCalculatorPublicRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::LlmUsageCalculatorResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def calculate(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::LlmUsage::Types::LlmUsageCalculatorPublicRequestModel.new(params)

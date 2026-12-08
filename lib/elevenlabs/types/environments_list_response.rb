@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class EnvironmentsListResponse < ::Elevenlabs::Internal::Types::Model
+      # All workspace environments, 'production' first. Variables without a value for an environment fall back to their production value.
       field :environments, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::EnvironmentResponse] }, optional: false, nullable: false
 
       def self.load(str)

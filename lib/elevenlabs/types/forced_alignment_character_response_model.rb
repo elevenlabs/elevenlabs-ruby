@@ -2,9 +2,13 @@
 
 module Elevenlabs
   module Types
+    # Model representing a single character with its timing information from the aligner.
     class ForcedAlignmentCharacterResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The character that was transcribed.
       field :text, -> { String }, optional: false, nullable: false
+      # The start time of the character in seconds.
       field :start, -> { Float }, optional: false, nullable: false
+      # The end time of the character in seconds.
       field :end_, -> { Float }, optional: false, nullable: false, api_name: 'end'
 
       def self.load(str)

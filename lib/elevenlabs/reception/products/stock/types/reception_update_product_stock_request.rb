@@ -6,10 +6,15 @@ module Elevenlabs
       module Stock
         module Types
           class ReceptionUpdateProductStockRequest < ::Elevenlabs::Internal::Types::Model
+            # ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
             field :product_id, -> { String }, optional: false, nullable: false
+            # The customer workspace a reseller's API key acts on.
             field :xi_workspace_id, -> { String }, optional: false, nullable: false, api_name: 'xi-workspace-id'
+            # Location whose count is set.
             field :location_id, -> { String }, optional: false, nullable: false
+            # The new on-hand quantity.
             field :on_hand, -> { Integer }, optional: false, nullable: false
+            # On-hand value the caller last saw. The write is rejected with a 409 if it no longer matches, so a sale made while the caller was editing is never overwritten.
             field :expected_on_hand, -> { Integer }, optional: false, nullable: false
 
             def validate!

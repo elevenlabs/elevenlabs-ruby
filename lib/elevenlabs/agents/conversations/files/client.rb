@@ -20,8 +20,15 @@ module Elevenlabs
           # from this call.
           #
           # @return [Enumerator]
+          # @param conversation_id [String] The id of the conversation you're taking the action on.
+          # @param file_id [String] The file ID returned when it was uploaded.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :file_id' if params[:file_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -38,8 +45,17 @@ module Elevenlabs
           end
 
           # Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
+          #
+          # @param file_id [String]
+          # @param conversation_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConvAiFileUploadResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :file_id' if params[:file_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',
@@ -60,8 +76,16 @@ module Elevenlabs
           end
 
           # Upload an image, PDF, or text file for a conversation. Returns a unique file ID that can be used to reference the file in the conversation.
+          #
+          # @param conversation_id [String]
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Files::Types::BodyUploadFileV1ConvaiConversationsConversationIDFilesPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConvAiFileUploadResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             body = ::Elevenlabs::Internal::Multipart::FormData.new
             body.add_file(name: 'file', file: params[:file]) if params.key?(:file)
             request = ::Elevenlabs::Internal::Multipart::Request.new(

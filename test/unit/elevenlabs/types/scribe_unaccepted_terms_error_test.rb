@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ScribeUnacceptedTermsErrorTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'unaccepted_terms', 'error' => 'test-value' }
+    wire = { 'message_type' => 'unaccepted_terms', 'error' => 'test-value', 'channel_index' => 1 }
 
     instance = ::Elevenlabs::Types::ScribeUnacceptedTermsError.new(wire)
 

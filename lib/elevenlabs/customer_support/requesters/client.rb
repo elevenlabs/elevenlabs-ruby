@@ -9,6 +9,13 @@ module Elevenlabs
         end
 
         # List active Agents Users for the workspace as support requesters. Requires support read permission.
+        #
+        # @param ids [Array<String>, nil] Only return requesters with these IDs.
+        # @param page_size [Integer, nil] Number of requesters to return.
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PaginatedResultTicketRequesterResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -36,6 +43,11 @@ module Elevenlabs
         end
 
         # Import the members of a connected Slack workspace as support requesters. Requires support write permission.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Requesters::Types::SyncSlackRequestersRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::SyncSlackRequestersResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def sync_slack(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::CustomerSupport::Requesters::Types::SyncSlackRequestersRequest.new(params)

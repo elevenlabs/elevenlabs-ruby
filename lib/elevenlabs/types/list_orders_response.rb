@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ListOrdersResponse < ::Elevenlabs::Internal::Types::Model
+      # The list of orders matching the query.
       field :orders, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::OrderSummary] }, optional: false, nullable: false
 
       def self.load(str)

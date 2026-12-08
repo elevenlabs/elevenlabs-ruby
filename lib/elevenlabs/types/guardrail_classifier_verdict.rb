@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class GuardrailClassifierVerdict < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::GuardrailClassifierVerdictType }, optional: true, nullable: false
+      # Classifier score for the triggered category, from 0 to 1.
       field :score, -> { Float }, optional: false, nullable: false
+      # Score at or above which the guardrail triggers.
       field :threshold, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

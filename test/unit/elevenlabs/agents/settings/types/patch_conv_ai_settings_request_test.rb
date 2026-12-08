@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class PatchConvAiSettingsRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'conversation_initiation_client_data_webhook' => { 'url' => 'test-value', 'request_headers' => { 'key' => 'test-value' } }, 'webhooks' => { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'exclude_transcript' => true, 'send_audio' => true }, 'can_use_mcp_servers' => true, 'rag_retention_period_days' => 30, 'conversation_embedding_retention_days' => 365, 'default_livekit_stack' => 'standard', 'user_memory' => { 'retention_days' => 3650 } }
+    wire = { 'conversation_initiation_client_data_webhook' => { 'url' => 'test-value', 'request_headers' => { 'key' => 'test-value' } }, 'webhooks' => { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'include_envelope' => true, 'exclude_transcript' => true, 'send_audio' => true }, 'can_use_mcp_servers' => true, 'rag_retention_period_days' => 30, 'conversation_embedding_retention_days' => 365, 'default_livekit_stack' => 'standard', 'user_memory' => { 'retention_days' => 3650 } }
 
     instance = ::Elevenlabs::Agents::Settings::Types::PatchConvAiSettingsRequest.new(wire)
 

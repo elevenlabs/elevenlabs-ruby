@@ -2,10 +2,16 @@
 
 module Elevenlabs
   module Types
+    # The agent's data collection items that steer follow-up calls. Each defaults
+    # to the built-in item for its purpose; `null` turns it off.
     class DataCollectionConfig < ::Elevenlabs::Internal::Types::Model
+      # The item holding when the contact asked to be called back.
       field :callback_time, -> { String }, optional: true, nullable: true
+      # The item holding another number the contact asked to be called on.
       field :redirect_phone_number, -> { String }, optional: true, nullable: true
+      # The item that is true when the contact asked not to be called again.
       field :stop, -> { String }, optional: true, nullable: true
+      # Copies data collection results into dynamic variables for later calls: each key is a data collection item ID and its value the variable's name.
       field :mappings, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
       def validate!

@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Handle an outbound call via Exotel Connect API
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Exotel::Types::BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ExotelOutboundCallResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def outbound_call(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Exotel::Types::BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPost.new(params)

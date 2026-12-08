@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class OrderDeliverablesResponse < ::Elevenlabs::Internal::Types::Model
+      # The list of delivered files for the order. Empty if the order is not yet completed.
       field :deliverables, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DeliverableInfo] }, optional: false, nullable: false
 
       def self.load(str)

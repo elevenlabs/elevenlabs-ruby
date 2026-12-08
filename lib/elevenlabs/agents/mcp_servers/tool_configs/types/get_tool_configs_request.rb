@@ -6,8 +6,10 @@ module Elevenlabs
       module ToolConfigs
         module Types
           class GetToolConfigsRequest < ::Elevenlabs::Internal::Types::Model
+            # ID of the MCP Server.
             field :mcp_server_id, -> { String }, optional: false, nullable: false
 
+            # Name of the MCP tool to retrieve config overrides for.
             field :tool_name, -> { String }, optional: false, nullable: false
           end
         end

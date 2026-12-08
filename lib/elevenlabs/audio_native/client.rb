@@ -10,6 +10,11 @@ module Elevenlabs
       end
 
       # Creates Audio Native enabled project, optionally starts conversion and returns project ID and embeddable HTML snippet.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyCreatesAudioNativeEnabledProjectV1AudioNativePost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AudioNativeCreateProjectResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -48,8 +53,15 @@ module Elevenlabs
       end
 
       # Get player settings for the specific project.
+      #
+      # @param project_id [String] The ID of the Studio project.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::GetAudioNativeProjectSettingsResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get_settings(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -70,8 +82,16 @@ module Elevenlabs
       end
 
       # Updates content for the specific AudioNative Project.
+      #
+      # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeProjectContentV1AudioNativeProjectIDContentPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AudioNativeEditContentResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
         body = ::Elevenlabs::Internal::Multipart::FormData.new
         body.add_file(name: 'file', file: params[:file]) if params.key?(:file)
         body.add(name: 'auto_convert', value: params[:auto_convert]) if params.key?(:auto_convert)
@@ -97,6 +117,11 @@ module Elevenlabs
       end
 
       # Finds an AudioNative project matching the provided URL, extracts content from the URL, updates the project content, and queues it for conversion and auto-publishing.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AudioNativeEditContentResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update_content_from_url(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         request_body = ::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost.new(params)

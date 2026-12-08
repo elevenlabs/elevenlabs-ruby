@@ -2,12 +2,19 @@
 
 module Elevenlabs
   module Types
+    # A standard operating procedure (SOP) the receptionist can run on calls.
     class ReceptionProcedure < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :trigger, -> { String }, optional: false, nullable: false
+      # Step-by-step instructions, as markdown.
       field :body, -> { String }, optional: true, nullable: false
+      # ID of the procedure.
       field :id, -> { String }, optional: true, nullable: false
+      # Unix timestamp (seconds since epoch)
       field :created_at_unix, -> { Integer }, optional: true, nullable: false
+      # When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+      field :updated_at_unix, -> { Integer }, optional: true, nullable: true
+      # Set when the procedure was copied from an integration's template; null for procedures you create.
       field :source_key, -> { String }, optional: true, nullable: true
 
       def validate!

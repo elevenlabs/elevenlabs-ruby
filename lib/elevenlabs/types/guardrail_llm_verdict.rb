@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class GuardrailLlmVerdict < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::GuardrailLlmVerdictType }, optional: true, nullable: false
+      # The LLM's explanation for its decision.
       field :rationale, -> { String }, optional: false, nullable: false
 
       def self.load(str)

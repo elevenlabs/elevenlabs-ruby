@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class QuoteInfo < ::Elevenlabs::Internal::Types::Model
+      # The quoted price for this item in USD. Use the order's total_amount_usd for the combined order total.
       field :amount_usd, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

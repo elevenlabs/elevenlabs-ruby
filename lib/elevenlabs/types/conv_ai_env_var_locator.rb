@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Used to reference an environment variable by label.
     class ConvAiEnvVarLocator < ::Elevenlabs::Internal::Types::Model
       field :env_var_label, -> { String }, optional: false, nullable: false
 

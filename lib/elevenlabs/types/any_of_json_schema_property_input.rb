@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class AnyOfJSONSchemaPropertyInput < ::Elevenlabs::Internal::Types::Model
+      # The object shapes the value can take.
       field :any_of, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ObjectJSONSchemaPropertyInput] }, optional: false, nullable: false
+      # The property every branch declares as a required string with a single enum value; that value names the branch.
       field :discriminator, -> { String }, optional: false, nullable: false
+      # What the value is, for the LLM.
       field :description, -> { String }, optional: true, nullable: false
 
       def validate!

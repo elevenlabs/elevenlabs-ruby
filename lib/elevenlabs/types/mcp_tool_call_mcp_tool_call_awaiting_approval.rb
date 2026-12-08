@@ -9,7 +9,8 @@ module Elevenlabs
       field :tool_description, -> { String }, optional: true, nullable: true
       field :parameters, -> { Object }, optional: false, nullable: false
       field :timestamp, -> { String }, optional: true, nullable: false
-      field :state, -> { ::Elevenlabs::Types::McpToolCallMcpToolCall2State }, optional: false, nullable: false
+      field :state, -> { ::Elevenlabs::Types::McpToolCallClientEventAwaitingApprovalDataState }, optional: false, nullable: false
+      # Timeout in seconds for user approval
       field :approval_timeout_secs, -> { Integer }, optional: true, nullable: false
 
       def self.load(str)

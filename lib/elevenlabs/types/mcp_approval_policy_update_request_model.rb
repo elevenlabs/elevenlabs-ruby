@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Request model for updating MCP Server approval mode.
     class McpApprovalPolicyUpdateRequestModel < ::Elevenlabs::Internal::Types::Model
+      # Defines the MCP server-level approval policy for tool execution.
       field :approval_policy, -> { ::Elevenlabs::Types::McpApprovalPolicy }, optional: false, nullable: false
 
       def self.load(str)

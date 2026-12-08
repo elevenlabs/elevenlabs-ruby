@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Metadata for async conversation delivery (Zendesk, Slack, etc.).
     class AsyncConversationMetadata < ::Elevenlabs::Internal::Types::Model
       field :delivery_status, -> { ::Elevenlabs::Types::AsyncConversationMetadataDeliveryStatus }, optional: false, nullable: false
       field :delivery_timestamp, -> { Integer }, optional: false, nullable: false

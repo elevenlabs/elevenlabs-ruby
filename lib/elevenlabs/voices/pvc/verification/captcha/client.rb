@@ -13,8 +13,15 @@ module Elevenlabs
             end
 
             # Get captcha for PVC voice verification.
+            #
+            # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [nil]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
               request = ::Elevenlabs::Internal::JSON::Request.new(
                 base_url: request_options[:base_url],
                 method: 'GET',
@@ -31,8 +38,16 @@ module Elevenlabs
             end
 
             # Submit captcha verification for PVC voice.
+            #
+            # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+            # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Captcha::Types::BodyVerifyPvcVoiceCaptchaV1VoicesPvcVoiceIDCaptchaPost}.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::VerifyPvcVoiceCaptchaResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def verify(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
               body = ::Elevenlabs::Internal::Multipart::FormData.new
               body.add_file(name: 'recording', file: params[:recording]) if params.key?(:recording)
               request = ::Elevenlabs::Internal::Multipart::Request.new(

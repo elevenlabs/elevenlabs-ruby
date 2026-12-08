@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class FileIDSource < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::FileIDSourceType }, optional: false, nullable: false
+      # The ID that `POST /v1/convai/conversations/{conversation_id}/files` returned for this conversation.
       field :file_id, -> { String }, optional: false, nullable: false
 
       def validate!

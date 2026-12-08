@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CommittedTranscriptEntitiesTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'committed_transcript_entities', 'text' => 'test-value', 'entities' => [{ 'text' => 'test-value', 'entity_type' => 'test-value', 'start_char' => 1, 'end_char' => 1 }] }
+    wire = { 'message_type' => 'committed_transcript_entities', 'channel_index' => 1, 'text' => 'test-value', 'entities' => [{ 'text' => 'test-value', 'entity_type' => 'test-value', 'start_char' => 1, 'end_char' => 1 }] }
 
     instance = ::Elevenlabs::Types::CommittedTranscriptEntities.new(wire)
 

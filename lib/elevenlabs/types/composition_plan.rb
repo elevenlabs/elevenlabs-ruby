@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Composition plan for the `music_v2` and `music_v2_5` models. Using this field with any other model will result in an error.
     class CompositionPlan < ::Elevenlabs::Internal::Types::Model
+      # The chunks that make up the generation.
       field :chunks, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::CompositionPlanChunksItem] }, optional: false, nullable: false
 
       def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Identifier for an integration connection that depends on an auth connection
     class DependentIntegrationConnectionIdentifier < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false

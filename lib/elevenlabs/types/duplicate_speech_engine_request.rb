@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DuplicateSpeechEngineRequest < ::Elevenlabs::Internal::Types::Model
+      # Name for the duplicated speech engine. Defaults to the source name.
       field :name, -> { String }, optional: true, nullable: true
 
       def self.load(str)

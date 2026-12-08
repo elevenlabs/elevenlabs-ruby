@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Request model for creating Bearer Auth connections - inherits common settings and includes sensitive fields
     class CreateBearerAuthRequest < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :auth_type, -> { ::Elevenlabs::Types::CreateBearerAuthRequestAuthType }, optional: true, nullable: false

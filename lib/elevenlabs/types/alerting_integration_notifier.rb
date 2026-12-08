@@ -4,8 +4,11 @@ module Elevenlabs
   module Types
     class AlertingIntegrationNotifier < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AlertingIntegrationNotifierType }, optional: true, nullable: false
+      # Integration to deliver to. The server treats an omitted value as ``pagerduty``.
       field :integration_type, -> { ::Elevenlabs::Types::AlertingIntegrationNotifierIntegrationType }, optional: true, nullable: false
+      # ID of the workspace integration connection to deliver alert lifecycle notifications to. The connection's integration must have the monitoring capability and match ``integration_type``.
       field :connection_id, -> { String }, optional: false, nullable: false
+      # ID of the Slack channel to post alert notifications to, e.g. ``C0123456789``. Required when ``integration_type`` is ``slack``. The Slack app must be a member of the channel and have the ``chat:write`` scope, or ``chat:write.public`` for public channels it has not joined.
       field :channel_id, -> { String }, optional: true, nullable: false
 
       def validate!

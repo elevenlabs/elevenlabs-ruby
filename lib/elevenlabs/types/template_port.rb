@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # One input or output port of a published template version.
     class TemplatePort < ::Elevenlabs::Internal::Types::Model
+      # The port id. Input ids are the keys of the `inputs` map on `POST /v1/flows/templates/{template_id}/runs`; output ids are the keys of the `outputs` map on the run response.
       field :id, -> { String }, optional: false, nullable: false
       field :content_schema, -> { ::Elevenlabs::Types::ContentSchema }, optional: false, nullable: false
 

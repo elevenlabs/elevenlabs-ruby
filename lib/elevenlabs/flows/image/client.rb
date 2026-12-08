@@ -11,6 +11,14 @@ module Elevenlabs
         end
 
         # List the image generations created through this API, newest first.
+        #
+        # @param cursor [String, nil] Pagination cursor: the `next_cursor` value of the previous page's response. Omit it for the first page.
+        # @param page_size [Integer, nil] How many generations to return per page.
+        # @param status [String, nil] Only return generations with this lifecycle status.
+        # @param model_id [String, nil] Only return generations of this model.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MediaGenerationListResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -39,6 +47,11 @@ module Elevenlabs
         end
 
         # Start an image generation with the selected model.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Types::ImageGenerationRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MediaGenerationCreateResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -62,8 +75,15 @@ module Elevenlabs
         end
 
         # Retrieve the status of an image generation, and retrieve its output URL once completed.
+        #
+        # @param generation_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MediaGenerationResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :generation_id' if params[:generation_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',

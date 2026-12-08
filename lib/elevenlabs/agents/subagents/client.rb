@@ -11,8 +11,17 @@ module Elevenlabs
         end
 
         # Get a list of agents that use this agent as a subagent.
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param page_size [Integer, nil] How many Agents to return at maximum. Can not exceed 100, defaults to 30.
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetAgentSubagentDependentsResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get_dependents(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           query_params = {}
           query_params['page_size'] = params[:page_size] if params.key?(:page_size)
           query_params['cursor'] = params[:cursor] if params.key?(:cursor)

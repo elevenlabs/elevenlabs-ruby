@@ -5,9 +5,13 @@ module Elevenlabs
     module Pvc
       module Types
         class CreatePvcVoiceRequest < ::Elevenlabs::Internal::Types::Model
+          # The name that identifies this voice. This will be displayed in the dropdown of the website.
           field :name, -> { String }, optional: false, nullable: false
+          # Language used in the samples.
           field :language, -> { String }, optional: false, nullable: false
+          # Description to use for the created voice.
           field :description, -> { String }, optional: true, nullable: true
+          # Labels for the voice. Keys can be language, accent, gender, or age.
           field :labels, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: true
 
           def validate!

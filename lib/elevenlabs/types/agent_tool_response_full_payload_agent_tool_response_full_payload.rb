@@ -12,6 +12,7 @@ module Elevenlabs
       field :is_called, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
       field :full_tool_result, -> { String }, optional: false, nullable: false
       field :truncated, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Tool call status derived from execution flags.
       field :status, -> { ::Elevenlabs::Types::AgentToolResponseFullPayloadAgentToolResponseFullPayloadStatus }, optional: true, nullable: false
 
       def self.load(str)

@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # The result of a bulk source edit: the updated segments and the new revision.
     class DubbingBulkSourceSegmentUpdateResponse < ::Elevenlabs::Internal::Types::Model
+      # The edited segments in their updated state.
       field :segments, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DubbingTranscriptSegment] }, optional: false, nullable: false
+      # The project's source-transcript revision after the edits.
       field :revision, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

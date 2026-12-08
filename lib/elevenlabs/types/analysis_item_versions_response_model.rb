@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Published versions, newest first; current_version_id is the main that unpinned refs resolve to.
     class AnalysisItemVersionsResponseModel < ::Elevenlabs::Internal::Types::Model
       field :versions, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AnalysisItemVersionResponseModel] }, optional: false, nullable: false
       field :current_version_id, -> { String }, optional: false, nullable: false

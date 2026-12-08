@@ -13,6 +13,7 @@ module Elevenlabs
       field :workflow_node_id, -> { String }, optional: true, nullable: true
       field :status, -> { ::Elevenlabs::Types::TestRunStatus }, optional: false, nullable: false
       field :agent_responses, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationHistoryTranscriptCommonModelOutput] }, optional: true, nullable: true
+      # Guardrails observed during this run, including blocks before an agent response.
       field :triggered_guardrails, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TriggeredGuardrailCommonModel] }, optional: true, nullable: false
       field :test_id, -> { String }, optional: false, nullable: false
       field :test_name, -> { String }, optional: true, nullable: false
@@ -22,7 +23,9 @@ module Elevenlabs
       field :root_folder_id, -> { String }, optional: true, nullable: true
       field :root_folder_name, -> { String }, optional: true, nullable: true
       field :environment, -> { String }, optional: true, nullable: true
+      # Credits billed for this test run. None for runs created before cost tracking.
       field :credits_used, -> { Integer }, optional: true, nullable: true
+      # Finalized billing and provider-usage breakdown for this test run.
       field :charging, -> { ::Elevenlabs::Types::ConversationChargingCommonModel }, optional: true, nullable: true
 
       def self.load(str)

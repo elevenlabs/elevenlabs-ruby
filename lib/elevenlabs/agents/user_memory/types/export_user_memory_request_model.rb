@@ -5,7 +5,9 @@ module Elevenlabs
     module UserMemory
       module Types
         class ExportUserMemoryRequestModel < ::Elevenlabs::Internal::Types::Model
+          # The id of an agent.
           field :agent_id, -> { String }, optional: false, nullable: false
+          # ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.
           field :user_id, -> { String }, optional: false, nullable: false
 
           def self.load(str)

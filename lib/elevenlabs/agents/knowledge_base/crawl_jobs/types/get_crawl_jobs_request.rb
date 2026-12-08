@@ -6,6 +6,7 @@ module Elevenlabs
       module CrawlJobs
         module Types
           class GetCrawlJobsRequest < ::Elevenlabs::Internal::Types::Model
+            # The id of the crawl job to retrieve
             field :crawl_job_id, -> { String }, optional: false, nullable: false
           end
         end

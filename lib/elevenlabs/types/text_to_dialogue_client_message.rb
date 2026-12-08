@@ -10,7 +10,9 @@ module Elevenlabs
       field :xi_api_key, -> { String }, optional: true, nullable: false
       field :authorization, -> { String }, optional: true, nullable: false
       field :single_use_token, -> { String }, optional: true, nullable: false
+      # List of voice IDs to register for the connection.
       field :voices, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
+      # Voice settings for the connection.
       field :voice_settings, -> { ::Elevenlabs::Types::TextToDialogueClientMessageVoiceSettings }, optional: true, nullable: false
       field :pronunciation_dictionary_locators, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TextToDialogueClientMessagePronunciationDictionaryLocatorsItem] }, optional: true, nullable: false
 

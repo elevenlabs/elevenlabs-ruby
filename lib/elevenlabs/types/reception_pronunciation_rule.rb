@@ -2,6 +2,10 @@
 
 module Elevenlabs
   module Types
+    # How the receptionist should say one word (or phrase) on calls.
+    #
+    # The rule rewrites only what the receptionist *says* — transcripts, messages
+    # and everything written keep the original spelling.
     class ReceptionPronunciationRule < ::Elevenlabs::Internal::Types::Model
       field :word, -> { String }, optional: false, nullable: false
       field :pronunciation, -> { String }, optional: false, nullable: false

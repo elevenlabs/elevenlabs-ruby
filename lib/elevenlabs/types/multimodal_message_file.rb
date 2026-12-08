@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Deprecated: single attachment, kept for clients that predate `files`. Ignored when `files` is set.
     class MultimodalMessageFile < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::MultimodalMessageFileType }, optional: true, nullable: false
       field :file_id, -> { String }, optional: false, nullable: false

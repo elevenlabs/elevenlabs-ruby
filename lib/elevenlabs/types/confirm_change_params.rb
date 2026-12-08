@@ -2,6 +2,10 @@
 
 module Elevenlabs
   module Types
+    # The owner's spoken answer to changes the assistant read back to them.
+    #
+    # Runs in the agent runtime rather than Reception: it needs the conversation's
+    # chat to check the owner actually answered after hearing the changes.
     class ConfirmChangeParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::ConfirmChangeParamsSmbToolType }, optional: true, nullable: false
 

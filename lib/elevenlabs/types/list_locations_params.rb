@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Params + Reception-proxied ``run()`` for list_locations.
     class ListLocationsParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::ListLocationsParamsSmbToolType }, optional: true, nullable: false
 

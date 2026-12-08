@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class KnowledgeBaseToolInfo < ::Elevenlabs::Internal::Types::Model
+      # Search strategies exposed to the model. Must be non-empty.
       field :enabled_strategies, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SearchStrategy] }, optional: true, nullable: false
 
       def self.load(str)

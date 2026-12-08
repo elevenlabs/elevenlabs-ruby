@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CompileProceduresValidationErrorResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Validation errors keyed by procedure ID.
       field :errors, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ProcedureValidationError]] }, optional: false, nullable: false
 
       def self.load(str)

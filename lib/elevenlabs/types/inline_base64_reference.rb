@@ -2,9 +2,14 @@
 
 module Elevenlabs
   module Types
+    # Media passed inline as base64. Stored as an ephemeral asset with no
+    # guaranteed retention. To keep an input and reuse it, upload via
+    # ``POST /v1/assets`` and pass an ``asset`` reference instead.
     class InlineBase64Reference < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::InlineBase64ReferenceType }, optional: false, nullable: false
+      # The media file's bytes, base64-encoded (standard alphabet). Up to 25MB decoded.
       field :content_base64, -> { String }, optional: false, nullable: false
+      # The MIME type of the encoded media.
       field :mime_type, -> { ::Elevenlabs::Types::InlineBase64ReferenceMimeType }, optional: false, nullable: false
 
       def validate!

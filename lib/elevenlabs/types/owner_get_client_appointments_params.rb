@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Appointments with the booking channel, internal notes and intake answers.
     class OwnerGetClientAppointmentsParams < ::Elevenlabs::Internal::Types::Model
       field :include_cancelled, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :smb_tool_type, -> { ::Elevenlabs::Types::OwnerGetClientAppointmentsParamsSmbToolType }, optional: true, nullable: false

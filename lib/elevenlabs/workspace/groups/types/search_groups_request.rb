@@ -5,6 +5,7 @@ module Elevenlabs
     module Groups
       module Types
         class SearchGroupsRequest < ::Elevenlabs::Internal::Types::Model
+          # Name of the target group.
           field :name, -> { String }, optional: false, nullable: false
         end
       end

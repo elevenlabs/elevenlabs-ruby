@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class DefaultSharingGroupResponseModel < ::Elevenlabs::Internal::Types::Model
       field :group, -> { ::Elevenlabs::Types::WorkspaceGroupResponseModel }, optional: false, nullable: false
+      # The permission level to grant to the group
       field :permission_level, -> { ::Elevenlabs::Types::DefaultSharingGroupResponseModelPermissionLevel }, optional: false, nullable: false
 
       def self.load(str)

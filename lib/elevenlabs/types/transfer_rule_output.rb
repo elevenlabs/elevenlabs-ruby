@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class TransferRuleOutput < ::Elevenlabs::Internal::Types::Model
+      # At most one transfer configuration per telephony provider. A provider without an entry cannot use this transfer rule.
       field :provider_configs, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TransferRuleOutputProviderConfigsItem] }, optional: false, nullable: false
+      # When the agent should pick this transfer. Supports dynamic variables.
       field :condition, -> { String }, optional: false, nullable: false
 
       def self.load(str)

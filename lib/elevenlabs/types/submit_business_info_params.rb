@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Finalize the onboarding interview: create a text knowledge source and mark done.
     class SubmitBusinessInfoParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::SubmitBusinessInfoParamsSmbToolType }, optional: true, nullable: false
 

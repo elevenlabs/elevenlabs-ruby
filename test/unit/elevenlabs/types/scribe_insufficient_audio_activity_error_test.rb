@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ScribeInsufficientAudioActivityErrorTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'insufficient_audio_activity', 'error' => 'test-value' }
+    wire = { 'message_type' => 'insufficient_audio_activity', 'error' => 'test-value', 'channel_index' => 1 }
 
     instance = ::Elevenlabs::Types::ScribeInsufficientAudioActivityError.new(wire)
 

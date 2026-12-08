@@ -6,12 +6,18 @@ module Elevenlabs
       module Drafts
         module Types
           class UpdateProcedureDraftRequestModel < ::Elevenlabs::Internal::Types::Model
+            # Agent ID to get the procedure draft from
             field :agent_id, -> { String }, optional: false, nullable: false
+            # Branch ID to get the procedure draft from
             field :branch_id, -> { String }, optional: false, nullable: false
+            # The procedure ID
             field :procedure_id, -> { String }, optional: false, nullable: false
+            # Procedure name
             field :name, -> { String }, optional: false, nullable: false
+            # Procedure content
             field :content, -> { String }, optional: false, nullable: false
             field :type, -> { ::Elevenlabs::Types::ProcedureType }, optional: false, nullable: false
+            # When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it. Omit this field (or send null) to keep the stored trigger, which is empty on create. Send `""` to clear it. `description` is accepted as an alias.
             field :trigger, -> { String }, optional: true, nullable: true
 
             def validate!

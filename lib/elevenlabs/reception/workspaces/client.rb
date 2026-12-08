@@ -11,6 +11,14 @@ module Elevenlabs
         end
 
         # List workspaces attributed to the caller's reseller, with cursor-based pagination
+        #
+        # @param cursor [String, nil] Pagination cursor from previous response
+        # @param page_size [Integer, nil] Number of workspaces per page
+        # @param search [String, nil] Case-insensitive substring of the business name
+        # @param sort [String, nil] Order of the workspaces, newest first by default
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ResellerWorkspacesResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -39,6 +47,11 @@ module Elevenlabs
         end
 
         # Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Workspaces::Types::ReceptionProvisionResellerWorkspaceRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ProvisionResellerWorkspaceResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Reception::Workspaces::Types::ReceptionProvisionResellerWorkspaceRequest.new(params)
@@ -64,8 +77,16 @@ module Elevenlabs
         end
 
         # Update a customer workspace. Only the fields sent are changed.
+        #
+        # @param workspace_id [String] ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Workspaces::Types::UpdateResellerWorkspaceRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ResellerWorkspaceSummary]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :workspace_id' if params[:workspace_id].to_s.empty?
           request_body = ::Elevenlabs::Reception::Workspaces::Types::UpdateResellerWorkspaceRequest.new(params.except(:workspace_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -89,8 +110,15 @@ module Elevenlabs
         end
 
         # Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
+        #
+        # @param workspace_id [String] ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ResellerWorkspaceOnboardingResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def complete_onboarding(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :workspace_id' if params[:workspace_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'POST',
@@ -108,6 +136,10 @@ module Elevenlabs
             error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
+        end
+
+        def team
+          @team ||= Team::Client.new(client: @client)
         end
       end
     end

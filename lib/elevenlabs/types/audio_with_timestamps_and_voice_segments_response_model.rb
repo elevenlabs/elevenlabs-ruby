@@ -3,9 +3,13 @@
 module Elevenlabs
   module Types
     class AudioWithTimestampsAndVoiceSegmentsResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Base64 encoded audio data
       field :audio_base64, -> { String }, optional: false, nullable: false
+      # Timestamp information for each character in the original text
       field :alignment, -> { ::Elevenlabs::Types::CharacterAlignmentResponseModel }, optional: true, nullable: false
+      # Timestamp information for each character in the normalized text
       field :normalized_alignment, -> { ::Elevenlabs::Types::CharacterAlignmentResponseModel }, optional: true, nullable: false
+      # Voice segments for the audio
       field :voice_segments, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::VoiceSegment] }, optional: false, nullable: false
 
       def self.load(str)

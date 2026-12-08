@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class SpeechEngineError < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::SpeechEngineErrorType }, optional: false, nullable: false
+      # Human-readable description of the error.
       field :message, -> { String }, optional: false, nullable: false
 
       def self.load(str)

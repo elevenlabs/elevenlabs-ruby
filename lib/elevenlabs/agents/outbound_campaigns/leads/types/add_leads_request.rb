@@ -7,6 +7,7 @@ module Elevenlabs
         module Types
           class AddLeadsRequest < ::Elevenlabs::Internal::Types::Model
             field :campaign_id, -> { String }, optional: false, nullable: false
+            # Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
             field :recipients, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SubmitCampaignRecipient] }, optional: false, nullable: false
 
             def validate!

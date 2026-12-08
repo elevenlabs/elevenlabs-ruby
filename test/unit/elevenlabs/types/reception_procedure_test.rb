@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ReceptionProcedureTest < Minitest::Test
   def test_round_trip
-    wire = { 'name' => 'test-value', 'trigger' => 'test-value', 'body' => 'test-value', 'id' => 'test-value', 'created_at_unix' => 1, 'source_key' => 'test-value' }
+    wire = { 'name' => 'test-value', 'trigger' => 'test-value', 'body' => 'test-value', 'id' => 'test-value', 'created_at_unix' => 1, 'updated_at_unix' => 1, 'source_key' => 'test-value' }
 
     instance = ::Elevenlabs::Types::ReceptionProcedure.new(wire)
 

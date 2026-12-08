@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Assign one or more conversation tags to a conversation. Tags that are already assigned are ignored. Tags must belong to the same workspace.
+          #
+          # @param conversation_id [String]
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Tags::Types::AssignConversationTagsRequestModel}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [nil]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def assign(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::Conversations::Tags::Types::AssignConversationTagsRequestModel.new(params.except(:conversation_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -33,8 +41,17 @@ module Elevenlabs
           end
 
           # Remove a single conversation tag from a conversation.
+          #
+          # @param conversation_id [String]
+          # @param tag_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [nil]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def unassign(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :tag_id' if params[:tag_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',
@@ -51,6 +68,12 @@ module Elevenlabs
           end
 
           # List conversation tags for the workspace, ordered by most recently created first.
+          #
+          # @param page_size [Integer, nil] How many conversation tags to return. Can not exceed 100.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetConversationTagsPageResponseModel]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             query_params = {}
@@ -77,6 +100,11 @@ module Elevenlabs
           end
 
           # Create a new conversation tag for the workspace.
+          #
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Tags::Types::CreateConversationTagRequestModel}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConversationTagResponseModel]
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             request_body = ::Elevenlabs::Agents::Conversations::Tags::Types::CreateConversationTagRequestModel.new(params)
@@ -102,8 +130,15 @@ module Elevenlabs
           end
 
           # Get a conversation tag by ID.
+          #
+          # @param tag_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConversationTagResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :tag_id' if params[:tag_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -124,8 +159,16 @@ module Elevenlabs
           end
 
           # Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
+          #
+          # @param tag_id [String]
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Tags::Types::PatchConversationTagRequestModel}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ConversationTagResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def update(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :tag_id' if params[:tag_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::Conversations::Tags::Types::PatchConversationTagRequestModel.new(params.except(:tag_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -149,8 +192,15 @@ module Elevenlabs
           end
 
           # Delete a conversation tag. Restricted to the tag owner or a workspace admin.
+          #
+          # @param tag_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [nil]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :tag_id' if params[:tag_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',

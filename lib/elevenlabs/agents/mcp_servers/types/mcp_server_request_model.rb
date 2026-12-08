@@ -4,6 +4,7 @@ module Elevenlabs
   module Agents
     module McpServers
       module Types
+        # Request model for creating/updating an MCP Server configuration.
         class McpServerRequestModel < ::Elevenlabs::Internal::Types::Model
           field :config, -> { ::Elevenlabs::Types::McpServerConfigInput }, optional: false, nullable: false
 

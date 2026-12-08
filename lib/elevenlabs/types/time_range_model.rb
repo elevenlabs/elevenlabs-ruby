@@ -2,10 +2,16 @@
 
 module Elevenlabs
   module Types
+    # Represents a time-of-day range (e.g., 09:00-17:00) commonly used for
+    # working hours, available hours, or recurring schedules.
     class TimeRangeModel < ::Elevenlabs::Internal::Types::Model
+      # Start hour (0-23)
       field :start_hour, -> { Integer }, optional: false, nullable: false
+      # Start minute (0-59)
       field :start_minute, -> { Integer }, optional: false, nullable: false
+      # End hour (0-24, where 24:00 means midnight end-of-day)
       field :end_hour, -> { Integer }, optional: false, nullable: false
+      # End minute (0-59)
       field :end_minute, -> { Integer }, optional: false, nullable: false
 
       def validate!

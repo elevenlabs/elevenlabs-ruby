@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowEndNodeModelOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'end', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'outcome' => 'success' }
+    wire = { 'type' => 'end', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'outcome' => 'success' }
 
     instance = ::Elevenlabs::Types::WorkflowEndNodeModelOutput.new(wire)
 

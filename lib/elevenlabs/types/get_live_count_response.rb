@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class GetLiveCountResponse < ::Elevenlabs::Internal::Types::Model
+      # The number of active ongoing conversations.
       field :count, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

@@ -5,6 +5,7 @@ module Elevenlabs
     class AgentMessagesPersistedAgent < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AgentMessagesPersistedAgentType }, optional: false, nullable: false
       field :agent_id, -> { String }, optional: false, nullable: false
+      # ID of the agent branch to use for this conversation
       field :branch_id, -> { String }, optional: true, nullable: true
       field :overrides, -> { ::Elevenlabs::Types::AgentMessagesOverrides }, optional: true, nullable: false
 

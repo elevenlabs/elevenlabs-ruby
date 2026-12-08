@@ -6,6 +6,7 @@ module Elevenlabs
       field :start_time_unix_secs, -> { Integer }, optional: false, nullable: false
       field :accepted_time_unix_secs, -> { Integer }, optional: true, nullable: true
       field :call_duration_secs, -> { Integer }, optional: false, nullable: false
+      # Seconds the caller was held in the concurrency wait queue. Excluded from call_duration_secs and from billed time. None when the conversation was never queued.
       field :queue_wait_secs, -> { Float }, optional: true, nullable: true
       field :cost, -> { Integer }, optional: true, nullable: true
       field :deletion_settings, -> { ::Elevenlabs::Types::ConversationDeletionSettings }, optional: true, nullable: false
@@ -23,6 +24,7 @@ module Elevenlabs
       field :features_usage, -> { ::Elevenlabs::Types::FeaturesUsageCommonModel }, optional: true, nullable: false
       field :eleven_assistant, -> { ::Elevenlabs::Types::ConversationHistoryElevenAssistantCommonModel }, optional: true, nullable: false
       field :initiator_id, -> { String }, optional: true, nullable: true
+      # Enum representing the possible sources for conversation initiation.
       field :conversation_initiation_source, -> { ::Elevenlabs::Types::ConversationInitiationSource }, optional: true, nullable: false
       field :conversation_initiation_source_version, -> { String }, optional: true, nullable: true
       field :timezone, -> { String }, optional: true, nullable: true
@@ -32,6 +34,7 @@ module Elevenlabs
       field :agent_created_from, -> { ::Elevenlabs::Types::AgentDefinitionSource }, optional: true, nullable: false
       field :agent_last_updated_from, -> { ::Elevenlabs::Types::AgentDefinitionSource }, optional: true, nullable: false
       field :voice_rewards, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationVoiceRewardModel] }, optional: true, nullable: false
+      # Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).
       field :cost_fiat, -> { Float }, optional: true, nullable: true
 
       def validate!

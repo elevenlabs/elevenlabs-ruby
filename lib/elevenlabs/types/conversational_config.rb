@@ -7,6 +7,7 @@ module Elevenlabs
       field :turn, -> { ::Elevenlabs::Types::TurnConfig }, optional: true, nullable: false
       field :tts, -> { ::Elevenlabs::Types::TtsConversationalConfigInput }, optional: true, nullable: false
       field :conversation, -> { ::Elevenlabs::Types::ConversationConfigInput }, optional: true, nullable: false
+      # Language presets for conversations
       field :language_presets, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::LanguagePresetInput] }, optional: true, nullable: false
       field :vad, -> { ::Elevenlabs::Types::VadConfig }, optional: true, nullable: false
       field :agent, -> { ::Elevenlabs::Types::AgentConfig }, optional: true, nullable: false

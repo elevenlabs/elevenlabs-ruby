@@ -2,10 +2,15 @@
 
 module Elevenlabs
   module Types
+    # Model representing a single word with its timing information from the aligner.
     class ForcedAlignmentWordResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The word that was transcribed.
       field :text, -> { String }, optional: false, nullable: false
+      # The start time of the word in seconds.
       field :start, -> { Float }, optional: false, nullable: false
+      # The end time of the word in seconds.
       field :end_, -> { Float }, optional: false, nullable: false, api_name: 'end'
+      # The average alignment loss/confidence score for this word, calculated from its constituent characters.
       field :loss, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

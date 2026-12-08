@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Disable the API key used to authenticate this request. Requires the query parameter `api_key_name=self` as an explicit confirmation.
+        #
+        # @param api_key_name [String] Must be set to `self` to disable the API key used to authenticate this request. Required as an explicit confirmation to avoid accidentally disabling the wrong key.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def disable(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

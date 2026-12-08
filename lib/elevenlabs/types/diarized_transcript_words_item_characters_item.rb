@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class DiarizedTranscriptWordsItemCharactersItem < ::Elevenlabs::Internal::Types::Model
+      # The character that was transcribed.
       field :text, -> { String }, optional: false, nullable: false
+      # The start time of the character in seconds.
       field :start, -> { Float }, optional: true, nullable: true
+      # The end time of the character in seconds.
       field :end_, -> { Float }, optional: true, nullable: true, api_name: 'end'
 
       def self.load(str)

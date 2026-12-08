@@ -5,6 +5,7 @@ module Elevenlabs
     class OrderItemInfo < ::Elevenlabs::Internal::Types::Model
       field :item_id, -> { String }, optional: false, nullable: false
       field :item, -> { ::Elevenlabs::Types::OrderItemRequestOutput }, optional: false, nullable: false
+      # The quoted price for this item.
       field :quote, -> { ::Elevenlabs::Types::QuoteInfo }, optional: true, nullable: true
 
       def validate!

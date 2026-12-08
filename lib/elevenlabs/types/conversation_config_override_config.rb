@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ConversationConfigOverrideConfig < ::Elevenlabs::Internal::Types::Model
+      # Whether to allow overriding the text_only field.
       field :text_only, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Whether to allow overriding the max_duration_seconds field.
       field :max_duration_seconds, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

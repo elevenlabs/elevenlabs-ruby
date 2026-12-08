@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # List clients ordered by most recently updated, with an optional limit.
     class ListClientsParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::ListClientsParamsSmbToolType }, optional: true, nullable: false
 

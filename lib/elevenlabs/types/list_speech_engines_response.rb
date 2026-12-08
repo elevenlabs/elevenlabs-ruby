@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class ListSpeechEnginesResponse < ::Elevenlabs::Internal::Types::Model
+      # The speech engines matching the query
       field :speech_engines, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SpeechEngineSummaryResponse] }, optional: false, nullable: false
+      # Cursor for fetching the next page
       field :next_cursor, -> { String }, optional: true, nullable: true
+      # Whether there are more results
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

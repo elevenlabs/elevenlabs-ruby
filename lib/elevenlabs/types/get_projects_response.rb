@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class GetProjectsResponse < ::Elevenlabs::Internal::Types::Model
+      # A list of projects with their metadata.
       field :projects, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ProjectResponse] }, optional: false, nullable: false
 
       def self.load(str)

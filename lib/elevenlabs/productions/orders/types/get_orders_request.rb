@@ -5,6 +5,7 @@ module Elevenlabs
     module Orders
       module Types
         class GetOrdersRequest < ::Elevenlabs::Internal::Types::Model
+          # The ID of the order.
           field :order_id, -> { String }, optional: false, nullable: false
         end
       end

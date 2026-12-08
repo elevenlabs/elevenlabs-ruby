@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class LanguagePairInfo < ::Elevenlabs::Internal::Types::Model
       field :source_language, -> { ::Elevenlabs::Types::LanguageInfo }, optional: false, nullable: false
+      # The available destination languages for this source language.
       field :destination_languages, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::LanguageInfo] }, optional: false, nullable: false
 
       def self.load(str)

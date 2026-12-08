@@ -15,6 +15,7 @@ module Elevenlabs
           field :branch_id, -> { String }, optional: true, nullable: true
           field :environment, -> { String }, optional: true, nullable: true
           field :telephony_call_config, -> { ::Elevenlabs::Types::TelephonyCallConfigInput }, optional: true, nullable: false
+          # Maximum number of simultaneous calls for this batch. When set, dispatch is governed by this limit rather than workspace/agent capacity percentages.
           field :target_concurrency_limit, -> { Integer }, optional: true, nullable: true
 
           def validate!
