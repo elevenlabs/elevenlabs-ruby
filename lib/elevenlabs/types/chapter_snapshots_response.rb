@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ChapterSnapshotsResponse < ::Elevenlabs::Internal::Types::Model
+      # List of chapter snapshots.
       field :snapshots, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ChapterSnapshotResponse] }, optional: false, nullable: false
 
       def self.load(str)

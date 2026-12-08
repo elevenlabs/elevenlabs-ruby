@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Overrides for the voice's saved settings, applied to one generation.
     class ElevenV3VoiceSettings < ::Elevenlabs::Internal::Types::Model
+      # How consistent the voice stays across generations. Lower values give more expressive, varied speech.
       field :stability, -> { Float }, optional: true, nullable: true
 
       def validate!

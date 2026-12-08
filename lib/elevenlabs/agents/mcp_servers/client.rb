@@ -11,6 +11,10 @@ module Elevenlabs
         end
 
         # Retrieve all MCP server configurations available in the workspace.
+        #
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::McpServersResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -32,6 +36,11 @@ module Elevenlabs
         end
 
         # Create a new MCP server configuration in the workspace.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::McpServers::Types::McpServerRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::McpServerResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::McpServers::Types::McpServerRequestModel.new(params)
@@ -57,8 +66,15 @@ module Elevenlabs
         end
 
         # Retrieve a specific MCP server configuration from the workspace.
+        #
+        # @param mcp_server_id [String] ID of the MCP Server.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::McpServerResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :mcp_server_id' if params[:mcp_server_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -79,8 +95,16 @@ module Elevenlabs
         end
 
         # Update the configuration settings for an MCP server.
+        #
+        # @param mcp_server_id [String] ID of the MCP Server.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::McpServers::Types::McpServerConfigUpdateRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::McpServerResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :mcp_server_id' if params[:mcp_server_id].to_s.empty?
           request_body = ::Elevenlabs::Agents::McpServers::Types::McpServerConfigUpdateRequestModel.new(params.except(:mcp_server_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -104,8 +128,15 @@ module Elevenlabs
         end
 
         # Delete a specific MCP server configuration from the workspace.
+        #
+        # @param mcp_server_id [String] ID of the MCP Server.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :mcp_server_id' if params[:mcp_server_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

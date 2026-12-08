@@ -16,6 +16,11 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyVideoToMusicV1MusicVideoToMusicPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def video_to_music(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -54,6 +59,11 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyComposeMusicV1MusicPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def compose(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -87,6 +97,11 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyComposeMusicWithADetailedResponseV1MusicDetailedPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def compose_detailed(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -112,6 +127,13 @@ module Elevenlabs
       end
 
       # Stream a song and its detailed metadata using Server-Sent Events (SSE).
+      #
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [Object]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def compose_detailed_stream(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -146,6 +168,11 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyStreamComposedMusicV1MusicStreamPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def stream(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -171,6 +198,11 @@ module Elevenlabs
       end
 
       # Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyUploadMusicV1MusicUploadPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::MusicUploadResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def upload(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -207,6 +239,11 @@ module Elevenlabs
       # from this call.
       #
       # @return [Enumerator]
+      # @param output_format [String, nil] Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Types::BodyStemSeparationV1MusicStemSeparationPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def separate_stems(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}

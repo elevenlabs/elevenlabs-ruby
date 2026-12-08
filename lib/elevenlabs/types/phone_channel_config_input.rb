@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class PhoneChannelConfigInput < ::Elevenlabs::Internal::Types::Model
       field :channel, -> { ::Elevenlabs::Types::PhoneChannelConfigInputChannel }, optional: true, nullable: false
+      # The phone number to call from.
       field :agent_phone_number_id, -> { String }, optional: false, nullable: false
       field :mode_config, -> { ::Elevenlabs::Types::PhoneVoiceConfigInput }, optional: true, nullable: false
 

@@ -4,6 +4,7 @@ module Elevenlabs
   module Environments
     module Types
       class CreateEnvironmentRequest < ::Elevenlabs::Internal::Types::Model
+        # Unique name of the environment, e.g. 'staging'.
         field :name, -> { String }, optional: false, nullable: false
 
         def self.load(str)

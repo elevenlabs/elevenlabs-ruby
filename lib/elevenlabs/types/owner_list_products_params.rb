@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Every owner-editable field, including what callers must not hear.
     class OwnerListProductsParams < ::Elevenlabs::Internal::Types::Model
       field :list_kwargs, -> { Object }, optional: true, nullable: false
       field :smb_tool_type, -> { ::Elevenlabs::Types::OwnerListProductsParamsSmbToolType }, optional: true, nullable: false

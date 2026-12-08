@@ -9,6 +9,7 @@ module Elevenlabs
 
           field :last_doc, -> { String }, optional: true, nullable: true
 
+          # Filter batch calls to a single agent.
           field :agent_id, -> { String }, optional: true, nullable: true
         end
       end

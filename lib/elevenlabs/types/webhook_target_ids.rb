@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Deliver the result to specific configured flows webhooks.
     class WebhookTargetIDs < ::Elevenlabs::Internal::Types::Model
+      # Send the result to the listed flows webhooks.
       field :type, -> { ::Elevenlabs::Types::WebhookTargetIDsType }, optional: false, nullable: false
+      # The IDs of the workspace flows webhooks to deliver the result to. Each must be one of the workspace's configured flows webhooks.
       field :ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
       def validate!

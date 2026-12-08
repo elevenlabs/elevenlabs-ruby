@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Update an existing service's information.
     class UpdateServiceParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::UpdateServiceParamsSmbToolType }, optional: true, nullable: false
 

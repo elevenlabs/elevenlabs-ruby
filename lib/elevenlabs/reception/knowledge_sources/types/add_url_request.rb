@@ -4,9 +4,13 @@ module Elevenlabs
   module Reception
     module KnowledgeSources
       module Types
+        # A web page or site to learn from.
         class AddURLRequest < ::Elevenlabs::Internal::Types::Model
+          # The customer workspace a reseller's API key acts on.
           field :xi_workspace_id, -> { String }, optional: false, nullable: false, api_name: 'xi-workspace-id'
+          # The HTTPS page or site to read.
           field :url, -> { String }, optional: false, nullable: false
+          # Crawl the whole site instead of only the page at url.
           field :crawl_entire_site, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
           def validate!

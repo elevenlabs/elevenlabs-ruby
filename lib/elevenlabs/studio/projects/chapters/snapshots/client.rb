@@ -13,8 +13,17 @@ module Elevenlabs
             end
 
             # Gets information about all the snapshots of a chapter. Each snapshot can be downloaded as audio. Whenever a chapter is converted a snapshot will automatically be created.
+            #
+            # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+            # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::ChapterSnapshotsResponse]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def list(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
               request = ::Elevenlabs::Internal::JSON::Request.new(
                 base_url: request_options[:base_url],
                 method: 'GET',
@@ -35,8 +44,19 @@ module Elevenlabs
             end
 
             # Returns the chapter snapshot.
+            #
+            # @param project_id [String] The ID of the Studio project.
+            # @param chapter_id [String] The ID of the chapter.
+            # @param chapter_snapshot_id [String] The ID of the chapter snapshot.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::ChapterSnapshotExtendedResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chapter_snapshot_id' if params[:chapter_snapshot_id].to_s.empty?
               request = ::Elevenlabs::Internal::JSON::Request.new(
                 base_url: request_options[:base_url],
                 method: 'GET',
@@ -65,8 +85,18 @@ module Elevenlabs
             # from this call.
             #
             # @return [Enumerator]
+            # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+            # @param chapter_id [String] The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+            # @param chapter_snapshot_id [String] The ID of the chapter snapshot to be used. You can use the [List project chapter snapshots](/docs/api-reference/studio/get-snapshots) endpoint to list all the available snapshots.
+            # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Chapters::Snapshots::Types::BodyStreamChapterAudioV1StudioProjectsProjectIDChaptersChapterIDSnapshotsChapterSnapshotIDStreamPost}.
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def stream(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chapter_id' if params[:chapter_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :chapter_snapshot_id' if params[:chapter_snapshot_id].to_s.empty?
               request_body = ::Elevenlabs::Studio::Projects::Chapters::Snapshots::Types::BodyStreamChapterAudioV1StudioProjectsProjectIDChaptersChapterIDSnapshotsChapterSnapshotIDStreamPost.new(params.except(:project_id, :chapter_id, :chapter_snapshot_id))
               request_body.validate! if request_body.respond_to?(:validate!)
               request = ::Elevenlabs::Internal::JSON::Request.new(

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class KnowledgeBaseSourceFileURLResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Signed URL to download the source file directly
       field :signed_url, -> { String }, optional: false, nullable: false
 
       def self.load(str)

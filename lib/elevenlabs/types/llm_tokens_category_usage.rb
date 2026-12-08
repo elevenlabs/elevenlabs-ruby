@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class LlmTokensCategoryUsage < ::Elevenlabs::Internal::Types::Model
+      # Number of tokens in this category.
       field :tokens, -> { Integer }, optional: true, nullable: false
+      # Price of these tokens in USD.
       field :price, -> { Float }, optional: true, nullable: false
 
       def self.load(str)

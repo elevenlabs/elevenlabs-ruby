@@ -13,8 +13,17 @@ module Elevenlabs
             end
 
             # Retrieve the status of the speaker separation process and the list of detected speakers if complete.
+            #
+            # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+            # @param sample_id [String] Sample ID to be used
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::SpeakerSeparationResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :sample_id' if params[:sample_id].to_s.empty?
               request = ::Elevenlabs::Internal::JSON::Request.new(
                 base_url: request_options[:base_url],
                 method: 'GET',
@@ -35,8 +44,17 @@ module Elevenlabs
             end
 
             # Start speaker separation process for a sample
+            #
+            # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+            # @param sample_id [String] Sample ID to be used
+            # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+            # @return [::Elevenlabs::Types::StartSpeakerSeparationResponseModel]
+            # @raise [ArgumentError] A required path parameter is missing or empty.
+            # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def separate(request_options: {}, **params)
               params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+              raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
+              raise ArgumentError, 'missing keyword: :sample_id' if params[:sample_id].to_s.empty?
               request = ::Elevenlabs::Internal::JSON::Request.new(
                 base_url: request_options[:base_url],
                 method: 'POST',

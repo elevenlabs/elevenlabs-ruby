@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class SpeechEngineConversationInitiationClientDataConfig < ::Elevenlabs::Internal::Types::Model
+      # Whether the first message can be overridden by the client
       field :first_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

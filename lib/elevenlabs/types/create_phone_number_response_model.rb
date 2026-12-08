@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CreatePhoneNumberResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Phone entity ID
       field :phone_number_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

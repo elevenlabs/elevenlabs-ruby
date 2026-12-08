@@ -2,9 +2,13 @@
 
 module Elevenlabs
   module Types
+    # Represents a calendar date as individual numeric components.
     class DateModel < ::Elevenlabs::Internal::Types::Model
+      # Year
       field :year, -> { Integer }, optional: false, nullable: false
+      # Month (1-12)
       field :month, -> { Integer }, optional: false, nullable: false
+      # Day of month (1-31)
       field :day, -> { Integer }, optional: false, nullable: false
 
       def validate!

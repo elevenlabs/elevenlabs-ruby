@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class BodyCreateAgentDraftV1ConvaiAgentsAgentIDDraftsPostTest < Minitest::Test
   def test_round_trip
-    wire = { 'conversation_config' => {}, 'platform_settings' => {}, 'workflow' => { 'edges' => { 'key' => { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'backward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] } }, 'nodes' => { 'key' => { 'type' => 'start', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'] } }, 'prevent_subagent_loops' => true }, 'name' => 'test-value', 'tags' => ['test-value'] }
+    wire = { 'conversation_config' => {}, 'platform_settings' => {}, 'workflow' => { 'edges' => { 'key' => { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'backward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] } }, 'nodes' => { 'key' => { 'type' => 'start', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'] } }, 'prevent_subagent_loops' => true }, 'name' => 'test-value', 'tags' => ['test-value'] }
 
     instance = ::Elevenlabs::Agents::Drafts::Types::BodyCreateAgentDraftV1ConvaiAgentsAgentIDDraftsPost.new(wire)
 

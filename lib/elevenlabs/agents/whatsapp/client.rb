@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Make an outbound call via WhatsApp
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Whatsapp::Types::BodyMakeAnOutboundCallViaWhatsAppV1ConvaiWhatsappOutboundCallPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::WhatsAppOutboundCallResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def outbound_call(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Whatsapp::Types::BodyMakeAnOutboundCallViaWhatsAppV1ConvaiWhatsappOutboundCallPost.new(params)
@@ -34,6 +39,11 @@ module Elevenlabs
         end
 
         # Send an outbound message via WhatsApp
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Whatsapp::Types::BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::WhatsAppOutboundMessageResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def outbound_message(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Whatsapp::Types::BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePost.new(params)

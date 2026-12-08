@@ -11,6 +11,11 @@ module Elevenlabs
         end
 
         # List all business locations.
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::ReceptionLocationResponse>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -36,6 +41,12 @@ module Elevenlabs
         end
 
         # Add a new business location.
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Locations::Types::ReceptionLocationRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionLocationResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -64,8 +75,16 @@ module Elevenlabs
         end
 
         # Get a single location by ID.
+        #
+        # @param location_id [String] ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionLocationResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :location_id' if params[:location_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -89,8 +108,17 @@ module Elevenlabs
         end
 
         # Update an existing location. Only the fields sent are changed.
+        #
+        # @param location_id [String] ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Locations::Types::ReceptionLocationRequestPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ReceptionLocationResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :location_id' if params[:location_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request_body = ::Elevenlabs::Reception::Locations::Types::ReceptionLocationRequestPatch.new(params.except(:location_id, :xi_workspace_id))
@@ -117,8 +145,16 @@ module Elevenlabs
         end
 
         # Delete a location.
+        #
+        # @param location_id [String] ID of the location. Returned when you create one; list them with `GET /v1/reception/locations`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => String}]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :location_id' if params[:location_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(

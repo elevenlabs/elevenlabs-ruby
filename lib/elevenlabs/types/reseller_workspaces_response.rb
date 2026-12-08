@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ResellerWorkspacesResponse < ::Elevenlabs::Internal::Types::Model
       field :workspaces, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ResellerWorkspaceSummary] }, optional: false, nullable: false
+      # Workspaces matching the search, across every page.
       field :total, -> { Integer }, optional: false, nullable: false
       field :next_cursor, -> { String }, optional: true, nullable: true
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

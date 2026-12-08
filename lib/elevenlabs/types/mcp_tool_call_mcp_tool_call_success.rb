@@ -9,7 +9,7 @@ module Elevenlabs
       field :tool_description, -> { String }, optional: true, nullable: true
       field :parameters, -> { Object }, optional: false, nullable: false
       field :timestamp, -> { String }, optional: true, nullable: false
-      field :state, -> { ::Elevenlabs::Types::McpToolCallMcpToolCall3State }, optional: false, nullable: false
+      field :state, -> { ::Elevenlabs::Types::McpToolCallClientEventSuccessDataState }, optional: false, nullable: false
       field :result, -> { ::Elevenlabs::Internal::Types::Array[Object] }, optional: false, nullable: false
 
       def self.load(str)

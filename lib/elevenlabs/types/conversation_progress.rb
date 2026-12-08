@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class ConversationProgress < ::Elevenlabs::Internal::Types::Model
+      # Calls due to be placed that haven't started.
       field :scheduled, -> { Integer }, optional: false, nullable: false
+      # Scheduled calls by call type. Missing keys mean none.
       field :scheduled_by_type, -> { ::Elevenlabs::Internal::Types::Hash[String, Integer] }, optional: false, nullable: false
+      # WhatsApp calls waiting on the contact to grant call permission.
       field :awaiting_permission, -> { Integer }, optional: false, nullable: false
+      # Calls under way.
       field :in_progress, -> { Integer }, optional: false, nullable: false
+      # Ended calls whose analysis the campaign is waiting on.
       field :awaiting_analysis, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

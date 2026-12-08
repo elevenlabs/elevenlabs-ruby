@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ConversationPong < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::ConversationPongType }, optional: true, nullable: false
+      # ID of the ping event this pong responds to.
       field :event_id, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

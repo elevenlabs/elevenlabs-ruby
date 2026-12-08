@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Reference to a tool for unit test evaluation.
     class ReferencedToolCommonModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the tool
       field :id, -> { String }, optional: false, nullable: false
+      # The type of the tool
       field :type, -> { ::Elevenlabs::Types::ReferencedToolCommonModelType }, optional: false, nullable: false
 
       def self.load(str)

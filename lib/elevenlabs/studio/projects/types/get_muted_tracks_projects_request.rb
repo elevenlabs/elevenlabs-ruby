@@ -5,6 +5,7 @@ module Elevenlabs
     module Projects
       module Types
         class GetMutedTracksProjectsRequest < ::Elevenlabs::Internal::Types::Model
+          # The ID of the Studio project.
           field :project_id, -> { String }, optional: false, nullable: false
         end
       end

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # An agent (and optional branch) that participated in the call, in first-seen transcript order.
     class VisitedAgentRef < ::Elevenlabs::Internal::Types::Model
       field :agent_id, -> { String }, optional: false, nullable: false
       field :branch_id, -> { String }, optional: true, nullable: true

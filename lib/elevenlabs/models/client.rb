@@ -8,6 +8,10 @@ module Elevenlabs
       end
 
       # Gets a list of available models.
+      #
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [Array<::Elevenlabs::Types::Model>]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],

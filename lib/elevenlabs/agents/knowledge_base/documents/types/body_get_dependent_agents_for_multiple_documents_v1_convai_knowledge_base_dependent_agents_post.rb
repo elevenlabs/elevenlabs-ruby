@@ -6,9 +6,13 @@ module Elevenlabs
       module Documents
         module Types
           class BodyGetDependentAgentsForMultipleDocumentsV1ConvaiKnowledgeBaseDependentAgentsPost < ::Elevenlabs::Internal::Types::Model
+            # Type of dependent agents to return.
             field :dependent_type, -> { ::Elevenlabs::Types::KnowledgeBaseDependentType }, optional: true, nullable: true
+            # How many documents to return at maximum. Can not exceed 100, defaults to 30.
             field :page_size, -> { Integer }, optional: true, nullable: true
+            # Used for fetching next page. Cursor is returned in the response.
             field :cursor, -> { String }, optional: true, nullable: true
+            # The ids of documents or folders from the knowledge base.
             field :document_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
             def validate!

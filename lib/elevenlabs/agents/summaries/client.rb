@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # Returns summaries for the specified agents.
+        #
+        # @param agent_ids [Array<String>] List of agent IDs to fetch summaries for
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => ::Elevenlabs::Agents::Summaries::Types::GetSummariesResponse}]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

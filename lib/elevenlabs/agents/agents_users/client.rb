@@ -9,6 +9,11 @@ module Elevenlabs
         end
 
         # The end user an active identity belongs to in the caller's workspace, e.g. the `user_id` your conversation initiation data sent for them. Use the returned `user_id` with Erase User Memory or Export User Memory. Never creates a user or identity.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::AgentsUsers::Types::FindAgentsUserByIdentityRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::FindAgentsUserByIdentityResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def find_by_identity(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::AgentsUsers::Types::FindAgentsUserByIdentityRequestModel.new(params)

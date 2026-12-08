@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class SayNodeLiteralMessageInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::SayNodeLiteralMessageInputType }, optional: true, nullable: false
+      # Exact text spoken by the agent. Supports `{{variable_name}}` dynamic variable placeholders.
       field :text, -> { String }, optional: false, nullable: false
+      # Translations of `text`, keyed by language code. When the conversation language has an entry, its value is spoken instead of `text`.
       field :text_translations, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::TranslatedString] }, optional: true, nullable: false
 
       def validate!

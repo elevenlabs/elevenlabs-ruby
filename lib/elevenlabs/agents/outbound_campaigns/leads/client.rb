@@ -12,8 +12,20 @@ module Elevenlabs
           end
 
           # List the leads of an outbound campaign, one per recipient.
+          #
+          # @param campaign_id [String]
+          # @param page_size [Integer, nil] How many items to return at most.
+          # @param search [String, nil] Only leads whose ID, user ID or phone number contains this text.
+          # @param status [String, nil] `in_progress` for leads still being called, `finished` for leads that won't be called again.
+          # @param disposition [Array<String>, nil] Only leads that finished in one of these ways.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::CampaignLeadsResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
             query_params = {}
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)
             query_params['search'] = params[:search] if params.key?(:search)
@@ -41,8 +53,16 @@ module Elevenlabs
           end
 
           # Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+          #
+          # @param campaign_id [String]
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::OutboundCampaigns::Leads::Types::AddLeadsRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::AddLeadsResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::OutboundCampaigns::Leads::Types::AddLeadsRequest.new(params.except(:campaign_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -66,8 +86,17 @@ module Elevenlabs
           end
 
           # Get one lead of an outbound campaign.
+          #
+          # @param campaign_id [String]
+          # @param lead_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::LeadDetailResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :lead_id' if params[:lead_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -88,8 +117,17 @@ module Elevenlabs
           end
 
           # Remove a lead from an outbound campaign so it is never called again. Returns `202` when a call already placed may still go through.
+          #
+          # @param campaign_id [String]
+          # @param lead_id [String]
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::SuppressLeadResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :lead_id' if params[:lead_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',

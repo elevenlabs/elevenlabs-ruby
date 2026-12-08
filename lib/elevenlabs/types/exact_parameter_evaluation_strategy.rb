@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ExactParameterEvaluationStrategy < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::ExactParameterEvaluationStrategyType }, optional: false, nullable: false
+      # The exact string value that the parameter must match.
       field :expected_value, -> { String }, optional: false, nullable: false
 
       def self.load(str)

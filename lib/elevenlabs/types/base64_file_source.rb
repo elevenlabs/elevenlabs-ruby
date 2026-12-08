@@ -4,8 +4,10 @@ module Elevenlabs
   module Types
     class Base64FileSource < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::Base64FileSourceType }, optional: false, nullable: false
+      # The name of the file, with its extension.
       field :filename, -> { String }, optional: false, nullable: false
       field :media_type, -> { ::Elevenlabs::Types::FileInputMimeType }, optional: false, nullable: false
+      # The content of the file, base64-encoded.
       field :data, -> { String }, optional: false, nullable: false
 
       def validate!

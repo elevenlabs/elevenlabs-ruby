@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class WorkflowEdgeModelInput < ::Elevenlabs::Internal::Types::Model
+      # ID of the source node.
       field :source, -> { String }, optional: false, nullable: false
+      # ID of the target node.
       field :target, -> { String }, optional: false, nullable: false
+      # Condition that must be met for the edge to be traversed in the forward direction (source to target).
       field :forward_condition, -> { ::Elevenlabs::Types::WorkflowEdgeModelInputForwardCondition }, optional: true, nullable: true
+      # Condition that must be met for the edge to be traversed in the backward direction (target to source).
       field :backward_condition, -> { ::Elevenlabs::Types::WorkflowEdgeModelInputBackwardCondition }, optional: true, nullable: true
+      # Points the edge is routed through between its source and target, in order. Layout only, no effect on execution.
       field :reroutes, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PositionInput] }, optional: true, nullable: false
 
       def self.load(str)

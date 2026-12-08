@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class AgentConfigOverrideConfig < ::Elevenlabs::Internal::Types::Model
+      # Whether to allow overriding the first_message field.
       field :first_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Whether to allow overriding the language field.
       field :language, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Whether to allow overriding the max_conversation_duration_message field.
       field :max_conversation_duration_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :prompt, -> { ::Elevenlabs::Types::PromptAgentAPIModelOverrideConfig }, optional: true, nullable: false
 

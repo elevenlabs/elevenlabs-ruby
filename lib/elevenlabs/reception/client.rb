@@ -63,8 +63,20 @@ module Elevenlabs
         @tiers ||= Tiers::Client.new(client: @client)
       end
 
+      def email_branding
+        @email_branding ||= EmailBranding::Client.new(client: @client)
+      end
+
+      def welcome_email
+        @welcome_email ||= WelcomeEmail::Client.new(client: @client)
+      end
+
       def billing
         @billing ||= Billing::Client.new(client: @client)
+      end
+
+      def bulk_operations
+        @bulk_operations ||= BulkOperations::Client.new(client: @client)
       end
 
       def team

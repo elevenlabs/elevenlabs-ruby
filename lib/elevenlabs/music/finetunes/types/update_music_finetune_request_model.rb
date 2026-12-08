@@ -6,9 +6,13 @@ module Elevenlabs
       module Types
         class UpdateMusicFinetuneRequestModel < ::Elevenlabs::Internal::Types::Model
           field :finetune_id, -> { String }, optional: false, nullable: false
+          # Updated name for the finetune.
           field :name, -> { String }, optional: true, nullable: true
+          # Replacement set of tags.
           field :tags, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
+          # Updated primary musical genre.
           field :primary_genre, -> { String }, optional: true, nullable: true
+          # Finetune visibility. Only 'private' and 'workspace' can be set.
           field :visibility, -> { ::Elevenlabs::Music::Finetunes::Types::UpdateMusicFinetuneRequestModelVisibility }, optional: true, nullable: true
 
           def validate!

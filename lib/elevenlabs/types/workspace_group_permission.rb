@@ -43,6 +43,7 @@ module Elevenlabs
       TERMS_OF_SERVICE_ACCEPT = :terms_of_service_accept
       AUDIT_LOG_READ = :audit_log_read
       CONVERSATION_PRIVACY_MANAGE = :conversation_privacy_manage
+      USAGE_LIMITS_MANAGE = :usage_limits_manage
       ALL_RESOURCES_ACCESS = :all_resources_access
       COPY_RESOURCES_CROSS_WORKSPACE = :copy_resources_cross_workspace
       VOICE_DESIGN = :voice_design

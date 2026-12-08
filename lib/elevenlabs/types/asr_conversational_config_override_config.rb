@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AsrConversationalConfigOverrideConfig < ::Elevenlabs::Internal::Types::Model
+      # Whether to allow overriding the keywords field.
       field :keywords, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

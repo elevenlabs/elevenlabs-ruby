@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AgentDeploymentPercentageStrategy < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AgentDeploymentPercentageStrategyType }, optional: true, nullable: false
+      # Traffic percentage to deploy
       field :traffic_percentage, -> { Float }, optional: false, nullable: false
 
       def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Used to reference a dynamic variable.
     class ConvAiDynamicVariable < ::Elevenlabs::Internal::Types::Model
       field :variable_name, -> { String }, optional: false, nullable: false
 

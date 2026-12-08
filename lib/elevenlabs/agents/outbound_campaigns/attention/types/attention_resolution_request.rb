@@ -7,6 +7,7 @@ module Elevenlabs
         module Types
           class AttentionResolutionRequest < ::Elevenlabs::Internal::Types::Model
             field :attention_id, -> { String }, optional: false, nullable: false
+            # How the item was handled.
             field :resolution, -> { String }, optional: false, nullable: false
 
             def validate!

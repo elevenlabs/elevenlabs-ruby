@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Paginated workspace audit log response.
     class WorkspaceAuditLogsPageResponse < ::Elevenlabs::Internal::Types::Model
       field :entries, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkspaceAuditLogEntryResponse] }, optional: false, nullable: false
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false

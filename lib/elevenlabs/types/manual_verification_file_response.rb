@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class ManualVerificationFileResponse < ::Elevenlabs::Internal::Types::Model
+      # The ID of the file.
       field :file_id, -> { String }, optional: false, nullable: false
+      # The name of the file.
       field :file_name, -> { String }, optional: false, nullable: false
+      # The MIME type of the file.
       field :mime_type, -> { String }, optional: false, nullable: false
+      # The size of the file in bytes.
       field :size_bytes, -> { Integer }, optional: false, nullable: false
+      # The date of the file in Unix time.
       field :upload_date_unix, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

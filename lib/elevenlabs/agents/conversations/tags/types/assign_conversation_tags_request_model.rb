@@ -7,6 +7,7 @@ module Elevenlabs
         module Types
           class AssignConversationTagsRequestModel < ::Elevenlabs::Internal::Types::Model
             field :conversation_id, -> { String }, optional: false, nullable: false
+            # Tag IDs to add to the conversation. Re-assigning an existing tag is a no-op.
             field :tag_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
             def validate!

@@ -5,6 +5,7 @@ module Elevenlabs
     module Collections
       module Types
         class DeleteCollectionsRequest < ::Elevenlabs::Internal::Types::Model
+          # Collection ID.
           field :collection_id, -> { String }, optional: false, nullable: false
         end
       end

@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class PostDialDigitsStatic < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::PostDialDigitsStaticType }, optional: true, nullable: false
+      # DTMF digits to send after call connects (e.g., 'ww1234' for extension)
       field :value, -> { String }, optional: false, nullable: false
 
       def validate!

@@ -11,8 +11,15 @@ module Elevenlabs
         end
 
         # Get a WhatsApp account
+        #
+        # @param phone_number_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetWhatsAppAccountResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :phone_number_id' if params[:phone_number_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -33,8 +40,16 @@ module Elevenlabs
         end
 
         # Update a WhatsApp account
+        #
+        # @param phone_number_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::WhatsappAccounts::Types::UpdateWhatsAppAccountRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :phone_number_id' if params[:phone_number_id].to_s.empty?
           request_body = ::Elevenlabs::Agents::WhatsappAccounts::Types::UpdateWhatsAppAccountRequest.new(params.except(:phone_number_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -56,8 +71,15 @@ module Elevenlabs
         end
 
         # Delete a WhatsApp account
+        #
+        # @param phone_number_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :phone_number_id' if params[:phone_number_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',
@@ -76,6 +98,11 @@ module Elevenlabs
         end
 
         # List all WhatsApp accounts
+        #
+        # @param agent_id [String, nil] Filter by assigned agent ID
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ListWhatsAppAccountsResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

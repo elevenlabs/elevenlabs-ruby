@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Used to reference an auth connection from the workspace's auth connection store.
     class AuthConnectionLocator < ::Elevenlabs::Internal::Types::Model
       field :auth_connection_id, -> { String }, optional: false, nullable: false
 

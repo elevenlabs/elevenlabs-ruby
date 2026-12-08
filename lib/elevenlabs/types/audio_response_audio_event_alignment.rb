@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Character-level timing data for the audio chunk, useful for synchronized text display or lip-syncing.
     class AudioResponseAudioEventAlignment < ::Elevenlabs::Internal::Types::Model
       field :chars, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
       field :char_start_times_ms, -> { ::Elevenlabs::Internal::Types::Array[Integer] }, optional: false, nullable: false

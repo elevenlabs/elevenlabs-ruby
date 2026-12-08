@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class DialogueInput < ::Elevenlabs::Internal::Types::Model
+      # The text to be converted into speech.
       field :text, -> { String }, optional: false, nullable: false
+      # The ID of the voice to be used for the generation.
       field :voice_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

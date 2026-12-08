@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class SayNodePromptMessageOutput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::SayNodePromptMessageOutputType }, optional: false, nullable: false
+      # Description of the message the LLM should generate. It is appended to the agent's system prompt while this node is active.
       field :prompt, -> { String }, optional: false, nullable: false
 
       def self.load(str)

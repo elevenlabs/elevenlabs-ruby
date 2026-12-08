@@ -6,7 +6,9 @@ module Elevenlabs
       module Invocations
         module Types
           class UpdateTestSuiteInvocationRequestModel < ::Elevenlabs::Internal::Types::Model
+            # The id of a test invocation. This is returned when tests are run.
             field :test_invocation_id, -> { String }, optional: false, nullable: false
+            # New name for the test invocation. Set to null to restore the generated title.
             field :name, -> { String }, optional: false, nullable: true
 
             def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Used to reference a secret from the agent's secret store.
     class ConvAiSecretLocator < ::Elevenlabs::Internal::Types::Model
       field :secret_id, -> { String }, optional: false, nullable: false
 

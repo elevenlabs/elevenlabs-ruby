@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Response model for a list of MCP Server configurations.
     class McpServersResponseModel < ::Elevenlabs::Internal::Types::Model
       field :mcp_servers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::McpServerResponseModel] }, optional: false, nullable: false
 

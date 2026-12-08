@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class FinalAudioForTurn < ::Elevenlabs::Internal::Types::Model
+      # Signals the end of audio for a turn. Emitted after each explicit flush, new_turn/voice-switch boundary, and on connection close. All of the turn's audio, including any bytes buffered by streaming codecs (MP3, Opus, etc.), is delivered before this marker.
       field :is_final_audio_for_turn, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CommittedTranscriptWithTimestampsTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'committed_transcript_with_timestamps', 'text' => 'test-value', 'language_code' => 'test-value', 'words' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1, 'type' => 'word', 'speaker_id' => 'test-value', 'logprob' => 1, 'characters' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1 }], 'channel_index' => 1 }] }
+    wire = { 'message_type' => 'committed_transcript_with_timestamps', 'channel_index' => 1, 'text' => 'test-value', 'language_code' => 'test-value', 'words' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1, 'type' => 'word', 'speaker_id' => 'test-value', 'logprob' => 1, 'characters' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1 }], 'channel_index' => 1 }] }
 
     instance = ::Elevenlabs::Types::CommittedTranscriptWithTimestamps.new(wire)
 

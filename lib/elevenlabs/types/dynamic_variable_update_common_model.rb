@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Tracks a dynamic variable update that occurred during tool execution.
     class DynamicVariableUpdateCommonModel < ::Elevenlabs::Internal::Types::Model
       field :variable_name, -> { String }, optional: false, nullable: false
       field :old_value, -> { String }, optional: false, nullable: true

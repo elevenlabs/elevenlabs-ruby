@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Settings for agent testing configuration.
     class AgentTestingSettings < ::Elevenlabs::Internal::Types::Model
+      # List of test IDs that should be run for this agent
       field :attached_tests, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AttachedTestModel] }, optional: true, nullable: false
 
       def validate!

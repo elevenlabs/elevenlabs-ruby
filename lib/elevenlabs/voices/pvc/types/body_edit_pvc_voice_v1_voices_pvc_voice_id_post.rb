@@ -5,10 +5,15 @@ module Elevenlabs
     module Pvc
       module Types
         class BodyEditPvcVoiceV1VoicesPvcVoiceIDPost < ::Elevenlabs::Internal::Types::Model
+          # Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
           field :voice_id, -> { String }, optional: false, nullable: false
+          # The name that identifies this voice. This will be displayed in the dropdown of the website.
           field :name, -> { String }, optional: true, nullable: false
+          # Language used in the samples.
           field :language, -> { String }, optional: true, nullable: false
+          # Description to use for the created voice.
           field :description, -> { String }, optional: true, nullable: true
+          # Labels for the voice. Keys can be language, accent, gender, or age.
           field :labels, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: true
 
           def validate!

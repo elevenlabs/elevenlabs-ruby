@@ -14,12 +14,14 @@ module Elevenlabs
         [::Elevenlabs::Types::SessionStarted, { 'message_type' => 'session_started' }, %w[session_id config]],
         [::Elevenlabs::Types::SpeakersMerged, { 'message_type' => 'speakers_merged' }, %w[from_speaker_id to_speaker_id]],
         [::Elevenlabs::Types::RedactedTranscript, { 'message_type' => 'redacted_transcript' }, %w[text redacted_text]],
+        [::Elevenlabs::Types::KeytermsUpdateRejected, { 'message_type' => 'keyterms_update_rejected' }, %w[reason detail]],
         [::Elevenlabs::Types::PartialTranscript, { 'message_type' => 'partial_transcript' }, ['text']],
         [::Elevenlabs::Types::CommittedTranscript, { 'message_type' => 'committed_transcript' }, ['text']],
         [::Elevenlabs::Types::SpeakerNames, { 'message_type' => 'speaker_names' }, ['speaker_names']],
         [::Elevenlabs::Types::CommittedTranscriptWithTimestamps, { 'message_type' => 'committed_transcript_with_timestamps' }, ['text']],
         [::Elevenlabs::Types::CommittedTranscriptEntities, { 'message_type' => 'committed_transcript_entities' }, ['text']],
         [::Elevenlabs::Types::ScribeWarning, { 'message_type' => 'warning' }, ['warning']],
+        [::Elevenlabs::Types::KeytermsUpdated, { 'message_type' => 'keyterms_updated' }, ['keyterm_count']],
         [::Elevenlabs::Types::ScribeError, { 'message_type' => 'error' }, ['error']],
         [::Elevenlabs::Types::ScribeAuthError, { 'message_type' => 'auth_error' }, ['error']],
         [::Elevenlabs::Types::ScribeQuotaExceededError, { 'message_type' => 'quota_exceeded' }, ['error']],
@@ -38,9 +40,9 @@ module Elevenlabs
 
       UNION_TYPES = [::Elevenlabs::Types::ReceiveTranscription].freeze
 
-      # Sends a `Input Audio Chunk` message.
+      # Sends a `sendAudioChunk` message.
       #
-      # @param message [::Elevenlabs::Types::InputAudioChunk, Hash]
+      # @param message [::Elevenlabs::Types::SendAudioChunk]
       # @raise [::Elevenlabs::Errors::WebSocketError] The connection is not open.
       # @return [void]
       def send_publish(message)

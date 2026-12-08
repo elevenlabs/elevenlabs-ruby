@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # In-flight/last refresh state for an externally-synced KB file.
     class FileRefreshStatus < ::Elevenlabs::Internal::Types::Model
       field :status, -> { ::Elevenlabs::Types::CrawlStatus }, optional: true, nullable: false
       field :enqueued_at, -> { Integer }, optional: true, nullable: true

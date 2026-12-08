@@ -4,7 +4,9 @@ module Elevenlabs
   module Assets
     module Types
       class BodyUploadAssetV1AssetsPost < ::Elevenlabs::Internal::Types::Model
+        # The file to upload.
         field :asset, -> { String }, optional: false, nullable: false
+        # Display name for the asset.
         field :name, -> { String }, optional: false, nullable: false
 
         def self.load(str)

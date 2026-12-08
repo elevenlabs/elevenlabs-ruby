@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class BodyDubsAllOrSomeSegmentsAndLanguagesV1DubbingResourceDubbingIDDubPost < ::Elevenlabs::Internal::Types::Model
+      # Dub only this list of segments.
       field :segments, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+      # Dub only these languages for each segment.
       field :languages, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: true
 
       def self.load(str)

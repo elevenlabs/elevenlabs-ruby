@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ScribeChunkSizeExceededErrorTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'chunk_size_exceeded', 'error' => 'test-value' }
+    wire = { 'message_type' => 'chunk_size_exceeded', 'error' => 'test-value', 'channel_index' => 1 }
 
     instance = ::Elevenlabs::Types::ScribeChunkSizeExceededError.new(wire)
 

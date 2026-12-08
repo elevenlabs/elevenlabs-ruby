@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class WorkflowUnconditionalModelInput < ::Elevenlabs::Internal::Types::Model
+      # Optional human-readable label for the condition used throughout the UI.
       field :label, -> { String }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::WorkflowUnconditionalModelInputType }, optional: true, nullable: false
 

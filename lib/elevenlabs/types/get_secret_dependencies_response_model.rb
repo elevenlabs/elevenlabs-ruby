@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class GetSecretDependenciesResponseModel < ::Elevenlabs::Internal::Types::Model
       field :dependencies, -> { ::Elevenlabs::Types::GetSecretDependenciesResponseModelDependencies }, optional: false, nullable: false
+      # Cursor for fetching the next page of dependencies
       field :next_cursor, -> { String }, optional: true, nullable: true
 
       def self.load(str)

@@ -2,14 +2,23 @@
 
 module Elevenlabs
   module Types
+    # Request body for the OpenAI GPT Image 2 model.
     class GptImage2Request < ::Elevenlabs::Internal::Types::Model
+      # Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
       field :webhook, -> { ::Elevenlabs::Types::WebhookTarget }, optional: true, nullable: false
+      # A text description of the image to generate.
       field :prompt, -> { String }, optional: false, nullable: false
+      # Up to 10 reference images to edit or draw from.
       field :images, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ImageReference] }, optional: true, nullable: false
+      # An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.
       field :mask, -> { ::Elevenlabs::Types::ImageReference }, optional: true, nullable: false
+      # The quality of the output image.
       field :quality, -> { ::Elevenlabs::Types::GptImage2RequestQuality }, optional: true, nullable: false
+      # The model to use for the generation.
       field :model_id, -> { ::Elevenlabs::Types::GptImage2RequestModelID }, optional: false, nullable: false
+      # The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
       field :aspect_ratio, -> { ::Elevenlabs::Types::GptImage2RequestAspectRatio }, optional: true, nullable: false
+      # The resolution of the output image.
       field :resolution, -> { ::Elevenlabs::Types::GptImage2RequestResolution }, optional: true, nullable: false
 
       def validate!

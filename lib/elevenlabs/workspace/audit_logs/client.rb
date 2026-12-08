@@ -9,6 +9,17 @@ module Elevenlabs
         end
 
         # Returns the audit log for the workspace. Requires enterprise tier and the audit_log_read permission.
+        #
+        # @param limit [Integer, nil] Maximum number of entries per page
+        # @param cursor [String, nil] Cursor for the next page (from previous response)
+        # @param time_from_unix_ms [Integer, nil] Only include entries at or after this time (ms since epoch)
+        # @param time_to_unix_ms [Integer, nil] Only include entries at or before this time (ms since epoch)
+        # @param actor_uid [String, nil] Filter by actor user ID
+        # @param class_name [String, nil] Filter by OCSF event class name
+        # @param activity_name [String, nil] Filter by audit activity name
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::WorkspaceAuditLogsPageResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

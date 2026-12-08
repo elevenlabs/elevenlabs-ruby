@@ -11,6 +11,16 @@ module Elevenlabs
         end
 
         # Get all holidays/time-off entries for the current workspace with optional filters
+        #
+        # @param start_unix [Integer, nil] Filter entries overlapping from this timestamp
+        # @param end_unix [Integer, nil] Filter entries overlapping before this timestamp
+        # @param time_off_type [String, nil] Filter by type: location, staff, or asset
+        # @param resource_id [String, nil] Filter by associated resource ID (staff/asset)
+        # @param location_id [String, nil] Filter by location ID
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Array<::Elevenlabs::Types::HolidayResponseModel>]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -43,6 +53,12 @@ module Elevenlabs
         end
 
         # Create a new holiday
+        #
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Holidays::Types::ReceptionCreateHolidayRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::HolidayResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
@@ -71,8 +87,16 @@ module Elevenlabs
         end
 
         # Get a specific holiday by ID
+        #
+        # @param holiday_id [String] ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::HolidayResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :holiday_id' if params[:holiday_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -96,8 +120,17 @@ module Elevenlabs
         end
 
         # Update an existing holiday. Only the fields sent are changed.
+        #
+        # @param holiday_id [String] ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Holidays::Types::ReceptionUpdateHolidayRequestPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::HolidayResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :holiday_id' if params[:holiday_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request_body = ::Elevenlabs::Reception::Holidays::Types::ReceptionUpdateHolidayRequestPatch.new(params.except(:holiday_id, :xi_workspace_id))
@@ -124,8 +157,16 @@ module Elevenlabs
         end
 
         # Delete a holiday
+        #
+        # @param holiday_id [String] ID of the holiday or time-off entry. Returned when you create one; list them with `GET /v1/reception/holidays`.
+        # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Hash{String => String}]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :holiday_id' if params[:holiday_id].to_s.empty?
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(

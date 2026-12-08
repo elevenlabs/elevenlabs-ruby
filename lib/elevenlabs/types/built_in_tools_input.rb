@@ -2,13 +2,26 @@
 
 module Elevenlabs
   module Types
+    # System tools a conversational agent can be given.
+    #
+    # Deliberately not named ConversationalBuiltInTools: BuiltInToolsInput and
+    # BuiltInToolsOutput are part of the public API spec and the generated SDKs.
     class BuiltInToolsInput < ::Elevenlabs::Internal::Types::Model
+      # The transfer to agent tool
       field :transfer_to_agent, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: true
+      # The update state tool
+      field :update_state, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The end call tool
       field :end_call, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The language detection tool
       field :language_detection, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The transfer to number tool
       field :transfer_to_number, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The skip turn tool
       field :skip_turn, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The play DTMF tool
       field :play_keypad_touch_tone, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The voicemail detection tool
       field :voicemail_detection, -> { ::Elevenlabs::Types::SystemToolConfigInput }, optional: true, nullable: false
 
       def self.load(str)

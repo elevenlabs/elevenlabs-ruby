@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class AudioEffectsBackgroundNoiseResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Value for `audio_effects.background_noise_id`.
       field :background_noise_id, -> { String }, optional: false, nullable: false
+      # Display name.
       field :name, -> { String }, optional: false, nullable: false
+      # What the noise bed sounds like.
       field :description, -> { String }, optional: false, nullable: true
 
       def self.load(str)

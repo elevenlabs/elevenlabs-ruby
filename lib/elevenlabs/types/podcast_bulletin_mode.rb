@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class PodcastBulletinMode < ::Elevenlabs::Internal::Types::Model
+      # The type of podcast to create.
       field :type, -> { ::Elevenlabs::Types::PodcastBulletinModeType }, optional: false, nullable: false
       field :bulletin, -> { ::Elevenlabs::Types::PodcastBulletinModeData }, optional: false, nullable: false
 

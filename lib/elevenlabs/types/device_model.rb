@@ -2,9 +2,15 @@
 
 module Elevenlabs
   module Types
+    # Device information.
+    #
+    # Spec: https://schema.ocsf.io/1.6.0/objects/device
     class DeviceModel < ::Elevenlabs::Internal::Types::Model
+      # IP address
       field :ip, -> { String }, optional: true, nullable: true
+      # Device hostname
       field :hostname, -> { String }, optional: true, nullable: true
+      # Device type ID (99 = Unknown)
       field :type_id, -> { Integer }, optional: true, nullable: false
 
       def self.load(str)

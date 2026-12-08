@@ -10,6 +10,13 @@ module Elevenlabs
       end
 
       # List assets in the workspace, most recently created first.
+      #
+      # @param page_size [Integer, nil] Number of assets to return.
+      # @param cursor [String, nil] Token from a previous response's `next_cursor`. Omit to fetch the first page.
+      # @param search [String, nil] Optional free-text search filter over asset names.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AssetListResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -37,6 +44,11 @@ module Elevenlabs
       end
 
       # Upload a new asset.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Assets::Types::BodyUploadAssetV1AssetsPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AssetResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -63,8 +75,15 @@ module Elevenlabs
       end
 
       # Retrieve a single asset by ID.
+      #
+      # @param asset_id [String] ID of the asset.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::AssetResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :asset_id' if params[:asset_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -85,8 +104,15 @@ module Elevenlabs
       end
 
       # Delete an asset by ID.
+      #
+      # @param asset_id [String] ID of the asset.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [nil]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :asset_id' if params[:asset_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',

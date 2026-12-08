@@ -11,6 +11,23 @@ module Elevenlabs
         end
 
         # List tickets
+        #
+        # @param page_size [Integer, nil]
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param search [String, nil]
+        # @param status [Array<String>, nil]
+        # @param priority [Array<String>, nil]
+        # @param sla_status [Array<String>, nil]
+        # @param deadline_status [Array<String>, nil]
+        # @param requester_user_id [Array<String>, nil]
+        # @param assignee_id [Array<String>, nil]
+        # @param tag_ids [Array<String>, nil] Only return tickets with any of these tag IDs.
+        # @param unassigned [Boolean, nil]
+        # @param sort_by [String, nil] The field to sort the results by
+        # @param sort_direction [String, nil] The direction to sort the results
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PaginatedResultTicketListItemResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -48,6 +65,11 @@ module Elevenlabs
         end
 
         # Create ticket
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetTicketResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequest.new(params)
@@ -73,8 +95,16 @@ module Elevenlabs
         end
 
         # Create ticket message
+        #
+        # @param ticket_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketMessageRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::CreateTicketMessageResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create_message(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :ticket_id' if params[:ticket_id].to_s.empty?
           request_body = ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketMessageRequest.new(params.except(:ticket_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -98,8 +128,15 @@ module Elevenlabs
         end
 
         # Get ticket
+        #
+        # @param ticket_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetTicketResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :ticket_id' if params[:ticket_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -120,8 +157,16 @@ module Elevenlabs
         end
 
         # Update ticket
+        #
+        # @param ticket_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Tickets::Types::UpdateTicketRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetTicketResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :ticket_id' if params[:ticket_id].to_s.empty?
           request_body = ::Elevenlabs::CustomerSupport::Tickets::Types::UpdateTicketRequest.new(params.except(:ticket_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -145,8 +190,15 @@ module Elevenlabs
         end
 
         # Delete ticket
+        #
+        # @param ticket_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [nil]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :ticket_id' if params[:ticket_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

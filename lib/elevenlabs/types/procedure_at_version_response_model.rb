@@ -3,13 +3,20 @@
 module Elevenlabs
   module Types
     class ProcedureAtVersionResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Procedure ID
       field :procedure_id, -> { String }, optional: false, nullable: false
+      # Version ID of a version of the procedure. None for a procedure never versioned.
       field :version_id, -> { String }, optional: true, nullable: true
+      # Procedure name
       field :name, -> { String }, optional: false, nullable: false
+      # Procedure content
       field :content, -> { String }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::ProcedureType }, optional: false, nullable: false
+      # When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
       field :trigger, -> { String }, optional: true, nullable: false
+      # Procedure ID of the folder this procedure is placed in. None means root.
       field :folder_parent_id, -> { String }, optional: true, nullable: true
+      # The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
       field :visibility, -> { ::Elevenlabs::Types::ProcedureVisibilityOutput }, optional: true, nullable: false
 
       def validate!

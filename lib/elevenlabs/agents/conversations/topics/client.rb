@@ -12,8 +12,22 @@ module Elevenlabs
           end
 
           # Returns the latest topic discovery run results for a given agent.
+          #
+          # @param agent_id [String] ID of the agent
+          # @param page_size [Integer, nil] Number of top-level topic groups to return.
+          # @param sort_by [String, nil] Column to rank topics by. Use conversations for volume, sentiment with sort_direction=asc for the most negative topics, and frustration with sort_direction=desc for the most frustrated ones. Topics with no score are always ranked last.
+          # @param sort_direction [String, nil] Direction to sort topics.
+          # @param from_unix_secs [Integer, nil] Start of the window to view topics for. When set with to_unix_secs, the completed daily topic-discovery runs in the range are aggregated together, so the window scopes the metrics as well as the topic set. Floored to the start of its UTC day because runs cover whole UTC days; aggregated_run_count reports how many runs were summed. Omit both bounds to get the single latest run.
+          # @param to_unix_secs [Integer, nil] End of the window to view topics for.
+          # @param include_evaluation_criteria [Boolean, nil] Include the per-criteria evaluation breakdown on each topic's metrics. Pass false to drop it: it dominates the payload and the weighted success_rate is returned either way.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetAgentTopicsResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
             query_params = {}
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)
             query_params['sort_by'] = params[:sort_by] if params.key?(:sort_by)

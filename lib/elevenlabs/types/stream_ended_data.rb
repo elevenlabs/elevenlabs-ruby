@@ -5,6 +5,7 @@ module Elevenlabs
     class StreamEndedData < ::Elevenlabs::Internal::Types::Model
       field :status, -> { ::Elevenlabs::Types::AgentOutputStatus }, optional: false, nullable: false
       field :error, -> { ::Elevenlabs::Types::AgentOutputError }, optional: true, nullable: false
+      # The actions the agent waits on. Answer each `client_tool_call` with a `client_tool_result` item in `input` to continue.
       field :required_actions, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ClientToolCallRequiredAction] }, optional: true, nullable: false
 
       def self.load(str)

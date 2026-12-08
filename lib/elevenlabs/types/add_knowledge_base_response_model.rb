@@ -5,6 +5,7 @@ module Elevenlabs
     class AddKnowledgeBaseResponseModel < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false
+      # The folder path segments leading to this entity, from root to parent folder.
       field :folder_path, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::KnowledgeBaseFolderPathSegmentSummaryResponseModel] }, optional: true, nullable: false
 
       def self.load(str)

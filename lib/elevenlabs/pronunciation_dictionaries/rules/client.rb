@@ -11,8 +11,16 @@ module Elevenlabs
         end
 
         # Replaces all existing rules on the pronunciation dictionary with the provided ones.
+        #
+        # @param pronunciation_dictionary_id [String] The id of the pronunciation dictionary
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Rules::Types::BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDSetRulesPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PronunciationDictionaryRulesResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def set(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :pronunciation_dictionary_id' if params[:pronunciation_dictionary_id].to_s.empty?
           request_body = ::Elevenlabs::PronunciationDictionaries::Rules::Types::BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDSetRulesPost.new(params.except(:pronunciation_dictionary_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -36,8 +44,16 @@ module Elevenlabs
         end
 
         # Add rules to the pronunciation dictionary. If a rule with the same string_to_replace already exists, it will be replaced.
+        #
+        # @param pronunciation_dictionary_id [String] The id of the pronunciation dictionary
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Rules::Types::PronunciationDictionary}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PronunciationDictionaryRulesResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def add(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :pronunciation_dictionary_id' if params[:pronunciation_dictionary_id].to_s.empty?
           request_body = ::Elevenlabs::PronunciationDictionaries::Rules::Types::PronunciationDictionary.new(params.except(:pronunciation_dictionary_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -61,8 +77,16 @@ module Elevenlabs
         end
 
         # Remove rules from the pronunciation dictionary
+        #
+        # @param pronunciation_dictionary_id [String] The id of the pronunciation dictionary
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::PronunciationDictionaries::Rules::Types::RemovePronunciationDictionaryRulesRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PronunciationDictionaryRulesResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def remove(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :pronunciation_dictionary_id' if params[:pronunciation_dictionary_id].to_s.empty?
           request_body = ::Elevenlabs::PronunciationDictionaries::Rules::Types::RemovePronunciationDictionaryRulesRequest.new(params.except(:pronunciation_dictionary_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(

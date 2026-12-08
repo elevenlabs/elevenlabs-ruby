@@ -8,6 +8,10 @@ module Elevenlabs
       end
 
       # List all service accounts in the workspace
+      #
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::WorkspaceServiceAccountListResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -29,6 +33,11 @@ module Elevenlabs
       end
 
       # Create a new service account in the workspace. By default, a workspace can have up to 20 service accounts. Enterprise customers may request an increase to this limit.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::ServiceAccounts::Types::BodyCreateServiceAccountV1ServiceAccountsPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::WorkspaceCreateServiceAccountResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         request_body = ::Elevenlabs::ServiceAccounts::Types::BodyCreateServiceAccountV1ServiceAccountsPost.new(params)

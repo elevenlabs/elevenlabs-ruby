@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CloseConnection < ::Elevenlabs::Internal::Types::Model
+      # End the stream with an empty string.
       field :text, -> { ::Elevenlabs::Types::CloseConnectionText }, optional: false, nullable: false
 
       def self.load(str)

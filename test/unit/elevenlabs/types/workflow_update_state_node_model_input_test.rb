@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowUpdateStateNodeModelInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'update_state', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'label' => 'test-value', 'updates' => [{ 'type' => 'dynamic_variable', 'variable_name' => 'test-value', 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'required' => true }] }
+    wire = { 'type' => 'update_state', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'], 'updates' => [{ 'type' => 'dynamic_variable', 'variable_name' => 'test-value', 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'required' => true }] }
 
     instance = ::Elevenlabs::Types::WorkflowUpdateStateNodeModelInput.new(wire)
 

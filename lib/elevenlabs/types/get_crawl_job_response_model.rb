@@ -6,8 +6,10 @@ module Elevenlabs
       field :type, -> { ::Elevenlabs::Types::CrawlType }, optional: true, nullable: false
       field :seed_url, -> { String }, optional: false, nullable: false
       field :pattern, -> { String }, optional: true, nullable: true
+      # URLs matching any of these patterns are skipped, even if they match `pattern`.
       field :exclude_patterns, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
       field :max_pages, -> { Integer }, optional: false, nullable: false
+      # Whether to automatically discover and enqueue additional pages found while crawling.
       field :auto_discover, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :status, -> { ::Elevenlabs::Types::CrawlStatus }, optional: true, nullable: false
       field :pages_identified, -> { Integer }, optional: true, nullable: false

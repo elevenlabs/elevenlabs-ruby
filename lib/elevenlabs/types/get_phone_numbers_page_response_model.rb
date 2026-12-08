@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class GetPhoneNumbersPageResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The phone numbers on this page
       field :phone_numbers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::GetPhoneNumbersPageResponseModelPhoneNumbersItem] }, optional: false, nullable: false
+      # Pass this value as `cursor` to fetch the next page. Null when there are no more results.
       field :next_cursor, -> { String }, optional: true, nullable: true
+      # Whether there are more results available
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

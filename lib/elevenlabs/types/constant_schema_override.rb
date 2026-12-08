@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ConstantSchemaOverride < ::Elevenlabs::Internal::Types::Model
       field :source, -> { ::Elevenlabs::Types::ConstantSchemaOverrideSource }, optional: true, nullable: false
+      # The constant value to use
       field :constant_value, -> { ::Elevenlabs::Types::ConstantSchemaOverrideConstantValue }, optional: false, nullable: true
 
       def self.load(str)

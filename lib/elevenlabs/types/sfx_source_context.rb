@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Context for sound effect clips.
     class SfxSourceContext < ::Elevenlabs::Internal::Types::Model
       field :source_type, -> { ::Elevenlabs::Types::SfxSourceContextSourceType }, optional: true, nullable: false
       field :sound_generation_history_item_id, -> { String }, optional: true, nullable: true

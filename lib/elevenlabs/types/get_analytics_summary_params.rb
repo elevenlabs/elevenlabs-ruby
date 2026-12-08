@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Get a summary of key business analytics for a time period.
     class GetAnalyticsSummaryParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::GetAnalyticsSummaryParamsSmbToolType }, optional: true, nullable: false
 

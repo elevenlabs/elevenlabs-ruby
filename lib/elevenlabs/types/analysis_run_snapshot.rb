@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # LLM cost of the most recent post-call analysis pass on this conversation.
     class AnalysisRunSnapshot < ::Elevenlabs::Internal::Types::Model
       field :price, -> { Float }, optional: true, nullable: false
       field :charge, -> { Integer }, optional: true, nullable: false

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class FinalOutput < ::Elevenlabs::Internal::Types::Model
+      # Indicates the generation is complete. When true, audio is null.
       field :is_final, -> { ::Elevenlabs::Types::FinalOutputIsFinal }, optional: true, nullable: false
 
       def self.load(str)

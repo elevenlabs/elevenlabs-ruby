@@ -6,7 +6,9 @@ module Elevenlabs
       module Documents
         module Types
           class BodyMoveEntityToFolderV1ConvaiKnowledgeBaseDocumentIDMovePost < ::Elevenlabs::Internal::Types::Model
+            # The id of a document from the knowledge base. This is returned on document addition.
             field :document_id, -> { String }, optional: false, nullable: false
+            # The folder to move the entities to. If not set, the entities will be moved to the root folder.
             field :move_to, -> { String }, optional: true, nullable: true
 
             def self.load(str)

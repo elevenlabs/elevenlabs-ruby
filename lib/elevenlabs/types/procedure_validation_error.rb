@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ProcedureValidationError < ::Elevenlabs::Internal::Types::Model
+      # JSON path to the error, e.g. 'trigger', 'steps[0].instruction'
       field :path, -> { String }, optional: false, nullable: false
+      # Human-readable error message
       field :message, -> { String }, optional: false, nullable: false
 
       def self.load(str)

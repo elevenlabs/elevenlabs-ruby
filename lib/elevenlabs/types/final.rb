@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class Final < ::Elevenlabs::Internal::Types::Model
+      # Marks the end of the closing flush sequence.
       field :is_final, -> { ::Elevenlabs::Types::FinalIsFinal }, optional: false, nullable: false
 
       def self.load(str)

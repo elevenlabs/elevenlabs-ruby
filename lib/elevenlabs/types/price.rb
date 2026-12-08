@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Currency/amount pair.
     class Price < ::Elevenlabs::Internal::Types::Model
       field :amount, -> { String }, optional: false, nullable: false
       field :currency, -> { ::Elevenlabs::Types::Currency }, optional: false, nullable: false

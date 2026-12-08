@@ -11,7 +11,9 @@ module Elevenlabs
       field :transfer_message, -> { String }, optional: true, nullable: true
       field :enable_transferred_agent_first_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :is_workflow_node_transfer, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Defines whether TTS client overrides should be carried over to the transferred agent.
       field :preserve_client_tts_overrides, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Defines whether the base voice, TTS model and voice settings should be carried over to the transferred agent.
       field :preserve_voice_settings, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

@@ -37,6 +37,15 @@ module Elevenlabs
           max_retry_after_delay_ms: 60_000,
         }.freeze
 
+        # The headers that identify this SDK on every request it sends, the OAuth token request
+        # included.
+        IDENTITY_HEADERS = {
+          'User-Agent' => 'elevenlabs/1.2.0',
+          'X-Fern-Language' => 'Ruby',
+          'X-Fern-SDK-Name' => 'elevenlabs',
+          'X-Fern-SDK-Version' => '1.2.0',
+        }.freeze
+
         # Methods RFC 9110 defines as idempotent: replaying one cannot cause a second effect, so a
         # retry is safe. POST and PATCH are absent deliberately — see `#retryable_method?`.
         IDEMPOTENT_METHODS = %w[GET HEAD PUT DELETE OPTIONS TRACE].freeze
@@ -109,12 +118,7 @@ module Elevenlabs
           @timeout = timeout || DEFAULT_TIMEOUT
           @token_provider = token_provider
           @retry_config = DEFAULT_RETRY_CONFIG.merge(retry_config.to_h.transform_keys(&:to_sym))
-          @default_headers = {
-            'User-Agent': 'elevenlabs/1.1.0',
-            'X-Fern-Language': 'Ruby',
-            'X-Fern-SDK-Name': 'elevenlabs',
-            'X-Fern-SDK-Version': '1.1.0',
-          }.merge(headers)
+          @default_headers = IDENTITY_HEADERS.transform_keys(&:to_sym).merge(headers)
           @websocket = websocket
         end
 

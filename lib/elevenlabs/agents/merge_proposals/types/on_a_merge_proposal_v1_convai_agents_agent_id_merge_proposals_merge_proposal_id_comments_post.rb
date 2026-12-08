@@ -5,8 +5,11 @@ module Elevenlabs
     module MergeProposals
       module Types
         class BodyCommentOnAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDCommentsPost < ::Elevenlabs::Internal::Types::Model
+          # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
+          # Unique identifier for the merge_proposal.
           field :merge_proposal_id, -> { String }, optional: false, nullable: false
+          # The comment text. Markdown is supported.
           field :body, -> { String }, optional: false, nullable: false
 
           def validate!

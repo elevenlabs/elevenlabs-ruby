@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class BodyCreateANewSpeakerV1DubbingResourceDubbingIDSpeakerPost < ::Elevenlabs::Internal::Types::Model
+      # Name to attribute to this speaker.
       field :speaker_name, -> { String }, optional: true, nullable: true
+      # Either the identifier of a voice from the ElevenLabs voice library, or one of ['track-clone', 'clip-clone'].
       field :voice_id, -> { String }, optional: true, nullable: true
+      # For models that support it, the voice similarity value to use. This will default to 0.65, with a valid range of [0.0, 1.0].
       field :voice_stability, -> { Float }, optional: true, nullable: true
+      # For models that support it, the voice similarity value to use. This will default to 1.0, with a valid range of [0.0, 1.0].
       field :voice_similarity, -> { Float }, optional: true, nullable: true
+      # For models that support it, the voice style value to use. This will default to 1.0, with a valid range of [0.0, 1.0].
       field :voice_style, -> { Float }, optional: true, nullable: true
 
       def self.load(str)

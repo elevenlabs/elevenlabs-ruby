@@ -6,8 +6,11 @@ module Elevenlabs
       module Documents
         module Types
           class BodyCreateFileDocumentV1ConvaiKnowledgeBaseFilePost < ::Elevenlabs::Internal::Types::Model
+            # Documentation that the agent will have access to in order to interact with users.
             field :file, -> { String }, optional: false, nullable: false
+            # A custom, human-readable name for the document.
             field :name, -> { String }, optional: true, nullable: true
+            # If set, the created document or folder will be placed inside the given folder.
             field :parent_folder_id, -> { String }, optional: true, nullable: true
 
             def validate!

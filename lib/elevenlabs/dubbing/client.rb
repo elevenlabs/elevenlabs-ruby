@@ -11,6 +11,20 @@ module Elevenlabs
 
       # List the dubs you have access to.
       # @deprecated
+      #
+      # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+      # @param page_size [Integer, nil] How many dubs to return at maximum. Can not exceed 200, defaults to 100.
+      # @param dubbing_status [String, nil] What state the dub is currently in.
+      # @param dubbing_statuses [Array<String>, nil] Filter by dubbing status.
+      # @param dubbing_models [Array<String>, nil] Filter by dubbing model generation.
+      # @param target_language_codes [Array<String>, nil] Filter by target language code.
+      # @param creation_sources [Array<String>, nil] Filter by dubbing creation source.
+      # @param filter_by_creator [String, nil] Filters who created the resources being listed, whether it was the user running the request or someone else that shared the resource with them.
+      # @param order_by [String, nil] The field to use for ordering results from this query.
+      # @param order_direction [String, nil] The order direction to use for results from this query.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::DubbingMetadataPageResponseModel]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -46,6 +60,11 @@ module Elevenlabs
 
       # Dubs a provided audio or video file into given language.
       # @deprecated
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Dubbing::Types::DubRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::DoDubbingResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -91,8 +110,15 @@ module Elevenlabs
 
       # Returns metadata about a dubbing project, including whether it's still in progress or not
       # @deprecated
+      #
+      # @param dubbing_id [String] ID of the dubbing project.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::DubbingMetadataResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :dubbing_id' if params[:dubbing_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -114,8 +140,15 @@ module Elevenlabs
 
       # Deletes a dubbing project.
       # @deprecated
+      #
+      # @param dubbing_id [String] ID of the dubbing project.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::DeleteDubbingResponseModel]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :dubbing_id' if params[:dubbing_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',

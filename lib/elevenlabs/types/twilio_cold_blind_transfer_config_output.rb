@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class TwilioColdBlindTransferConfigOutput < ::Elevenlabs::Internal::Types::Model
       field :transfer_destination, -> { ::Elevenlabs::Types::TwilioColdBlindTransferConfigOutputTransferDestination }, optional: false, nullable: false
+      # DTMF digits to send after the call connects (e.g. 'ww1234' for an extension). Static or a dynamic variable reference. Use 'w' for a 0.5s pause.
       field :post_dial_digits, -> { ::Elevenlabs::Types::TwilioColdBlindTransferConfigOutputPostDialDigits }, optional: false, nullable: true
       field :type, -> { ::Elevenlabs::Types::TwilioColdBlindTransferConfigOutputType }, optional: false, nullable: false
 

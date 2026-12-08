@@ -12,8 +12,15 @@ module Elevenlabs
           end
 
           # Retrieves a list of snapshots for a Studio project.
+          #
+          # @param project_id [String] The ID of the Studio project.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ProjectSnapshotsResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -34,8 +41,17 @@ module Elevenlabs
           end
 
           # Returns the project snapshot.
+          #
+          # @param project_id [String] The ID of the Studio project.
+          # @param project_snapshot_id [String] The ID of the Studio project snapshot.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ProjectSnapshotExtendedResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :project_snapshot_id' if params[:project_snapshot_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -64,8 +80,16 @@ module Elevenlabs
           # from this call.
           #
           # @return [Enumerator]
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param project_snapshot_id [String] The ID of the Studio project snapshot.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIDSnapshotsProjectSnapshotIDStreamPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def stream(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :project_snapshot_id' if params[:project_snapshot_id].to_s.empty?
             request_body = ::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIDSnapshotsProjectSnapshotIDStreamPost.new(params.except(:project_id, :project_snapshot_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -93,8 +117,15 @@ module Elevenlabs
           # from this call.
           #
           # @return [Enumerator]
+          # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+          # @param project_snapshot_id [String] The ID of the Studio project snapshot.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def stream_archive(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :project_snapshot_id' if params[:project_snapshot_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'POST',

@@ -4,8 +4,11 @@ module Elevenlabs
   module Reception
     module PronunciationRules
       module Types
+        # Request model for replacing the workspace's pronunciation rules.
         class ReceptionSetPronunciationRulesRequest < ::Elevenlabs::Internal::Types::Model
+          # The customer workspace a reseller's API key acts on.
           field :xi_workspace_id, -> { String }, optional: false, nullable: false, api_name: 'xi-workspace-id'
+          # The full list of pronunciation rules; sending it replaces the stored list.
           field :rules, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ReceptionPronunciationRule] }, optional: false, nullable: false
 
           def validate!

@@ -633,6 +633,10 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 Get user
 
+**Parameters:**
+
+- `include_picture`
+
 ## User Subscription
 
 ### `elevenlabs.user.subscription.get`
@@ -2005,6 +2009,17 @@ Search user group
 
 - `name` (required)
 
+### `elevenlabs.workspace.groups.update_usage_limit`
+
+`PUT /v1/workspace/groups/{group_id}/usage-limit`
+
+Update Billing Group Usage Limit
+
+**Parameters:**
+
+- `group_id` (required)
+- `usage_limit` (required)
+
 ## Workspace Groups Members
 
 ### `elevenlabs.workspace.groups.members.remove`
@@ -2048,6 +2063,16 @@ Update member
 - `workspace_role`
 - `workspace_seat_type`
 - `allow_downgrade_to_basic_seat`
+
+### `elevenlabs.workspace.groups.members.get_usage_limit`
+
+`GET /v1/workspace/members/{user_id}/usage-limit`
+
+Get Member Usage Limit
+
+**Parameters:**
+
+- `user_id` (required)
 
 ### `elevenlabs.workspace.groups.members.update_usage_limit`
 
@@ -2276,148 +2301,6 @@ Redeliver Webhook Delivery
 
 - `webhook_id` (required)
 - `delivery_id` (required)
-
-## Music
-
-### `elevenlabs.music.video_to_music`
-
-`POST /v1/music/video-to-music`
-
-Video To Music
-
-Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `videos` (required)
-- `description`
-- `tags`
-- `model_id`
-- `add_sfx`
-- `separate_tracks`
-- `use_audio_as_reference`
-- `sign_with_c2pa`
-
-### `elevenlabs.music.compose`
-
-`POST /v1/music`
-
-Compose Music
-
-Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `prompt`
-- `composition_plan`
-- `music_length_ms`
-- `model_id`
-- `seed`
-- `force_instrumental`
-- `finetune_id`
-- `respect_sections_durations`
-- `store_for_inpainting`
-- `sign_with_c2pa`
-
-### `elevenlabs.music.compose_detailed`
-
-`POST /v1/music/detailed`
-
-Compose Music With A Detailed Response
-
-Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `prompt`
-- `composition_plan`
-- `music_length_ms`
-- `model_id`
-- `seed`
-- `force_instrumental`
-- `finetune_id`
-- `respect_sections_durations`
-- `store_for_inpainting`
-- `with_timestamps`
-- `with_waveform_visual`
-- `sign_with_c2pa`
-
-### `elevenlabs.music.compose_detailed_stream`
-
-`POST /v1/music/detailed/stream`
-
-Stream Composed Music With A Detailed Response
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `prompt`
-- `composition_plan`
-- `music_length_ms`
-- `model_id`
-- `seed`
-- `force_instrumental`
-- `finetune_id`
-- `store_for_inpainting`
-- `with_timestamps`
-- `with_waveform_visual`
-
-### `elevenlabs.music.stream`
-
-`POST /v1/music/stream`
-
-Stream Composed Music
-
-Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `prompt`
-- `composition_plan`
-- `music_length_ms`
-- `model_id`
-- `seed`
-- `force_instrumental`
-- `finetune_id`
-- `store_for_inpainting`
-
-### `elevenlabs.music.upload`
-
-`POST /v1/music/upload`
-
-Upload Music
-
-**Parameters:**
-
-- `file` (required)
-- `extract_composition_plan`
-- `with_timestamps`
-- `with_waveform_visual`
-
-### `elevenlabs.music.separate_stems`
-
-`POST /v1/music/stem-separation`
-
-Stem Separation
-
-Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
-
-**Parameters:**
-
-- `output_format`
-- `enable_logging`
-- `file` (required)
-- `stem_variation_id`
-- `sign_with_c2pa`
 
 ## SpeechToText
 
@@ -3529,13 +3412,13 @@ Update Ticket Tag
 - `name`
 - `archived`
 
-## Agents TriageTickets
+## Agents Issues
 
-### `elevenlabs.agents.triage_tickets.list`
+### `elevenlabs.agents.issues.list`
 
-`GET /v1/convai/agents/{agent_id}/triage-tickets`
+`GET /v1/convai/agents/{agent_id}/issues`
 
-List Agent Conversation Tickets
+List Agent Issues
 
 **Parameters:**
 
@@ -3549,6 +3432,162 @@ List Agent Conversation Tickets
 - `owner_user_id`
 - `assignee_user_id`
 - `label`
+- `merged_into_issue_id`
+- `merged_into_ticket_id`
+- `search`
+- `cursor`
+
+### `elevenlabs.agents.issues.create_manual`
+
+`POST /v1/convai/agents/{agent_id}/issues`
+
+Create Manual Agent Issue
+
+**Parameters:**
+
+- `agent_id` (required)
+- `title`
+- `qa_comment` (required)
+- `priority`
+
+### `elevenlabs.agents.issues.list_for_workspace`
+
+`GET /v1/convai/issues`
+
+List Workspace Agent Issues
+
+**Parameters:**
+
+- `page_size`
+- `agent_id`
+- `conversation_id`
+- `status`
+- `sources`
+- `priorities`
+- `sort_by`
+- `owner_user_id`
+- `assignee_user_id`
+- `label`
+- `merged_into_issue_id`
+- `merged_into_ticket_id`
+- `search`
+- `cursor`
+
+### `elevenlabs.agents.issues.create`
+
+`POST /v1/convai/issues`
+
+Create Agent Issue
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `title`
+- `qa_comment`
+- `turn_comments`
+- `priority`
+
+### `elevenlabs.agents.issues.list_assignable_users`
+
+`GET /v1/convai/agents/{agent_id}/issues/assignable-users`
+
+Get Agent Issue Assignable Users
+
+**Parameters:**
+
+- `agent_id` (required)
+
+### `elevenlabs.agents.issues.get`
+
+`GET /v1/convai/issues/{issue_id}`
+
+Get Agent Issue
+
+**Parameters:**
+
+- `issue_id` (required)
+
+### `elevenlabs.agents.issues.update`
+
+`PATCH /v1/convai/issues/{issue_id}`
+
+Update Agent Issue
+
+**Parameters:**
+
+- `issue_id` (required)
+- `title`
+- `qa_comment`
+- `status`
+- `assignee_user_id`
+- `priority`
+
+### `elevenlabs.agents.issues.delete`
+
+`DELETE /v1/convai/issues/{issue_id}`
+
+Delete Agent Issue
+
+**Parameters:**
+
+- `issue_id` (required)
+
+### `elevenlabs.agents.issues.add_comment`
+
+`POST /v1/convai/issues/{issue_id}/comments`
+
+Add Comment To Agent Issue
+
+**Parameters:**
+
+- `issue_id` (required)
+- `comment` (required)
+
+### `elevenlabs.agents.issues.merge`
+
+`POST /v1/convai/issues/{issue_id}/merge`
+
+Merge Agent Issues
+
+**Parameters:**
+
+- `issue_id` (required)
+- `source_issue_ids` (required)
+- `source_ticket_ids`
+
+### `elevenlabs.agents.issues.add_turn_comment`
+
+`POST /v1/convai/issues/{issue_id}/turn-comments`
+
+Add Turn Comment To Agent Issue
+
+**Parameters:**
+
+- `issue_id` (required)
+- `turn_index` (required)
+- `comment` (required)
+
+## Agents TriageTickets
+
+### `elevenlabs.agents.triage_tickets.list`
+
+`GET /v1/convai/agents/{agent_id}/triage-tickets`
+
+List Agent Issues (Deprecated)
+
+**Parameters:**
+
+- `agent_id` (required)
+- `page_size`
+- `conversation_id`
+- `status`
+- `sources`
+- `priorities`
+- `sort_by`
+- `owner_user_id`
+- `assignee_user_id`
+- `label`
+- `merged_into_issue_id`
 - `merged_into_ticket_id`
 - `search`
 - `cursor`
@@ -3557,7 +3596,7 @@ List Agent Conversation Tickets
 
 `POST /v1/convai/agents/{agent_id}/triage-tickets`
 
-Create Manual Agent Ticket
+Create Manual Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3570,12 +3609,13 @@ Create Manual Agent Ticket
 
 `GET /v1/convai/triage-tickets`
 
-List Workspace Conversation Tickets
+List Workspace Agent Issues (Deprecated)
 
 **Parameters:**
 
 - `page_size`
 - `agent_id`
+- `conversation_id`
 - `status`
 - `sources`
 - `priorities`
@@ -3583,6 +3623,7 @@ List Workspace Conversation Tickets
 - `owner_user_id`
 - `assignee_user_id`
 - `label`
+- `merged_into_issue_id`
 - `merged_into_ticket_id`
 - `search`
 - `cursor`
@@ -3591,7 +3632,7 @@ List Workspace Conversation Tickets
 
 `POST /v1/convai/triage-tickets`
 
-Create Agent Conversation Ticket
+Create Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3605,7 +3646,7 @@ Create Agent Conversation Ticket
 
 `GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users`
 
-Get Agent Conversation Ticket Assignable Users
+Get Agent Issue Assignable Users (Deprecated)
 
 **Parameters:**
 
@@ -3615,7 +3656,7 @@ Get Agent Conversation Ticket Assignable Users
 
 `GET /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Get Agent Conversation Ticket
+Get Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3625,7 +3666,7 @@ Get Agent Conversation Ticket
 
 `PATCH /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Update Agent Conversation Ticket
+Update Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3640,7 +3681,7 @@ Update Agent Conversation Ticket
 
 `DELETE /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Delete Agent Conversation Ticket
+Delete Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3650,7 +3691,7 @@ Delete Agent Conversation Ticket
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments`
 
-Add Comment To Agent Conversation Ticket
+Add Comment To Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -3661,18 +3702,19 @@ Add Comment To Agent Conversation Ticket
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge`
 
-Merge Agent Conversation Tickets
+Merge Agent Issues (Deprecated)
 
 **Parameters:**
 
 - `agentqa_ticket_id` (required)
-- `source_ticket_ids` (required)
+- `source_issue_ids` (required)
+- `source_ticket_ids`
 
 ### `elevenlabs.agents.triage_tickets.add_turn_comment`
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments`
 
-Add Turn Comment To Agent Conversation Ticket
+Add Turn Comment To Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -4554,6 +4596,7 @@ Handle An Outbound Call Via Sip Trunk
 - `to_number` (required)
 - `conversation_initiation_client_data`
 - `telephony_call_config`
+- `async`
 
 ## Agents McpServers
 
@@ -5019,6 +5062,7 @@ Create A Merge Proposal
 - `title` (required)
 - `description`
 - `requested_reviewer_user_ids`
+- `issue_id`
 - `triage_ticket_id`
 
 ### `elevenlabs.agents.merge_proposals.get`
@@ -5987,6 +6031,148 @@ Create Realtime Client Secret
 
 - `session`
 - `expires_after`
+
+## Music
+
+### `elevenlabs.music.video_to_music`
+
+`POST /v1/music/video-to-music`
+
+Video To Music
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `videos` (required)
+- `description`
+- `tags`
+- `model_id`
+- `add_sfx`
+- `separate_tracks`
+- `use_audio_as_reference`
+- `sign_with_c2pa`
+
+### `elevenlabs.music.compose`
+
+`POST /v1/music`
+
+Compose Music
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `prompt`
+- `composition_plan`
+- `music_length_ms`
+- `model_id`
+- `seed`
+- `force_instrumental`
+- `finetune_id`
+- `respect_sections_durations`
+- `store_for_inpainting`
+- `sign_with_c2pa`
+
+### `elevenlabs.music.compose_detailed`
+
+`POST /v1/music/detailed`
+
+Compose Music With A Detailed Response
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `prompt`
+- `composition_plan`
+- `music_length_ms`
+- `model_id`
+- `seed`
+- `force_instrumental`
+- `finetune_id`
+- `respect_sections_durations`
+- `store_for_inpainting`
+- `with_timestamps`
+- `with_waveform_visual`
+- `sign_with_c2pa`
+
+### `elevenlabs.music.compose_detailed_stream`
+
+`POST /v1/music/detailed/stream`
+
+Stream Composed Music With A Detailed Response
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `prompt`
+- `composition_plan`
+- `music_length_ms`
+- `model_id`
+- `seed`
+- `force_instrumental`
+- `finetune_id`
+- `store_for_inpainting`
+- `with_timestamps`
+- `with_waveform_visual`
+
+### `elevenlabs.music.stream`
+
+`POST /v1/music/stream`
+
+Stream Composed Music
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `prompt`
+- `composition_plan`
+- `music_length_ms`
+- `model_id`
+- `seed`
+- `force_instrumental`
+- `finetune_id`
+- `store_for_inpainting`
+
+### `elevenlabs.music.upload`
+
+`POST /v1/music/upload`
+
+Upload Music
+
+**Parameters:**
+
+- `file` (required)
+- `extract_composition_plan`
+- `with_timestamps`
+- `with_waveform_visual`
+
+### `elevenlabs.music.separate_stems`
+
+`POST /v1/music/stem-separation`
+
+Stem Separation
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `output_format`
+- `enable_logging`
+- `file` (required)
+- `stem_variation_id`
+- `sign_with_c2pa`
 
 ## Music CompositionPlan
 
@@ -7309,6 +7495,8 @@ Create Reseller Workspace
 
 - `business_name` (required)
 - `vertical`
+- `business_country`
+- `language`
 - `charge_customer`
 - `subscription`
 - `phone_number`
@@ -7337,6 +7525,63 @@ Complete Reseller Workspace Onboarding
 **Parameters:**
 
 - `workspace_id` (required)
+
+## Reception Workspaces Team
+
+### `elevenlabs.reception.workspaces.team.get`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/team`
+
+Get Reseller Workspace Team
+
+**Parameters:**
+
+- `workspace_id` (required)
+
+### `elevenlabs.reception.workspaces.team.invite`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites`
+
+Invite Reseller Workspace Member
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `email` (required)
+- `role`
+
+### `elevenlabs.reception.workspaces.team.resend_invite`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend`
+
+Resend Reseller Workspace Invite
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `email` (required)
+
+### `elevenlabs.reception.workspaces.team.revoke_invite`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke`
+
+Revoke Reseller Workspace Invite
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `email` (required)
+
+### `elevenlabs.reception.workspaces.team.remove_member`
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id}`
+
+Remove Reseller Workspace Member
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `user_id` (required)
 
 ## Reception Subscriptions
 
@@ -7404,6 +7649,66 @@ Cancel Reseller Pending Downgrade
 
 List Reseller Tiers
 
+## Reception EmailBranding
+
+### `elevenlabs.reception.email_branding.get`
+
+`GET /v1/reception/reseller/email-branding`
+
+Get Reseller Email Branding
+
+### `elevenlabs.reception.email_branding.update`
+
+`PUT /v1/reception/reseller/email-branding`
+
+Update Reseller Email Branding
+
+**Parameters:**
+
+- `brand_color`
+- `button_text_color`
+- `language`
+
+## Reception WelcomeEmail
+
+### `elevenlabs.reception.welcome_email.get`
+
+`GET /v1/reception/reseller/welcome-email`
+
+Get Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+
+### `elevenlabs.reception.welcome_email.update`
+
+`PUT /v1/reception/reseller/welcome-email`
+
+Update Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+- `details_table`
+- `subject`
+- `heading`
+- `greeting`
+- `intro`
+- `body`
+- `cta_label`
+- `closing`
+
+### `elevenlabs.reception.welcome_email.reset`
+
+`POST /v1/reception/reseller/welcome-email/reset`
+
+Reset Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+
 ## Reception Billing
 
 ### `elevenlabs.reception.billing.list_invoices`
@@ -7432,3 +7737,38 @@ Get Reseller Invoice
 `GET /v1/reception/reseller/billing/upcoming`
 
 List Reseller Upcoming Payments
+
+## Reception BulkOperations
+
+### `elevenlabs.reception.bulk_operations.list`
+
+`GET /v1/reception/reseller/bulk-operations`
+
+List Reseller Bulk Operations
+
+**Parameters:**
+
+- `cursor`
+- `page_size`
+
+### `elevenlabs.reception.bulk_operations.create`
+
+`POST /v1/reception/reseller/bulk-operations`
+
+Create Reseller Bulk Operation
+
+**Parameters:**
+
+- `operation` (required)
+- `idempotency_key` (required)
+- `rows` (required)
+
+### `elevenlabs.reception.bulk_operations.get`
+
+`GET /v1/reception/reseller/bulk-operations/{batch_id}`
+
+Get Reseller Bulk Operation
+
+**Parameters:**
+
+- `batch_id` (required)

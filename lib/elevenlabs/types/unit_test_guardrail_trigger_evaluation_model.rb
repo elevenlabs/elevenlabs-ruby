@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class UnitTestGuardrailTriggerEvaluationModel < ::Elevenlabs::Internal::Types::Model
+      # Match any guardrail triggered by the generated turn.
       field :type, -> { ::Elevenlabs::Types::UnitTestGuardrailTriggerEvaluationModelType }, optional: true, nullable: false
 
       def self.load(str)

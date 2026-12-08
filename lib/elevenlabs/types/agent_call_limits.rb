@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class AgentCallLimits < ::Elevenlabs::Internal::Types::Model
+      # The maximum number of concurrent conversations. -1 indicates that there is no maximum
       field :agent_concurrency_limit, -> { Integer }, optional: true, nullable: false
+      # The maximum number of conversations per day
       field :daily_limit, -> { Integer }, optional: true, nullable: false
+      # Whether to enable bursting. If true, exceeding workspace concurrency limit will be allowed up to 3 times the limit. Calls will be charged at double rate when exceeding the limit.
       field :bursting_enabled, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

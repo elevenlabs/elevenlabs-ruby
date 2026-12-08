@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class GetUserVoiceCollectionsResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The voice collections the caller can access, sorted by title.
       field :collections, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::UserVoiceCollectionResponseModel] }, optional: false, nullable: false
 
       def self.load(str)

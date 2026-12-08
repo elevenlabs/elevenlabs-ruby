@@ -8,6 +8,13 @@ module Elevenlabs
       end
 
       # Transcribe an audio or video file. If webhook is set to true, the request will be processed asynchronously and results sent to configured webhooks. When use_multi_channel is true and the provided audio has multiple channels, a 'transcripts' object with separate transcripts for each channel is returned; set multichannel_output_style='combined' to instead receive a single transcript with all channels merged and sorted by time. Otherwise, returns a single transcript. The optional webhook_metadata parameter allows you to attach custom data that will be included in webhook responses for request correlation and tracking.
+      #
+      # @param token [String, nil] A single-use authentication token created via POST /v1/single-use-token/batch_scribe. This token can only be used once and expires after 15 minutes. Alternative to API key or bearer token authentication for frontend clients.
+      # @param enable_logging [Boolean, nil] When enable_logging is set to false zero retention mode will be used for the request. This will mean log and transcript storage features are unavailable for this request. Zero retention mode may only be used by enterprise customers.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::SpeechToText::Types::BodySpeechToTextV1SpeechToTextPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::SpeechToText::Types::ConvertSpeechToTextResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def convert(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -73,6 +80,7 @@ module Elevenlabs
       # @param model_id [Elevenlabs::V1SpeechToTextRealtime::Types::SpeechToTextRealtimeModelID]
       # @param token [String, nil]
       # @param audio_format [String, nil]
+      # @param num_channels [Integer, nil]
       # @param language_code [String, nil]
       # @param secondary_languages [Elevenlabs::Internal::Types::Array[String], nil]
       # @param commit_strategy [Elevenlabs::V1SpeechToTextRealtime::Types::SpeechToTextRealtimeCommitStrategy, nil]
@@ -102,12 +110,12 @@ module Elevenlabs
       #   `:additional_headers` and `:additional_query_parameters` are added to the handshake.
       # @yieldparam socket [SpeechToTextSocket] The connected socket; it is closed when the block returns.
       # @return [SpeechToTextSocket, Object] The connected socket, or the block's value when a block is given.
-      def realtime(model_id:, token: nil, audio_format: nil, language_code: nil, secondary_languages: nil, commit_strategy: nil, vad_threshold: nil, vad_silence_threshold_secs: nil, min_speech_duration_ms: nil, min_silence_duration_ms: nil, include_timestamps: nil, include_language_detection: nil, keyterms: nil, no_verbatim: nil, multilang_mode: nil, diarize: nil, infer_speaker_names: nil, entity_detection: nil, entity_redaction: nil, entity_redaction_mode: nil, transcript_edit: nil, filter_background_audio: nil, keepalive_interval_ms: nil, enable_logging: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
+      def realtime(model_id:, token: nil, audio_format: nil, num_channels: nil, language_code: nil, secondary_languages: nil, commit_strategy: nil, vad_threshold: nil, vad_silence_threshold_secs: nil, min_speech_duration_ms: nil, min_silence_duration_ms: nil, include_timestamps: nil, include_language_detection: nil, keyterms: nil, no_verbatim: nil, multilang_mode: nil, diarize: nil, infer_speaker_names: nil, entity_detection: nil, entity_redaction: nil, entity_redaction_mode: nil, transcript_edit: nil, filter_background_audio: nil, keepalive_interval_ms: nil, enable_logging: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
         SpeechToTextSocket.connect(
           url: ::Elevenlabs::Internal::WebSocket::Handshake.url(
             base_url: request_options[:base_url] || @client.websocket_base_url || @client.base_url || '',
             path: '/v1/speech-to-text/realtime',
-            query: { 'model_id' => model_id, 'token' => token, 'audio_format' => audio_format, 'language_code' => language_code, 'secondary_languages' => secondary_languages, 'commit_strategy' => commit_strategy, 'vad_threshold' => vad_threshold, 'vad_silence_threshold_secs' => vad_silence_threshold_secs, 'min_speech_duration_ms' => min_speech_duration_ms, 'min_silence_duration_ms' => min_silence_duration_ms, 'include_timestamps' => include_timestamps, 'include_language_detection' => include_language_detection, 'keyterms' => keyterms, 'no_verbatim' => no_verbatim, 'multilang_mode' => multilang_mode, 'diarize' => diarize, 'infer_speaker_names' => infer_speaker_names, 'entity_detection' => entity_detection, 'entity_redaction' => entity_redaction, 'entity_redaction_mode' => entity_redaction_mode, 'transcript_edit' => transcript_edit, 'filter_background_audio' => filter_background_audio, 'keepalive_interval_ms' => keepalive_interval_ms, 'enable_logging' => enable_logging },
+            query: { 'model_id' => model_id, 'token' => token, 'audio_format' => audio_format, 'num_channels' => num_channels, 'language_code' => language_code, 'secondary_languages' => secondary_languages, 'commit_strategy' => commit_strategy, 'vad_threshold' => vad_threshold, 'vad_silence_threshold_secs' => vad_silence_threshold_secs, 'min_speech_duration_ms' => min_speech_duration_ms, 'min_silence_duration_ms' => min_silence_duration_ms, 'include_timestamps' => include_timestamps, 'include_language_detection' => include_language_detection, 'keyterms' => keyterms, 'no_verbatim' => no_verbatim, 'multilang_mode' => multilang_mode, 'diarize' => diarize, 'infer_speaker_names' => infer_speaker_names, 'entity_detection' => entity_detection, 'entity_redaction' => entity_redaction, 'entity_redaction_mode' => entity_redaction_mode, 'transcript_edit' => transcript_edit, 'filter_background_audio' => filter_background_audio, 'keepalive_interval_ms' => keepalive_interval_ms, 'enable_logging' => enable_logging },
             client_query: @client.websocket_query,
             request_options: request_options,
           ),

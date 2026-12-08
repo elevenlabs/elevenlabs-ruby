@@ -2,8 +2,10 @@
 
 module Elevenlabs
   module Types
+    # Action to take on a live call for the given AMD verdicts.
     class TwilioMachineDetectionRule < ::Elevenlabs::Internal::Types::Model
       field :action, -> { ::Elevenlabs::Types::TwilioMachineDetectionAction }, optional: false, nullable: false
+      # Verdicts that trigger the action.
       field :answered_by, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TwilioAnsweredBy] }, optional: false, nullable: false
 
       def validate!

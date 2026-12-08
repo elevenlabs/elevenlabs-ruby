@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Not used. Make sure you anticipate new types in the future.
     class ChapterContentBlockExtendableNodeResponseModel < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::ChapterContentBlockExtendableNodeResponseModelType }, optional: false, nullable: false
 

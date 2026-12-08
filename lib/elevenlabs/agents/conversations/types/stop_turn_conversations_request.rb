@@ -5,6 +5,7 @@ module Elevenlabs
     module Conversations
       module Types
         class StopTurnConversationsRequest < ::Elevenlabs::Internal::Types::Model
+          # The Conversation ID
           field :conversation_id, -> { String }, optional: false, nullable: false
 
           field :body, -> { ::Elevenlabs::Types::StopConversationTurnRequest }, optional: true, nullable: false

@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SuggestedAudioTag < ::Elevenlabs::Internal::Types::Model
+      # Audio tag to use (for best performance, 1-2 words, e.g., 'happy', 'excited')
       field :tag, -> { String }, optional: false, nullable: false
+      # Optional description of when to use this tag
       field :description, -> { String }, optional: true, nullable: true
 
       def validate!

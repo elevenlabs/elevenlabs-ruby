@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class CreateSecretEnvironmentVariableRequest < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::CreateSecretEnvironmentVariableRequestType }, optional: false, nullable: false
+      # Unique label for the environment variable.
       field :label, -> { String }, optional: false, nullable: false
+      # Environment-specific secret references. Must include 'production' key.
       field :values, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::EnvironmentVariableSecretValueRequest] }, optional: false, nullable: false
 
       def self.load(str)

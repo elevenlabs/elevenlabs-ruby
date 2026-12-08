@@ -5,6 +5,7 @@ module Elevenlabs
     module PhoneNumbers
       module Types
         class GetPhoneNumbersRequest < ::Elevenlabs::Internal::Types::Model
+          # The phone number ID. This is returned when a phone number is imported.
           field :phone_number_id, -> { String }, optional: false, nullable: false
         end
       end

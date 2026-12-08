@@ -2,6 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Customer-facing view of alerting settings. Unlike AdminAlertingSettingsResponse,
+    # it has no internal_notifiers field: those are ElevenLabs-internal delivery
+    # channels whose URLs must never be returned outside the admin API.
     class AlertingSettingsResponse < ::Elevenlabs::Internal::Types::Model
       field :monitor_configs, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::AlertingMonitorConfig] }, optional: true, nullable: false
       field :auto_resolve_after_inactive_minutes, -> { Integer }, optional: true, nullable: true

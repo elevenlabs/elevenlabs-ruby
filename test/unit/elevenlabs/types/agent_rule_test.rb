@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AgentRuleTest < Minitest::Test
   def test_round_trip
-    wire = { 'title' => 'test-value', 'description' => 'test-value', 'priority' => 'strict', 'id' => 'test-value', 'created_at_unix' => 1 }
+    wire = { 'title' => 'test-value', 'description' => 'test-value', 'priority' => 'strict', 'id' => 'test-value', 'created_at_unix' => 1, 'updated_at_unix' => 1 }
 
     instance = ::Elevenlabs::Types::AgentRule.new(wire)
 

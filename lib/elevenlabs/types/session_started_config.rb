@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class SessionStartedConfig < ::Elevenlabs::Internal::Types::Model
       field :sample_rate, -> { Integer }, optional: false, nullable: false
+      field :num_channels, -> { Integer }, optional: true, nullable: false
       field :audio_format, -> { ::Elevenlabs::Types::SessionStartedConfigAudioFormat }, optional: false, nullable: false
       field :language_code, -> { String }, optional: false, nullable: true
       field :secondary_languages, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false

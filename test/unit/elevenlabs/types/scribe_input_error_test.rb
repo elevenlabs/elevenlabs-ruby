@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ScribeInputErrorTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'input_error', 'error' => 'test-value' }
+    wire = { 'message_type' => 'input_error', 'error' => 'test-value', 'channel_index' => 1 }
 
     instance = ::Elevenlabs::Types::ScribeInputError.new(wire)
 

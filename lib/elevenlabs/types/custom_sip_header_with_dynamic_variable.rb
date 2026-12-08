@@ -2,9 +2,14 @@
 
 module Elevenlabs
   module Types
+    # Custom SIP header for phone transfers with a dynamic variable reference.
+    # The value is a variable name that will be resolved at runtime.
+    # Value is not validated here since it will be substituted with actual value later.
     class CustomSipHeaderWithDynamicVariable < ::Elevenlabs::Internal::Types::Model
+      # The dynamic variable name to resolve
       field :value, -> { String }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::CustomSipHeaderWithDynamicVariableType }, optional: false, nullable: false
+      # The SIP header name (e.g., 'X-Customer-ID')
       field :key, -> { String }, optional: false, nullable: false
 
       def validate!

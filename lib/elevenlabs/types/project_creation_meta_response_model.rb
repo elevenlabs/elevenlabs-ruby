@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ProjectCreationMetaResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The progress of the project creation.
       field :creation_progress, -> { Float }, optional: false, nullable: false
+      # The status of the project creation action.
       field :status, -> { ::Elevenlabs::Types::ProjectCreationMetaResponseModelStatus }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::ProjectCreationMetaType }, optional: false, nullable: false
 

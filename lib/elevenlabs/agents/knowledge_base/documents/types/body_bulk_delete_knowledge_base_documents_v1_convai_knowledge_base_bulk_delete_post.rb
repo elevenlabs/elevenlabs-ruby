@@ -6,7 +6,9 @@ module Elevenlabs
       module Documents
         module Types
           class BodyBulkDeleteKnowledgeBaseDocumentsV1ConvaiKnowledgeBaseBulkDeletePost < ::Elevenlabs::Internal::Types::Model
+            # The ids of documents or folders from the knowledge base.
             field :document_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+            # If set to true, documents or folders will be deleted regardless of whether they are used by any agents and will be removed from the dependent agents. For non-empty folders, this will also delete all child documents and folders.
             field :force, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
             def validate!

@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ProcedureVersionRef < ::Elevenlabs::Internal::Types::Model
+      # Procedure ID
       field :procedure_id, -> { String }, optional: false, nullable: false
+      # Version ID of the procedure version.
       field :version_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

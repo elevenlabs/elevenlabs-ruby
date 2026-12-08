@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class UtteranceResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The start time of the utterance in seconds.
       field :start, -> { Float }, optional: false, nullable: false
+      # The end time of the utterance in seconds.
       field :end_, -> { Float }, optional: false, nullable: false, api_name: 'end'
 
       def self.load(str)

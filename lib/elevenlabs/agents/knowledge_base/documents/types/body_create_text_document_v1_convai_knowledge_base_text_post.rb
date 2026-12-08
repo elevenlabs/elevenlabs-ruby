@@ -6,8 +6,11 @@ module Elevenlabs
       module Documents
         module Types
           class BodyCreateTextDocumentV1ConvaiKnowledgeBaseTextPost < ::Elevenlabs::Internal::Types::Model
+            # Text content to be added to the knowledge base.
             field :text, -> { String }, optional: false, nullable: false
+            # A custom, human-readable name for the document.
             field :name, -> { String }, optional: true, nullable: true
+            # If set, the created document or folder will be placed inside the given folder.
             field :parent_folder_id, -> { String }, optional: true, nullable: true
 
             def validate!

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AllowedValues < ::Elevenlabs::Internal::Types::Model
+      # Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
       field :dynamic_variable, -> { String }, optional: false, nullable: false
 
       def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Defines asset positioning and transformation on canvas.
     class CanvasPlacement < ::Elevenlabs::Internal::Types::Model
       field :x_relative, -> { Float }, optional: true, nullable: false
       field :y_relative, -> { Float }, optional: true, nullable: false

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Register a client for a scheduled group session.
     class RegisterForGroupSessionParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::RegisterForGroupSessionParamsSmbToolType }, optional: true, nullable: false
 

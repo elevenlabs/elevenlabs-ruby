@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Request model for creating mTLS auth connections.
     class CreateMtlsAuthRequest < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :auth_type, -> { ::Elevenlabs::Types::CreateMtlsAuthRequestAuthType }, optional: true, nullable: false

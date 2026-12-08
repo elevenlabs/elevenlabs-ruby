@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ScribeInvalidRequestErrorTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'invalid_request', 'error' => 'test-value' }
+    wire = { 'message_type' => 'invalid_request', 'error' => 'test-value', 'channel_index' => 1 }
 
     instance = ::Elevenlabs::Types::ScribeInvalidRequestError.new(wire)
 

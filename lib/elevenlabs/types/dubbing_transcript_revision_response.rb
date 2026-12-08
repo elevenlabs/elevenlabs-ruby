@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # The new revision after a source edit that returns no segment, such as a delete.
     class DubbingTranscriptRevisionResponse < ::Elevenlabs::Internal::Types::Model
+      # The project's source-transcript revision after this edit.
       field :revision, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

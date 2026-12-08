@@ -9,6 +9,12 @@ module Elevenlabs
         end
 
         # Gets the list of available accents in the shared voice library.
+        #
+        # @param language [String, nil] If provided, only accents for this language code are returned.
+        # @param model_id [String, nil] If provided, returns the accents available for this model. Defaults to the most complete accent list when omitted.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetVoiceAccentsResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

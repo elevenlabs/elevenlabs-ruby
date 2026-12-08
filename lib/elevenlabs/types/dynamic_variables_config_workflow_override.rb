@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DynamicVariablesConfigWorkflowOverride < ::Elevenlabs::Internal::Types::Model
+      # A dictionary of dynamic variable placeholders and their values
       field :dynamic_variable_placeholders, -> { Object }, optional: true, nullable: true
 
       def self.load(str)

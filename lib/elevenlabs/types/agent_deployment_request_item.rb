@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AgentDeploymentRequestItem < ::Elevenlabs::Internal::Types::Model
+      # ID of the branch to deploy
       field :branch_id, -> { String }, optional: false, nullable: false
       field :deployment_strategy, -> { ::Elevenlabs::Types::AgentDeploymentPercentageStrategy }, optional: false, nullable: false
 

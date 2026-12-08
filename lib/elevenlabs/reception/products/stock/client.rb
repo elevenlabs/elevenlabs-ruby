@@ -12,8 +12,17 @@ module Elevenlabs
           end
 
           # Set the on-hand quantity of a counted product at one location. Rejected with a 409 if it changed since `expected_on_hand` was read.
+          #
+          # @param product_id [String] ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+          # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Products::Stock::Types::ReceptionUpdateProductStockRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ReceptionProduct]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def set(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :product_id' if params[:product_id].to_s.empty?
             headers = {}
             headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
             request_body = ::Elevenlabs::Reception::Products::Stock::Types::ReceptionUpdateProductStockRequest.new(params.except(:product_id, :xi_workspace_id))
@@ -40,8 +49,17 @@ module Elevenlabs
           end
 
           # Add to or subtract from the on-hand quantity of a counted product at one location, without overwriting orders taken at the same time.
+          #
+          # @param product_id [String] ID of the product. Returned when you create one; list them with `GET /v1/reception/products`.
+          # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::Products::Stock::Types::ReceptionAdjustProductStockRequest}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ReceptionProduct]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def adjust(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :product_id' if params[:product_id].to_s.empty?
             headers = {}
             headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
             request_body = ::Elevenlabs::Reception::Products::Stock::Types::ReceptionAdjustProductStockRequest.new(params.except(:product_id, :xi_workspace_id))

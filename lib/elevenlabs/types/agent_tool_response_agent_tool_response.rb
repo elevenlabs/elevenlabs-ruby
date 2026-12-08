@@ -10,6 +10,7 @@ module Elevenlabs
       field :is_blocked, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :event_id, -> { Integer }, optional: false, nullable: false
       field :is_called, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
+      # Tool call status derived from execution flags.
       field :status, -> { ::Elevenlabs::Types::AgentToolResponseAgentToolResponseStatus }, optional: true, nullable: false
 
       def self.load(str)

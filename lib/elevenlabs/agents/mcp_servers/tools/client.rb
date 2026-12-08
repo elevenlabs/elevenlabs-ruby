@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Retrieve all tools available for a specific MCP server configuration.
+          #
+          # @param mcp_server_id [String] ID of the MCP Server.
+          # @param environment [String, nil] Environment whose values are used when the MCP server URL, headers, or auth connection reference environment variables. Mirrors the environment a conversation would run in; defaults to production.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::ListMcpToolsResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :mcp_server_id' if params[:mcp_server_id].to_s.empty?
             query_params = {}
             query_params['environment'] = params[:environment] if params.key?(:environment)
             request = ::Elevenlabs::Internal::JSON::Request.new(

@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class DubbingSourceTranscriptResponse < ::Elevenlabs::Internal::Types::Model
+      # BCP-47 language tag of the source transcript (null if unknown).
       field :language, -> { String }, optional: true, nullable: true
+      # The source segments, in playback order.
       field :segments, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DubbingTranscriptSegment] }, optional: false, nullable: false
+      # The project's source-transcript revision at read time.
       field :revision, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

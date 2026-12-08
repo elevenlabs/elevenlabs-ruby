@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class DubbingMediaMetadata < ::Elevenlabs::Internal::Types::Model
+      # The content type of the media.
       field :content_type, -> { String }, optional: false, nullable: false
+      # The duration of the media in seconds.
       field :duration, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

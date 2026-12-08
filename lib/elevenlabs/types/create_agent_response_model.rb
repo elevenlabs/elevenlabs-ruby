@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class CreateAgentResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the created agent
       field :agent_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

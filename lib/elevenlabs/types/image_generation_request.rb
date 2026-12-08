@@ -17,6 +17,8 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::GptImage2Request }, key: 'gpt-image-2'
       member -> { ::Elevenlabs::Types::GptImage25FlareRequest }, key: 'gpt-image-2.5-flare'
       member -> { ::Elevenlabs::Types::GptImage25SunburstRequest }, key: 'gpt-image-2.5-sunburst'
+      member -> { ::Elevenlabs::Types::GptImage26FlareRequest }, key: 'gpt-image-2.6-flare'
+      member -> { ::Elevenlabs::Types::GptImage26SunburstRequest }, key: 'gpt-image-2.6-sunburst'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

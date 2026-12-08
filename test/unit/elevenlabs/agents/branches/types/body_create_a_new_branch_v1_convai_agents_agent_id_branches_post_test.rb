@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class BodyCreateANewBranchV1ConvaiAgentsAgentIDBranchesPostTest < Minitest::Test
   def test_round_trip
-    wire = { 'parent_version_id' => 'test-value', 'name' => 'test-value', 'description' => 'test-value', 'conversation_config' => {}, 'platform_settings' => {}, 'workflow' => { 'edges' => { 'key' => { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'backward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] } }, 'nodes' => { 'key' => { 'type' => 'start', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'] } }, 'prevent_subagent_loops' => true }, 'include_draft' => true }
+    wire = { 'parent_version_id' => 'test-value', 'name' => 'test-value', 'description' => 'test-value', 'conversation_config' => {}, 'platform_settings' => {}, 'workflow' => { 'edges' => { 'key' => { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'backward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] } }, 'nodes' => { 'key' => { 'type' => 'start', 'label' => 'test-value', 'position' => { 'x' => 1, 'y' => 1 }, 'edge_order' => ['test-value'] } }, 'prevent_subagent_loops' => true }, 'include_draft' => true }
 
     instance = ::Elevenlabs::Agents::Branches::Types::BodyCreateANewBranchV1ConvaiAgentsAgentIDBranchesPost.new(wire)
 

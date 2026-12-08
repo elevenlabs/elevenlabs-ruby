@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstllmNodeInput2 < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstllmNodeInput2Type }, optional: true, nullable: false
+      # The prompt to evaluate to a boolean value. Deprecated. Use a boolean schema instead.
       field :prompt, -> { String }, optional: false, nullable: false
 
       def self.load(str)

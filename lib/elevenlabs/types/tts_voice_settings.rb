@@ -2,11 +2,17 @@
 
 module Elevenlabs
   module Types
+    # Overrides for the voice's saved settings, applied to one generation.
     class TtsVoiceSettings < ::Elevenlabs::Internal::Types::Model
+      # How consistent the voice stays across generations. Lower values give more expressive, varied speech.
       field :stability, -> { Float }, optional: true, nullable: true
+      # How closely the output adheres to the original voice.
       field :similarity_boost, -> { Float }, optional: true, nullable: true
+      # How strongly the speaking style is exaggerated.
       field :style, -> { Float }, optional: true, nullable: true
+      # Whether to boost similarity to the original speaker, at some latency cost.
       field :use_speaker_boost, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
+      # The speed of the generated speech, where 1.0 is the voice's natural pace.
       field :speed, -> { Float }, optional: true, nullable: true
 
       def validate!

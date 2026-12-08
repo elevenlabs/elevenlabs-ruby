@@ -5,10 +5,15 @@ module Elevenlabs
     module Finetunes
       module Types
         class BodyCreateMusicFinetuneV1MusicFinetunesPost < ::Elevenlabs::Internal::Types::Model
+          # Name for the finetune (5-200 characters).
           field :name, -> { String }, optional: false, nullable: false
+          # Primary musical genre of the finetune.
           field :primary_genre, -> { String }, optional: false, nullable: false
+          # Audio files to train on.
           field :files, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
+          # Tags to associate with the finetune.
           field :tags, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
+          # Finetune visibility. Only 'private' and 'workspace' can be set.
           field :visibility, -> { ::Elevenlabs::Music::Finetunes::Types::BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility }, optional: true, nullable: true
           field :model_id, -> { ::Elevenlabs::Types::MusicModelID }, optional: true, nullable: false
 

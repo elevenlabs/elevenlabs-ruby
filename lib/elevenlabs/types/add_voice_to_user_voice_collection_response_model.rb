@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class AddVoiceToUserVoiceCollectionResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the voice collection.
       field :collection_id, -> { String }, optional: false, nullable: false
+      # The ID of the voice that was added.
       field :voice_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

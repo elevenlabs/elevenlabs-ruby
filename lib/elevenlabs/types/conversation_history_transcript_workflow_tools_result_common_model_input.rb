@@ -5,6 +5,7 @@ module Elevenlabs
     class ConversationHistoryTranscriptWorkflowToolsResultCommonModelInput < ::Elevenlabs::Internal::Types::Model
       field :request_id, -> { String }, optional: false, nullable: false
       field :tool_name, -> { String }, optional: false, nullable: false
+      # ID of the tool that produced this result: a workspace tool ID, 'mcp:<server_id>:<tool_name>' for MCP tools, or '__system_<tool_name>' for system tools. Not set for conversations recorded before tool IDs were tracked.
       field :tool_id, -> { String }, optional: true, nullable: true
       field :result_value, -> { String }, optional: false, nullable: false
       field :is_error, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false

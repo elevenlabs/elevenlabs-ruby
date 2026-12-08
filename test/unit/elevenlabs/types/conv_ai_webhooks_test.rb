@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConvAiWebhooksTest < Minitest::Test
   def test_round_trip
-    wire = { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'exclude_transcript' => true, 'send_audio' => true }
+    wire = { 'post_call_webhook_id' => 'test-value', 'events' => ['transcript'], 'transcript_format' => 'json', 'include_envelope' => true, 'exclude_transcript' => true, 'send_audio' => true }
 
     instance = ::Elevenlabs::Types::ConvAiWebhooks.new(wire)
 

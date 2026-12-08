@@ -4,7 +4,9 @@ module Elevenlabs
   module ContentProvenance
     module Types
       class BodyCheckWatermarkV1ContentProvenanceWatermarkPost < ::Elevenlabs::Internal::Types::Model
+        # Audio file to check for an embedded watermark.
         field :file, -> { String }, optional: false, nullable: false
+        # Watermark decoder version. Defaults to latest.
         field :version, -> { String }, optional: true, nullable: true
 
         def self.load(str)

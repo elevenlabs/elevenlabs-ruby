@@ -6,6 +6,7 @@ module Elevenlabs
       module Deliverables
         module Types
           class ListDeliverablesRequest < ::Elevenlabs::Internal::Types::Model
+            # The ID of the order.
             field :order_id, -> { String }, optional: false, nullable: false
           end
         end

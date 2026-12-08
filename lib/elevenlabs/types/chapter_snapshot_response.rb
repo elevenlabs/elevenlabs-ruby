@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class ChapterSnapshotResponse < ::Elevenlabs::Internal::Types::Model
+      # The ID of the chapter snapshot.
       field :chapter_snapshot_id, -> { String }, optional: false, nullable: false
+      # The ID of the project.
       field :project_id, -> { String }, optional: false, nullable: false
+      # The ID of the chapter.
       field :chapter_id, -> { String }, optional: false, nullable: false
+      # The creation date of the chapter snapshot.
       field :created_at_unix, -> { Integer }, optional: false, nullable: false
+      # The name of the chapter snapshot.
       field :name, -> { String }, optional: false, nullable: false
 
       def self.load(str)

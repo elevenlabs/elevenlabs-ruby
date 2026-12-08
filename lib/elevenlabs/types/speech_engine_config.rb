@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class SpeechEngineConfig < ::Elevenlabs::Internal::Types::Model
+      # The WebSocket URL for the transcript server
       field :ws_url, -> { String }, optional: false, nullable: false
+      # Headers to include in the WebSocket connection request
       field :request_headers, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::SpeechEngineConfigRequestHeadersValue] }, optional: true, nullable: false
 
       def self.load(str)

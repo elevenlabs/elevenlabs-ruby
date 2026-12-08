@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Configuration for conversational transcription
     class ConversationInitiationClientDataConversationConfigOverrideAsr < ::Elevenlabs::Internal::Types::Model
+      # Keywords to boost prediction probability for
       field :keywords, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
 
       def self.load(str)

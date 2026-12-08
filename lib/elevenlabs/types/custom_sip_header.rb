@@ -2,9 +2,12 @@
 
 module Elevenlabs
   module Types
+    # Custom SIP header for phone transfers with a static (validated) value.
     class CustomSipHeader < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::CustomSipHeaderType }, optional: true, nullable: false
+      # The SIP header name (e.g., 'X-Customer-ID')
       field :key, -> { String }, optional: false, nullable: false
+      # The header value
       field :value, -> { String }, optional: false, nullable: false
 
       def validate!

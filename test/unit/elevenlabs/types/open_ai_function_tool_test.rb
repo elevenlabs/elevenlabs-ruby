@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class OpenAiFunctionToolTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'function', 'name' => 'test-value', 'description' => 'test-value', 'parameters' => {} }
+    wire = { 'type' => 'function', 'name' => 'test-value', 'description' => 'test-value', 'parameters' => {}, 'response_timeout_secs' => 1 }
 
     instance = ::Elevenlabs::Types::OpenAiFunctionTool.new(wire)
 

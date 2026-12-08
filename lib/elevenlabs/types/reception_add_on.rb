@@ -2,11 +2,19 @@
 
 module Elevenlabs
   module Types
+    # A standalone add-on that can be tacked onto a service or rental booking.
+    #
+    # An add-on is a small, free-form extra (e.g. "Hot towel", "Valet parking")
+    # that extends the parent booking's duration and total price without
+    # creating a separate calendar event.
     class ReceptionAddOn < ::Elevenlabs::Internal::Types::Model
+      # Stable identifier used by booking requests and calendar snapshots. Survives name/price edits, so rebooking and reporting stay consistent.
       field :id, -> { String }, optional: true, nullable: false
       field :name, -> { String }, optional: false, nullable: false
       field :description, -> { String }, optional: true, nullable: false
+      # Minutes added to the parent booking when this add-on is selected.
       field :add_duration_minutes, -> { Integer }, optional: true, nullable: false
+      # Amount added to the parent booking's total when this add-on is selected.
       field :add_price, -> { Float }, optional: true, nullable: false
 
       def validate!

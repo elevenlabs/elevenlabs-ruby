@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class DynamicVariableSchemaOverride < ::Elevenlabs::Internal::Types::Model
       field :source, -> { ::Elevenlabs::Types::DynamicVariableSchemaOverrideSource }, optional: true, nullable: false
+      # The name of the dynamic variable to use
       field :dynamic_variable, -> { String }, optional: false, nullable: false
 
       def validate!

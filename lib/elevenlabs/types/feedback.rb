@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class Feedback < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::FeedbackType }, optional: true, nullable: false
+      # ID of the agent response event being rated.
       field :event_id, -> { Integer }, optional: false, nullable: false
+      # Feedback score for the referenced agent response. Null clears any previously submitted feedback for the event.
       field :score, -> { ::Elevenlabs::Types::FeedbackScore }, optional: true, nullable: false
 
       def self.load(str)

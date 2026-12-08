@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Coordinates of a clip inside a Studio project: the payload of a studio_clip reference.
     class StudioClipLocator < ::Elevenlabs::Internal::Types::Model
       field :project_id, -> { String }, optional: false, nullable: false
       field :chapter_id, -> { String }, optional: false, nullable: false

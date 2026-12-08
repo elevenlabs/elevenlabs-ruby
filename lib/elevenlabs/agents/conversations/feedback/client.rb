@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Send the feedback for the given conversation
+          #
+          # @param conversation_id [String] The id of the conversation you're taking the action on.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Feedback::Types::ConversationFeedbackRequestModel}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [Object]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
             request_body = ::Elevenlabs::Agents::Conversations::Feedback::Types::ConversationFeedbackRequestModel.new(params.except(:conversation_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(

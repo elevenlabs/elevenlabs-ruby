@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DubbingVoiceSettings < ::Elevenlabs::Internal::Types::Model
+      # How strongly the dubbed speakers clone the source voices, 0 to 10.
       field :cloning_strength, -> { Integer }, optional: true, nullable: false
 
       def validate!

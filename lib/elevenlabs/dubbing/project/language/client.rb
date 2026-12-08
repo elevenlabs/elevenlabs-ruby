@@ -12,8 +12,18 @@ module Elevenlabs
           end
 
           # List a project's language targets, cursor-paginated, each with signed output URLs once it has produced an output.
+          #
+          # @param project_id [String] Identifier of the parent dubbing project.
+          # @param cursor [String, nil] Pass the `next_cursor` from a previous response to fetch the page after it. Omit for the first page.
+          # @param page_size [Integer, nil] Number of language targets per page. Clamped to between 1 and 100 rather than rejected, so a larger value returns a full page.
+          # @param status [String, nil] Filter to targets in this status: `queued`, `processing`, `completed`, `stale`, or `failed`. Omit to return every status.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::DubbingLanguageListResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             query_params = {}
             query_params['cursor'] = params[:cursor] if params.key?(:cursor)
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)
@@ -43,8 +53,16 @@ module Elevenlabs
           # This is the call that produces dubbed audio, and it is billed per generation. The target is created `queued` and starts as soon as the project is `ready`, so it can be added at any point after the project is created. It inherits the project's dubbing model and cannot pick another.
           #
           # A project created with `webhook_ids` sends a `dubbing_language_completed` event carrying the output download URLs, so we recommend subscribing rather than polling this target to completion.
+          #
+          # @param project_id [String] Identifier of the parent dubbing project.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIDLanguagePost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::DubbingLanguageResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             request_body = ::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIDLanguagePost.new(params.except(:project_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -68,8 +86,17 @@ module Elevenlabs
           end
 
           # Full language-target detail. Once the target reports `completed`, `outputs` carries the signed download URLs. To learn when that happens, we recommend the project's `webhook_ids` subscription rather than polling this endpoint; fetch here when a delivered URL has expired, or to reconcile after an edit.
+          #
+          # @param project_id [String] Identifier of the parent dubbing project.
+          # @param language_id [String] Identifier of the language target to fetch.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::DubbingLanguageResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :language_id' if params[:language_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'GET',
@@ -90,8 +117,17 @@ module Elevenlabs
           end
 
           # Delete a language target and its outputs, leaving the project and its other languages intact. This cannot be undone, and a dub already running is still billed.
+          #
+          # @param project_id [String] Identifier of the parent dubbing project.
+          # @param language_id [String] Identifier of the language target to delete.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [nil]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def delete(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
+            raise ArgumentError, 'missing keyword: :language_id' if params[:language_id].to_s.empty?
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
               method: 'DELETE',

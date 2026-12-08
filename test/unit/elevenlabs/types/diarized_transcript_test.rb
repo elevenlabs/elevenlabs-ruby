@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class DiarizedTranscriptTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'diarized_transcript', 'segment_index' => 1, 'text' => 'test-value', 'words' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1, 'type' => 'word', 'speaker_id' => 'test-value', 'logprob' => 1, 'characters' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1 }], 'channel_index' => 1 }] }
+    wire = { 'message_type' => 'diarized_transcript', 'channel_index' => 1, 'segment_index' => 1, 'text' => 'test-value', 'words' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1, 'type' => 'word', 'speaker_id' => 'test-value', 'logprob' => 1, 'characters' => [{ 'text' => 'test-value', 'start' => 1, 'end' => 1 }], 'channel_index' => 1 }] }
 
     instance = ::Elevenlabs::Types::DiarizedTranscript.new(wire)
 

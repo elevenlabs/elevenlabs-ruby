@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Every location, inactive ones included, with every owner-editable field.
     class OwnerListLocationsParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::OwnerListLocationsParamsSmbToolType }, optional: true, nullable: false
 

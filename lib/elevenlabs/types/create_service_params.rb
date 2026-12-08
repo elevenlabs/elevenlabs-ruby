@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Create a new service (classic, rental, or group) in the system.
     class CreateServiceParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::CreateServiceParamsSmbToolType }, optional: true, nullable: false
 

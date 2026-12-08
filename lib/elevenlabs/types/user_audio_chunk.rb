@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class UserAudioChunk < ::Elevenlabs::Internal::Types::Model
+      # Base64-encoded audio data from the user's microphone.
       field :user_audio_chunk, -> { String }, optional: false, nullable: false
 
       def self.load(str)

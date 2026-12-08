@@ -2,13 +2,21 @@
 
 module Elevenlabs
   module Types
+    # How the website widget looks. A null label follows the receptionist's language.
     class ReceptionWidgetAppearance < ::Elevenlabs::Internal::Types::Model
+      # First color of the widget's orb gradient, as a hex color.
       field :orb_color1, -> { String }, optional: false, nullable: false, api_name: 'orb_color_1'
+      # Second color of the widget's orb gradient, as a hex color.
       field :orb_color2, -> { String }, optional: false, nullable: false, api_name: 'orb_color_2'
+      # Widget size, from the smallest ('tiny') to the largest ('full').
       field :variant, -> { ::Elevenlabs::Types::ReceptionWidgetAppearanceVariant }, optional: false, nullable: false
+      # Where on the page the widget sits.
       field :placement, -> { ::Elevenlabs::Types::ReceptionWidgetAppearancePlacement }, optional: false, nullable: false
+      # Whether visitors can close the widget.
       field :dismissible, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
+      # Text shown on the widget; null uses the default for the receptionist's language.
       field :main_label, -> { String }, optional: true, nullable: true
+      # Text on the button that starts a call; null uses the default for the receptionist's language.
       field :start_call, -> { String }, optional: true, nullable: true
 
       def validate!

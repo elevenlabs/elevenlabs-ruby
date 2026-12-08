@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstAndOperatorNodeInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstAndOperatorNodeInputType }, optional: true, nullable: false
+      # Child nodes of the logical operator.
       field :children, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AstNodeInput] }, optional: false, nullable: false
 
       def validate!

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ProjectMutedTracksResponseModel < ::Elevenlabs::Internal::Types::Model
+      # List of chapter IDs that have muted tracks.
       field :chapter_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
       def self.load(str)

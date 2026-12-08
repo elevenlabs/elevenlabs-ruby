@@ -2,9 +2,13 @@
 
 module Elevenlabs
   module Types
+    # Model representing the response from the aligner service.
     class ForcedAlignmentResponseModel < ::Elevenlabs::Internal::Types::Model
+      # List of characters with their timing information.
       field :characters, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ForcedAlignmentCharacterResponseModel] }, optional: false, nullable: false
+      # List of words with their timing information.
       field :words, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ForcedAlignmentWordResponseModel] }, optional: false, nullable: false
+      # The average alignment loss/confidence score for the entire transcript, calculated from all characters.
       field :loss, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

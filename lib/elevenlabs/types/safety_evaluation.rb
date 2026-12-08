@@ -2,6 +2,8 @@
 
 module Elevenlabs
   module Types
+    # Safety evaluation of the agent. Prompt and first message is taken into account.
+    # The unsafe reason is provided from the evaluation
     class SafetyEvaluation < ::Elevenlabs::Internal::Types::Model
       field :is_unsafe, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :llm_reason, -> { String }, optional: true, nullable: false

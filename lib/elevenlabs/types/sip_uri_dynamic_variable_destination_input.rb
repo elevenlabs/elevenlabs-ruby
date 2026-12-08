@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class SipURIDynamicVariableDestinationInput < ::Elevenlabs::Internal::Types::Model
+      # Phone number, SIP URI, or the dynamic variable name that resolves to one.
       field :destination, -> { String }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::SipURIDynamicVariableDestinationInputType }, optional: true, nullable: false
 

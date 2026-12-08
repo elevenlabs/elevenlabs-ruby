@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class PodcastConversationMode < ::Elevenlabs::Internal::Types::Model
+      # The type of podcast to create.
       field :type, -> { ::Elevenlabs::Types::PodcastConversationModeType }, optional: false, nullable: false
       field :conversation, -> { ::Elevenlabs::Types::PodcastConversationModeData }, optional: false, nullable: false
 

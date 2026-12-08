@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class FindAgentsUserByIdentityResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the end user the identity belongs to.
       field :user_id, -> { String }, optional: false, nullable: false
+      # ID of the identity.
       field :identity_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

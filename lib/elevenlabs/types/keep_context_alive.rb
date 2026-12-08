@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class KeepContextAlive < ::Elevenlabs::Internal::Types::Model
+      # An empty string. Ignored by the server but resets the inactivity timeout for the context.
       field :text, -> { ::Elevenlabs::Types::KeepContextAliveText }, optional: false, nullable: false
       field :context_id, -> { String }, optional: false, nullable: false
 

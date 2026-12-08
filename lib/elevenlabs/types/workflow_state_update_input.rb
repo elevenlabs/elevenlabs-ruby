@@ -4,8 +4,10 @@ module Elevenlabs
   module Types
     class WorkflowStateUpdateInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::WorkflowStateUpdateInputType }, optional: true, nullable: false
+      # Name of the dynamic variable to assign.
       field :variable_name, -> { String }, optional: false, nullable: false
       field :expression, -> { ::Elevenlabs::Types::AstNodeInput }, optional: false, nullable: false
+      # When false, the LLM may omit the values this update relies on. The update is then skipped and the variable keeps its current value.
       field :required, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

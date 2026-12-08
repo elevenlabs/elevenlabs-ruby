@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class LanguageResponse < ::Elevenlabs::Internal::Types::Model
+      # The unique identifier of the language.
       field :language_id, -> { String }, optional: false, nullable: false
+      # The name of the language.
       field :name, -> { String }, optional: false, nullable: false
 
       def self.load(str)

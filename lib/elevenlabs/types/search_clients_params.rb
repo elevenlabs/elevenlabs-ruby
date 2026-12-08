@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Search for clients by name, phone number, or email.
     class SearchClientsParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::SearchClientsParamsSmbToolType }, optional: true, nullable: false
 

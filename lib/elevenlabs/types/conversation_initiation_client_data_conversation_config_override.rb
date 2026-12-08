@@ -3,10 +3,15 @@
 module Elevenlabs
   module Types
     class ConversationInitiationClientDataConversationConfigOverride < ::Elevenlabs::Internal::Types::Model
+      # Configuration for conversational transcription
       field :asr, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideAsr }, optional: true, nullable: false
+      # Configuration for turn detection
       field :turn, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTurn }, optional: true, nullable: false
+      # Configuration for conversational text to speech
       field :tts, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTts }, optional: true, nullable: false
+      # Configuration for conversational events
       field :conversation, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideConversation }, optional: true, nullable: false
+      # Agent specific configuration
       field :agent, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideAgent }, optional: true, nullable: false
 
       def self.load(str)

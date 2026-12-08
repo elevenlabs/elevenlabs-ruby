@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Dependencies that use an auth connection
     class AuthConnectionDependencies < ::Elevenlabs::Internal::Types::Model
       field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AuthConnectionDependenciesToolsItem] }, optional: true, nullable: false
       field :mcp_servers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AuthConnectionDependenciesMcpServersItem] }, optional: true, nullable: false

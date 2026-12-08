@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class UpdateOrderRequest < ::Elevenlabs::Internal::Types::Model
+      # The new name for the order.
       field :name, -> { String }, optional: false, nullable: false
 
       def validate!

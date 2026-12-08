@@ -8,11 +8,18 @@ module Elevenlabs
       field :metadata, -> { ::Elevenlabs::Types::KnowledgeBaseDocumentMetadataResponseModel }, optional: false, nullable: false
       field :supported_usages, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DocumentUsageModeEnum] }, optional: false, nullable: false
       field :access_info, -> { ::Elevenlabs::Types::ResourceAccessInfo }, optional: false, nullable: false
+      # The ID of the parent folder, or null if the document is at the root level.
       field :folder_parent_id, -> { String }, optional: true, nullable: true
+      # Per-entity RAG chunking override. Null means inherit from ancestors or the embedding model default.
       field :chunking_override, -> { ::Elevenlabs::Types::ChunkingOverride }, optional: true, nullable: false
+      # The folder path segments leading to this entity, from root to parent folder.
       field :folder_path, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::KnowledgeBaseFolderPathSegmentResponseModel] }, optional: true, nullable: false
       field :type, -> { ::Elevenlabs::Types::GetKnowledgeBaseTextResponseModelType }, optional: false, nullable: false
       field :extracted_inner_html, -> { String }, optional: false, nullable: false
+      # Canonical representation of a knowledge base document's stored content.
+      #
+      # HTML is the legacy default; documents created before this field existed are
+      # interpreted as HTML.
       field :content_format, -> { ::Elevenlabs::Types::ContentFormat }, optional: true, nullable: false
 
       def self.load(str)

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Delete a client, cascading deletion of all their appointments first.
     class DeleteClientParams < ::Elevenlabs::Internal::Types::Model
       field :smb_tool_type, -> { ::Elevenlabs::Types::DeleteClientParamsSmbToolType }, optional: true, nullable: false
 

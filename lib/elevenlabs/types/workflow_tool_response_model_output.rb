@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # A common model for workflow tool responses.
     class WorkflowToolResponseModelOutput < ::Elevenlabs::Internal::Types::Model
       field :steps, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkflowToolResponseModelOutputStepsItem] }, optional: true, nullable: false
 

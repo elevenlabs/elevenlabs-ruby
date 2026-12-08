@@ -9,6 +9,7 @@ module Elevenlabs
           field :agent_phone_number_id, -> { String }, optional: false, nullable: false
           field :to_number, -> { String }, optional: false, nullable: false
           field :conversation_initiation_client_data, -> { ::Elevenlabs::Types::ConversationInitiationClientDataRequestInput }, optional: true, nullable: true
+          # Whether let Twilio record the call.
           field :call_recording_enabled, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
           field :telephony_call_config, -> { ::Elevenlabs::Types::TelephonyCallConfigInput }, optional: true, nullable: false
 

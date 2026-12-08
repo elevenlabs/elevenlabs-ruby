@@ -11,6 +11,16 @@ module Elevenlabs
         end
 
         # List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.
+        #
+        # @param cursor [String, nil] Used for fetching the next page. Cursor is returned in the response.
+        # @param page_size [Integer, nil] How many finetunes to return. Max 150, default 50.
+        # @param visibility [String, nil] Filter by visibility. 'private' returns private finetunes; 'workspace' returns workspace-shared finetunes; 'public' returns public finetunes, which are currently ElevenLabs curated finetunes. Omit to return all accessible finetunes.
+        # @param created_by [String, nil] Filter by creator. 'self' returns finetunes you created; 'workspace' returns finetunes created by workspace teammates; 'elevenlabs' returns ElevenLabs curated finetunes. Omit to return finetunes from all creators.
+        # @param sort [String, nil] Sort by field (created_at or name)
+        # @param sort_direction [String, nil] Sort direction (asc or desc)
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MusicFinetunePageResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -41,6 +51,11 @@ module Elevenlabs
         end
 
         # Create a new music finetune
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Finetunes::Types::BodyCreateMusicFinetuneV1MusicFinetunesPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MusicFinetuneResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           body = ::Elevenlabs::Internal::Multipart::FormData.new
@@ -71,8 +86,15 @@ module Elevenlabs
         end
 
         # Get a music finetune.
+        #
+        # @param finetune_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MusicFinetuneResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :finetune_id' if params[:finetune_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -93,8 +115,16 @@ module Elevenlabs
         end
 
         # Update a music finetune.
+        #
+        # @param finetune_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Music::Finetunes::Types::UpdateMusicFinetuneRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MusicFinetuneResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :finetune_id' if params[:finetune_id].to_s.empty?
           request_body = ::Elevenlabs::Music::Finetunes::Types::UpdateMusicFinetuneRequestModel.new(params.except(:finetune_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -118,8 +148,15 @@ module Elevenlabs
         end
 
         # Delete a music finetune
+        #
+        # @param finetune_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::MusicFinetuneResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :finetune_id' if params[:finetune_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

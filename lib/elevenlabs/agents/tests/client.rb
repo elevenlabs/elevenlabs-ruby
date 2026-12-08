@@ -11,6 +11,11 @@ module Elevenlabs
         end
 
         # Creates a new agent response test.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Types::CreateTestsRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::CreateAgentTestResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -34,6 +39,11 @@ module Elevenlabs
         end
 
         # Moves multiple tests or folders from one folder to another.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Types::BodyBulkMoveTestsToFolderV1ConvaiAgentTestingBulkMovePost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def move(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Tests::Types::BodyBulkMoveTestsToFolderV1ConvaiAgentTestingBulkMovePost.new(params)
@@ -57,8 +67,15 @@ module Elevenlabs
         end
 
         # Gets an agent response test by ID.
+        #
+        # @param test_id [String] The id of a chat response test. This is returned on test creation.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Agents::Tests::Types::GetTestsResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :test_id' if params[:test_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -79,8 +96,16 @@ module Elevenlabs
         end
 
         # Updates an agent response test by ID.
+        #
+        # @param test_id [String] The id of a chat response test. This is returned on test creation.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Types::UpdateTestsRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Agents::Tests::Types::UpdateTestsResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :test_id' if params[:test_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'PUT',
@@ -102,8 +127,15 @@ module Elevenlabs
         end
 
         # Deletes an agent response test by ID.
+        #
+        # @param test_id [String] The id of a chat response test. This is returned on test creation.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :test_id' if params[:test_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',
@@ -122,6 +154,11 @@ module Elevenlabs
         end
 
         # Gets agent response test summaries for the requested test IDs.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Tests::Types::ListTestsByIDsRequestModel}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetTestsSummariesByIDsResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def summaries(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::Tests::Types::ListTestsByIDsRequestModel.new(params)
@@ -147,6 +184,19 @@ module Elevenlabs
         end
 
         # Lists all agent response tests with pagination support and optional search filtering.
+        #
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param page_size [Integer, nil] How many Tests to return at maximum. Can not exceed 100, defaults to 30.
+        # @param search [String, nil] Search query to filter tests and folders by name.
+        # @param parent_folder_id [String, nil] Filter by parent folder ID. Use 'root' to get items in the root folder.
+        # @param types [Array<String>, nil] If present, the endpoint will return only tests/folders of the given types.
+        # @param include_folders [Boolean, nil] Deprecated. Use the `types` query param and include `folder` instead.
+        # @param sort_mode [String, nil] Sort mode for listing tests. Use 'folders_first' to place folders before tests.
+        # @param sharing_mode [String, nil] Filter test visibility. Use `shared_with_me` to return only tests/folders shared with the current user that they did not create.
+        # @param created_by_user_id [String, nil] Filter tests and folders by creator user ID. Use '@me' to refer to the authenticated user.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::GetTestsPageResponseModel]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}

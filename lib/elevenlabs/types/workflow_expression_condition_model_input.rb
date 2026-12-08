@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class WorkflowExpressionConditionModelInput < ::Elevenlabs::Internal::Types::Model
+      # Optional human-readable label for the condition used throughout the UI.
       field :label, -> { String }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::WorkflowExpressionConditionModelInputType }, optional: true, nullable: false
       field :expression, -> { ::Elevenlabs::Types::AstNodeInput }, optional: false, nullable: false

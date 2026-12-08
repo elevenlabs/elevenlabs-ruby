@@ -11,6 +11,14 @@ module Elevenlabs
         end
 
         # List active ticket tags for the workspace, newest first. Requires support read permission.
+        #
+        # @param ids [Array<String>, nil] Only return ticket tags with these IDs.
+        # @param include_archived [Boolean, nil] Whether to include archived ticket tags.
+        # @param page_size [Integer, nil] Number of ticket tags to return.
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PaginatedResultTicketTagResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -39,6 +47,11 @@ module Elevenlabs
         end
 
         # Create a ticket tag for the workspace. Requires support write permission.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Tags::Types::CreateTicketTagRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TicketTagResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::CustomerSupport::Tags::Types::CreateTicketTagRequest.new(params)
@@ -64,8 +77,16 @@ module Elevenlabs
         end
 
         # Update a ticket tag. Requires support write permission.
+        #
+        # @param tag_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::Tags::Types::UpdateTicketTagRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TicketTagResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :tag_id' if params[:tag_id].to_s.empty?
           request_body = ::Elevenlabs::CustomerSupport::Tags::Types::UpdateTicketTagRequest.new(params.except(:tag_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(

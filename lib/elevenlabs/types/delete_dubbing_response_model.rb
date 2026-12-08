@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class DeleteDubbingResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The status of the dubbing project. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
       field :status, -> { String }, optional: false, nullable: false
 
       def self.load(str)

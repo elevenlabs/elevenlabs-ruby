@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class LlmParameterEvaluationStrategy < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::LlmParameterEvaluationStrategyType }, optional: false, nullable: false
+      # A description of the evaluation strategy to use for the test.
       field :description, -> { String }, optional: false, nullable: false
 
       def self.load(str)

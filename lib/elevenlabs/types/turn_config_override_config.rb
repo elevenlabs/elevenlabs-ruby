@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class TurnConfigOverrideConfig < ::Elevenlabs::Internal::Types::Model
       field :soft_timeout_config, -> { ::Elevenlabs::Types::SoftTimeoutConfigOverrideConfig }, optional: true, nullable: false
+      # Whether to allow overriding the noisy_environment_message field.
       field :noisy_environment_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

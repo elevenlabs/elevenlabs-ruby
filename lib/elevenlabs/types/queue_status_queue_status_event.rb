@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Data for concurrency wait-queue status events.
     class QueueStatusQueueStatusEvent < ::Elevenlabs::Internal::Types::Model
       field :status, -> { ::Elevenlabs::Types::QueueStatusQueueStatusEventStatus }, optional: false, nullable: false
 

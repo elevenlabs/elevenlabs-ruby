@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AlertingWebhookNotifier < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AlertingWebhookNotifierType }, optional: true, nullable: false
+      # ID of the workspace webhook to deliver alert lifecycle notifications to.
       field :webhook_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

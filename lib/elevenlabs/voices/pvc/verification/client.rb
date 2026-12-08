@@ -12,8 +12,16 @@ module Elevenlabs
           end
 
           # Request manual verification for a PVC voice.
+          #
+          # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Types::BodyRequestManualVerificationV1VoicesPvcVoiceIDVerificationPost}.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::RequestPvcManualVerificationResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def request(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
             body = ::Elevenlabs::Internal::Multipart::FormData.new
             params[:files]&.each { |item| body.add_file(name: 'files', file: item) }
             body.add(name: 'extra_text', value: params[:extra_text]) if params.key?(:extra_text)

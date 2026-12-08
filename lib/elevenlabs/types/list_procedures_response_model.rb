@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ListProceduresResponseModel < ::Elevenlabs::Internal::Types::Model
+      # Procedures on the branch with their draft-aware metadata.
       field :procedures, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ProcedureListItemResponseModel] }, optional: false, nullable: false
 
       def self.load(str)

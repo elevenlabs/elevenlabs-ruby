@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class ChunkingOverrideRequestModel < ::Elevenlabs::Internal::Types::Model
+      # Maximum chunk size in tokens. Null inherits from ancestors or the embedding model default.
       field :max_chunk_size, -> { Integer }, optional: true, nullable: true
+      # Chunk overlap as a percentage of the final chunk size, applied after the chunk size is clamped to the embedding model. Null inherits from ancestors or the embedding model default.
       field :overlap_percentage, -> { Integer }, optional: true, nullable: true
+      # Custom text separators used when splitting. Null inherits from ancestors; an empty list clears inherited separators.
       field :custom_separators, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
 
       def validate!

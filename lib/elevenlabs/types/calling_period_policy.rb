@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class CallingPeriodPolicy < ::Elevenlabs::Internal::Types::Model
       field :weekdays, -> { ::Elevenlabs::Internal::Types::Array[Integer] }, optional: false, nullable: false
+      # Windows on each of those days. They may not overlap on any day.
       field :intervals, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::CallingIntervalPolicy] }, optional: false, nullable: false
 
       def validate!

@@ -6,6 +6,7 @@ module Elevenlabs
       field :success, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
       field :message, -> { String }, optional: false, nullable: false
       field :conversation_id, -> { String }, optional: false, nullable: true
+      # Exotel CallSid for the originated call
       field :call_sid, -> { String }, optional: false, nullable: true, api_name: 'callSid'
 
       def self.load(str)

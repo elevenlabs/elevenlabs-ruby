@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class SubmitWhatsAppChannelConfig < ::Elevenlabs::Internal::Types::Model
       field :channel, -> { ::Elevenlabs::Types::SubmitWhatsAppChannelConfigChannel }, optional: true, nullable: false
+      # The WhatsApp phone number to call or message from.
       field :whatsapp_phone_number_id, -> { String }, optional: false, nullable: false
       field :mode_config, -> { ::Elevenlabs::Types::SubmitWhatsAppChannelConfigModeConfig }, optional: false, nullable: false
 

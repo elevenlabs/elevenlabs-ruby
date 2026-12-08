@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class DiscountResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The discount applied to the invoice. E.g. [20.0f] for 20% off.
       field :discount_percent_off, -> { Float }, optional: true, nullable: true
+      # The discount applied to the invoice. E.g. [20.0f] for 20 cents off.
       field :discount_amount_off, -> { Float }, optional: true, nullable: true
 
       def self.load(str)

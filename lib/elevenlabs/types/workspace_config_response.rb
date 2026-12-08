@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class WorkspaceConfigResponse < ::Elevenlabs::Internal::Types::Model
+      # Increases with every replacement; send it as `expected_version`.
       field :version, -> { Integer }, optional: false, nullable: false
       field :config, -> { ::Elevenlabs::Types::CampaignConfigOutput }, optional: false, nullable: false
 

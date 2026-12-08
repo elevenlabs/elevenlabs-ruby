@@ -12,8 +12,21 @@ module Elevenlabs
           end
 
           # List the calls of an outbound campaign, newest first: first contacts, retries, callbacks and redirects, whether queued, under way or done.
+          #
+          # @param campaign_id [String]
+          # @param page_size [Integer, nil] How many items to return at most.
+          # @param lead_id [String, nil] Only this lead's calls.
+          # @param status [String, nil] Only calls in this status.
+          # @param call_result [Array<String>, nil] Only calls that ended in one of these results.
+          # @param stage [String, nil] Only messages at this delivery stage. Message campaigns only.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::CampaignCallsResponse]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def list(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
             query_params = {}
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)
             query_params['lead_id'] = params[:lead_id] if params.key?(:lead_id)
@@ -50,8 +63,14 @@ module Elevenlabs
           # from this call.
           #
           # @return [Enumerator]
+          # @param campaign_id [String]
+          # @param limit [Integer, nil] Only export the first N calls; used to preview the columns. Omit to export every call.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def export(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :campaign_id' if params[:campaign_id].to_s.empty?
             query_params = {}
             query_params['limit'] = params[:limit] if params.key?(:limit)
             request = ::Elevenlabs::Internal::JSON::Request.new(

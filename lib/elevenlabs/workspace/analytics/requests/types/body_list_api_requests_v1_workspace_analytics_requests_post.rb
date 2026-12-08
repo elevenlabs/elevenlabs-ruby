@@ -6,9 +6,12 @@ module Elevenlabs
       module Requests
         module Types
           class BodyListAPIRequestsV1WorkspaceAnalyticsRequestsPost < ::Elevenlabs::Internal::Types::Model
+            # Start of the time range as a Unix timestamp in milliseconds.
             field :start_time, -> { Integer }, optional: true, nullable: true
+            # End of the time range as a Unix timestamp in milliseconds.
             field :end_time, -> { Integer }, optional: true, nullable: true
             field :limit, -> { Integer }, optional: true, nullable: false
+            # Optional timestamp sort direction. If omitted, defaults to desc when end_time is provided, otherwise asc.
             field :sort, -> { ::Elevenlabs::Workspace::Analytics::Requests::Types::BodyListAPIRequestsV1WorkspaceAnalyticsRequestsPostSort }, optional: true, nullable: true
             field :filters, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ColumnFilter] }, optional: true, nullable: true
             field :search, -> { String }, optional: true, nullable: true

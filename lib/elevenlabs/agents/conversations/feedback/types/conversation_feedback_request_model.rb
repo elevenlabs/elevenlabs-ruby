@@ -6,7 +6,9 @@ module Elevenlabs
       module Feedback
         module Types
           class ConversationFeedbackRequestModel < ::Elevenlabs::Internal::Types::Model
+            # The id of the conversation you're taking the action on.
             field :conversation_id, -> { String }, optional: false, nullable: false
+            # Either 'like' or 'dislike' to indicate the feedback for the conversation.
             field :feedback, -> { ::Elevenlabs::Types::UserFeedbackScore }, optional: true, nullable: false
 
             def self.load(str)

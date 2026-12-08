@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class RegionalProcessingSurchargeInfo < ::Elevenlabs::Internal::Types::Model
+      # The surcharge multiplier applied to this model's pricing (e.g. 1.1 for a 10% surcharge).
       field :multiplier, -> { Float }, optional: false, nullable: false
 
       def self.load(str)

@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ProjectSnapshotsResponse < ::Elevenlabs::Internal::Types::Model
+      # List of project snapshots.
       field :snapshots, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ProjectSnapshotResponse] }, optional: false, nullable: false
 
       def self.load(str)

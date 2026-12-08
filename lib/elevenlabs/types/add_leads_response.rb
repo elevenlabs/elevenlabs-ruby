@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AddLeadsResponse < ::Elevenlabs::Internal::Types::Model
       field :campaign, -> { ::Elevenlabs::Types::CampaignResponse }, optional: false, nullable: false
+      # Recipients the campaign didn't have yet.
       field :added, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

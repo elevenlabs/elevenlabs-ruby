@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Aggregated TTS usage for a conversation (analytics-only, not billing).
     class ConversationTtsUsageModel < ::Elevenlabs::Internal::Types::Model
       field :primary_tts_model, -> { String }, optional: true, nullable: true
       field :total_audio_output_seconds, -> { Float }, optional: true, nullable: false

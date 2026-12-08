@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ProcedureDraftRef < ::Elevenlabs::Internal::Types::Model
+      # Procedure ID
       field :procedure_id, -> { String }, optional: false, nullable: false
       field :version_id, -> { Object }, optional: true, nullable: true
 

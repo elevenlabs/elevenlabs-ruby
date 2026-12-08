@@ -2,10 +2,15 @@
 
 module Elevenlabs
   module Types
+    # A variant of a service identified by its duration, with optional price override.
     class ReceptionServiceVariant < ::Elevenlabs::Internal::Types::Model
+      # Stable ID of this option; keep it when editing so bookings and promotions still match.
       field :id, -> { String }, optional: true, nullable: false
+      # How long this option takes, in minutes.
       field :duration_minutes, -> { Integer }, optional: false, nullable: false
+      # Price of this option in the workspace's currency; null means no listed price.
       field :price, -> { Float }, optional: true, nullable: true
+      # Whether customers can book this option.
       field :is_active, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def validate!

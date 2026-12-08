@@ -4,6 +4,7 @@ module Elevenlabs
   module Webhooks
     module Types
       class BodySendTestWebhookEventV1WorkspaceWebhooksWebhookIDTestPost < ::Elevenlabs::Internal::Types::Model
+        # The ID of the webhook.
         field :webhook_id, -> { String }, optional: false, nullable: false
         field :webhook_type, -> { ::Elevenlabs::Types::WebhookTypes }, optional: false, nullable: false
 

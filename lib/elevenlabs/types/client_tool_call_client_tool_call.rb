@@ -7,6 +7,7 @@ module Elevenlabs
       field :tool_call_id, -> { String }, optional: false, nullable: false
       field :parameters, -> { Object }, optional: false, nullable: false
       field :event_id, -> { Integer }, optional: false, nullable: false
+      # Whether the server expects a ClientToolResult response.
       field :expects_response, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

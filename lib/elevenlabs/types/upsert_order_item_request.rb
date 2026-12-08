@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class UpsertOrderItemRequest < ::Elevenlabs::Internal::Types::Model
       field :item, -> { ::Elevenlabs::Types::OrderItemRequestInput }, optional: false, nullable: false
+      # The ID of an existing item to update. Omit to create a new item.
       field :item_id, -> { String }, optional: true, nullable: true
 
       def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Represents a single voice part of a multi-voice message.
     class ConversationHistoryMultivoiceMessagePartModel < ::Elevenlabs::Internal::Types::Model
       field :text, -> { String }, optional: false, nullable: false
       field :voice_label, -> { String }, optional: false, nullable: true

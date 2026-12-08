@@ -12,6 +12,12 @@ module Elevenlabs
       REACT_SDK = :react_sdk
       JS_SDK = :js_sdk
       PYTHON_SDK = :python_sdk
+      DOTNET_SDK = :dotnet_sdk
+      GO_SDK = :go_sdk
+      JAVA_SDK = :java_sdk
+      PHP_SDK = :php_sdk
+      RUBY_SDK = :ruby_sdk
+      RUST_SDK = :rust_sdk
       WIDGET = :widget
       SIP_TRUNK = :sip_trunk
       TWILIO = :twilio

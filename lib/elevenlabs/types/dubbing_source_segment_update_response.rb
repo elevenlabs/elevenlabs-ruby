@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # The result of a source-segment add or edit: the segment and the new revision.
     class DubbingSourceSegmentUpdateResponse < ::Elevenlabs::Internal::Types::Model
+      # One segment of a source transcript.
       field :segment, -> { ::Elevenlabs::Types::DubbingTranscriptSegment }, optional: false, nullable: false
+      # The project's source-transcript revision after this edit.
       field :revision, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

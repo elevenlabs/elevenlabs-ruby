@@ -40,6 +40,7 @@ module Elevenlabs
       field :analysis, -> { ::Elevenlabs::Types::VideoAnalysis }, optional: true, nullable: true
       field :transcription, -> { ::Elevenlabs::Types::AssetTranscription }, optional: true, nullable: true
       field :type, -> { ::Elevenlabs::Types::ProjectVideoResponseModelType }, optional: true, nullable: false
+      # Defines asset positioning and transformation on canvas.
       field :canvas_placement, -> { ::Elevenlabs::Types::CanvasPlacement }, optional: true, nullable: false
       field :animation, -> { ::Elevenlabs::Types::ClipAnimation }, optional: true, nullable: false
       field :playback_speed, -> { Float }, optional: true, nullable: false

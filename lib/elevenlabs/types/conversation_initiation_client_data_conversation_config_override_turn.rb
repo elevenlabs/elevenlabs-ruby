@@ -2,8 +2,11 @@
 
 module Elevenlabs
   module Types
+    # Configuration for turn detection
     class ConversationInitiationClientDataConversationConfigOverrideTurn < ::Elevenlabs::Internal::Types::Model
+      # Configuration for soft timeout functionality. Provides immediate feedback during longer LLM responses.
       field :soft_timeout_config, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTurnSoftTimeoutConfig }, optional: true, nullable: false
+      # What the agent says when it detects a noisy environment.
       field :noisy_environment_message, -> { String }, optional: true, nullable: false
 
       def self.load(str)

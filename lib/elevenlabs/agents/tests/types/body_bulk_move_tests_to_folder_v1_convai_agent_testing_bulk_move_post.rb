@@ -5,7 +5,9 @@ module Elevenlabs
     module Tests
       module Types
         class BodyBulkMoveTestsToFolderV1ConvaiAgentTestingBulkMovePost < ::Elevenlabs::Internal::Types::Model
+          # The IDs of tests or folders to move.
           field :entity_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
+          # The folder to move the entities to. If not set, the entities will be moved to the root folder.
           field :move_to, -> { String }, optional: true, nullable: true
 
           def validate!

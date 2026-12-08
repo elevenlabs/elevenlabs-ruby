@@ -4,6 +4,7 @@ module Elevenlabs
   module Workspace
     module Types
       class BodySetWorkspaceThirdPartyDisablingPolicyV1WorkspacesAPIKeysThirdPartyDisablingPost < ::Elevenlabs::Internal::Types::Model
+        # `true` forces every key in the workspace to be disable-able by its holder; `false` forbids it for every key; `null` clears the override (per-key values and the plan default apply).
         field :third_party_disable_allowed, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
 
         def self.load(str)

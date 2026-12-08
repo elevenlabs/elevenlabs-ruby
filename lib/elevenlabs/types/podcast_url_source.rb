@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class PodcastURLSource < ::Elevenlabs::Internal::Types::Model
+      # The type of source to create.
       field :type, -> { ::Elevenlabs::Types::PodcastURLSourceType }, optional: false, nullable: false
+      # The URL to create the podcast from.
       field :url, -> { String }, optional: false, nullable: false
 
       def self.load(str)

@@ -11,6 +11,13 @@ module Elevenlabs
         end
 
         # List ticket SLA policies for the workspace, newest first.
+        #
+        # @param include_archived [Boolean, nil] Whether to include archived SLA policies.
+        # @param page_size [Integer, nil] Number of ticket SLA policies to return.
+        # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PaginatedResultTicketSLAPolicyResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -38,6 +45,11 @@ module Elevenlabs
         end
 
         # Create a ticket SLA policy for the workspace. Requires support write permission.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::SLAPolicies::Types::CreateTicketSLAPolicyRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TicketSLAPolicyResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::CustomerSupport::SLAPolicies::Types::CreateTicketSLAPolicyRequest.new(params)
@@ -63,8 +75,15 @@ module Elevenlabs
         end
 
         # Get a ticket SLA policy for the workspace.
+        #
+        # @param policy_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TicketSLAPolicyResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :policy_id' if params[:policy_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -85,8 +104,16 @@ module Elevenlabs
         end
 
         # Update a ticket SLA policy, including archiving or restoring it. Requires support write permission.
+        #
+        # @param policy_id [String]
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::CustomerSupport::SLAPolicies::Types::UpdateTicketSLAPolicyRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::TicketSLAPolicyResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :policy_id' if params[:policy_id].to_s.empty?
           request_body = ::Elevenlabs::CustomerSupport::SLAPolicies::Types::UpdateTicketSLAPolicyRequest.new(params.except(:policy_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(

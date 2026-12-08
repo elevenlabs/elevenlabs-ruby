@@ -11,6 +11,11 @@ module Elevenlabs
         end
 
         # Submit a batch call request to schedule calls for multiple recipients.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::BatchCalls::Types::BodySubmitABatchCallRequestV1ConvaiBatchCallingSubmitPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::BatchCallResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Agents::BatchCalls::Types::BodySubmitABatchCallRequestV1ConvaiBatchCallingSubmitPost.new(params)
@@ -36,6 +41,13 @@ module Elevenlabs
         end
 
         # Get all batch calls for the current workspace.
+        #
+        # @param limit [Integer, nil]
+        # @param last_doc [String, nil]
+        # @param agent_id [String, nil] Filter batch calls to a single agent.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::WorkspaceBatchCallsResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -63,8 +75,15 @@ module Elevenlabs
         end
 
         # Get detailed information about a batch call including all recipients.
+        #
+        # @param batch_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::BatchCallDetailedResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :batch_id' if params[:batch_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -85,8 +104,15 @@ module Elevenlabs
         end
 
         # Permanently delete a batch call and all recipient records. Conversations remain in history.
+        #
+        # @param batch_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [nil]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :batch_id' if params[:batch_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',
@@ -103,8 +129,15 @@ module Elevenlabs
         end
 
         # Cancel a running batch call and set all recipients to cancelled status.
+        #
+        # @param batch_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::BatchCallResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def cancel(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :batch_id' if params[:batch_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'POST',
@@ -125,8 +158,15 @@ module Elevenlabs
         end
 
         # Retry a batch call, calling failed and no-response recipients again.
+        #
+        # @param batch_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::BatchCallResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def retry_(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :batch_id' if params[:batch_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'POST',
@@ -155,8 +195,14 @@ module Elevenlabs
         # from this call.
         #
         # @return [Enumerator]
+        # @param batch_id [String]
+        # @param limit [Integer, nil] Only export the first N recipients; used to preview the columns. Omit to export every recipient.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def export(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :batch_id' if params[:batch_id].to_s.empty?
           query_params = {}
           query_params['limit'] = params[:limit] if params.key?(:limit)
           request = ::Elevenlabs::Internal::JSON::Request.new(

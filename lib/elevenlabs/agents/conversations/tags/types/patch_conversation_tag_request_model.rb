@@ -7,7 +7,9 @@ module Elevenlabs
         module Types
           class PatchConversationTagRequestModel < ::Elevenlabs::Internal::Types::Model
             field :tag_id, -> { String }, optional: false, nullable: false
+            # If provided, replaces the tag title. Omit to leave unchanged.
             field :title, -> { String }, optional: true, nullable: true
+            # If provided, replaces the tag description. Omit to leave unchanged.
             field :description, -> { String }, optional: true, nullable: true
 
             def validate!

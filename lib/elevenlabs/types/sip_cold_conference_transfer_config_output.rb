@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class SipColdConferenceTransferConfigOutput < ::Elevenlabs::Internal::Types::Model
+      # Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.
       field :custom_sip_headers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SipColdConferenceTransferConfigOutputCustomSipHeadersItem] }, optional: false, nullable: false
       field :transfer_destination, -> { ::Elevenlabs::Types::SipColdConferenceTransferConfigOutputTransferDestination }, optional: false, nullable: false
       field :type, -> { ::Elevenlabs::Types::SipColdConferenceTransferConfigOutputType }, optional: false, nullable: false

@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class GetDocumentChunkingOverrideResponseModel < ::Elevenlabs::Internal::Types::Model
+      # ID of the document or folder whose chunking settings were read.
       field :id, -> { String }, optional: false, nullable: false
+      # Override stored directly on this entity. Null means every setting is inherited.
       field :chunking_override, -> { ::Elevenlabs::Types::ChunkingOverride }, optional: false, nullable: false
       field :effective_chunking_override, -> { ::Elevenlabs::Types::ChunkingOverride }, optional: false, nullable: false
       field :inherited_chunking_override, -> { ::Elevenlabs::Types::ChunkingOverride }, optional: false, nullable: false

@@ -3,8 +3,11 @@
 module Elevenlabs
   module Types
     class AudioNativeCreateProjectResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The ID of the created Audio Native project.
       field :project_id, -> { String }, optional: false, nullable: false
+      # Whether the project is currently being converted.
       field :converting, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
+      # The HTML snippet to embed the Audio Native player.
       field :html_snippet, -> { String }, optional: false, nullable: false
 
       def self.load(str)

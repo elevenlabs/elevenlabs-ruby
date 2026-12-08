@@ -3,9 +3,13 @@
 module Elevenlabs
   module Types
     class WorkspaceNow < ::Elevenlabs::Internal::Types::Model
+      # Represents a calendar date as individual numeric components.
       field :today, -> { ::Elevenlabs::Types::DateModel }, optional: false, nullable: false
+      # Current hour (0-23)
       field :hour, -> { Integer }, optional: false, nullable: false
+      # Current minute (0-59)
       field :minute, -> { Integer }, optional: false, nullable: false
+      # Unix timestamp in milliseconds when this was generated
       field :fetched_at_ms, -> { Integer }, optional: false, nullable: false
 
       def validate!

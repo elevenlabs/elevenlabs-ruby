@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class TurnCommentRequestModel < ::Elevenlabs::Internal::Types::Model
+      # Zero-based index of the transcript turn this comment refers to.
       field :turn_index, -> { Integer }, optional: false, nullable: false
+      # What went wrong at this turn.
       field :comment, -> { String }, optional: false, nullable: false
 
       def validate!

@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # Agents and branches that use an agent as a subagent.
     class GetAgentSubagentDependentsResponseModel < ::Elevenlabs::Internal::Types::Model
       field :agents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::GetAgentSubagentDependentsResponseModelAgentsItem] }, optional: false, nullable: false
       field :branches, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DependentBranchInfo] }, optional: true, nullable: false

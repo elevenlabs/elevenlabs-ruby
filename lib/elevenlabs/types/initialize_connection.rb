@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class InitializeConnection < ::Elevenlabs::Internal::Types::Model
+      # The initial text that must be sent is a blank space.
       field :text, -> { ::Elevenlabs::Types::InitializeConnectionText }, optional: false, nullable: false
       field :voice_settings, -> { ::Elevenlabs::Types::InitializeConnectionVoiceSettings }, optional: true, nullable: false
       field :generation_config, -> { ::Elevenlabs::Types::InitializeConnectionGenerationConfig }, optional: true, nullable: false

@@ -3,13 +3,21 @@
 module Elevenlabs
   module Types
     class VoiceDesignRequest < ::Elevenlabs::Internal::Types::Model
+      # Description to use for the created voice.
       field :voice_description, -> { String }, optional: false, nullable: false
+      # Text to generate, text length has to be between 100 and 1000.
       field :text, -> { String }, optional: true, nullable: true
+      # Whether to automatically generate a text suitable for the voice description.
       field :auto_generate_text, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
       field :loudness, -> { Float }, optional: true, nullable: false
+      # Higher quality results in better voice output but less variety.
       field :quality, -> { Float }, optional: true, nullable: false
+      # Random number that controls the voice generation. Same seed with same inputs produces same voice.
       field :seed, -> { Integer }, optional: true, nullable: true
+      # Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
       field :guidance_scale, -> { Float }, optional: true, nullable: false
+      # Whether to enhance the voice description using AI to add more detail and improve voice generation quality. When enabled, the system will automatically expand simple prompts into more detailed voice descriptions. Defaults to False
       field :should_enhance, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def validate!

@@ -10,6 +10,15 @@ module Elevenlabs
       end
 
       # Returns a paginated list of Speech Engine resources.
+      #
+      # @param page_size [Integer, nil] How many Speech Engines to return at maximum. Can not exceed 100, defaults to 30.
+      # @param search [String, nil] Search term to filter Speech Engines by name
+      # @param sort_direction [String, nil] The direction to sort the results
+      # @param sort_by [String, nil] The field to sort the results by
+      # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::ListSpeechEnginesResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def list(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -39,6 +48,11 @@ module Elevenlabs
       end
 
       # Create a new Speech Engine resource
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::SpeechEngine::Types::CreateSpeechEngineRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::SpeechEngineResponse]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def create(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         request_body = ::Elevenlabs::SpeechEngine::Types::CreateSpeechEngineRequest.new(params)
@@ -64,8 +78,15 @@ module Elevenlabs
       end
 
       # Retrieve a Speech Engine resource
+      #
+      # @param speech_engine_id [String] The speech engine ID (accepts seng_ or agent_ prefix)
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::SpeechEngineResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def get(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :speech_engine_id' if params[:speech_engine_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'GET',
@@ -86,8 +107,16 @@ module Elevenlabs
       end
 
       # Update a Speech Engine resource (partial update)
+      #
+      # @param speech_engine_id [String] The speech engine ID (accepts seng_ or agent_ prefix)
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::SpeechEngine::Types::UpdateSpeechEngineRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::SpeechEngineResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :speech_engine_id' if params[:speech_engine_id].to_s.empty?
         request_body = ::Elevenlabs::SpeechEngine::Types::UpdateSpeechEngineRequest.new(params.except(:speech_engine_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -111,8 +140,15 @@ module Elevenlabs
       end
 
       # Delete a Speech Engine resource
+      #
+      # @param speech_engine_id [String] The speech engine ID (accepts seng_ or agent_ prefix)
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [nil]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def delete(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :speech_engine_id' if params[:speech_engine_id].to_s.empty?
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: 'DELETE',
@@ -129,8 +165,16 @@ module Elevenlabs
       end
 
       # Create a new Speech Engine resource by duplicating an existing one
+      #
+      # @param speech_engine_id [String] The speech engine ID (accepts seng_ or agent_ prefix)
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Types::DuplicateSpeechEngineRequest}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::SpeechEngineResponse]
+      # @raise [ArgumentError] A required path parameter is missing or empty.
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def duplicate(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+        raise ArgumentError, 'missing keyword: :speech_engine_id' if params[:speech_engine_id].to_s.empty?
         request_body = ::Elevenlabs::Types::DuplicateSpeechEngineRequest.new(params.except(:speech_engine_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(

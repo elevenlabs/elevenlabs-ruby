@@ -6,10 +6,13 @@ module Elevenlabs
       module Rules
         module Types
           class DeleteRulesRequest < ::Elevenlabs::Internal::Types::Model
+            # ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
             field :agent_id, -> { String }, optional: false, nullable: false
 
+            # ID of the rule. Returned when you add one, and listed in the receptionist's `config.agent_rules`.
             field :rule_id, -> { String }, optional: false, nullable: false
 
+            # The customer workspace a reseller's API key acts on.
             field :xi_workspace_id, -> { String }, optional: false, nullable: false, api_name: 'xi-workspace-id'
           end
         end

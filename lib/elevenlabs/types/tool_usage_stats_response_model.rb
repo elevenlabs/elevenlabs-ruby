@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class ToolUsageStatsResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The total number of calls to the tool
       field :total_calls, -> { Integer }, optional: true, nullable: false
       field :avg_latency_secs, -> { Float }, optional: false, nullable: false
 

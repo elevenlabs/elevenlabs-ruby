@@ -6,6 +6,7 @@ module Elevenlabs
       field :audio, -> { String }, optional: true, nullable: false
       field :alignment, -> { ::Elevenlabs::Types::AudioChunkMultiAlignment }, optional: true, nullable: false
       field :normalized_alignment, -> { ::Elevenlabs::Types::AudioChunkMultiNormalizedAlignment }, optional: true, nullable: false
+      # Identifies which context this response belongs to. Only set on the multi-context endpoint; omitted (None) on the single-context endpoint.
       field :context_id, -> { String }, optional: true, nullable: false
 
       def self.load(str)

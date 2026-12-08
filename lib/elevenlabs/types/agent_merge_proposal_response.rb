@@ -16,7 +16,9 @@ module Elevenlabs
       field :outcome, -> { ::Elevenlabs::Types::AgentMergeProposalResponseOutcome }, optional: true, nullable: false
       field :created_at, -> { Integer }, optional: false, nullable: false
       field :updated_at, -> { Integer }, optional: false, nullable: false
+      # User ID of the merge_proposal's author.
       field :author_user_id, -> { String }, optional: true, nullable: true
+      # Access information for the merge_proposal, including creator.
       field :access_info, -> { ::Elevenlabs::Types::ResourceAccessInfo }, optional: true, nullable: false
 
       def self.load(str)

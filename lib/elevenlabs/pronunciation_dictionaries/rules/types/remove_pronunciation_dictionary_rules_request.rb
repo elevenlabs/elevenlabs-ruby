@@ -5,7 +5,9 @@ module Elevenlabs
     module Rules
       module Types
         class RemovePronunciationDictionaryRulesRequest < ::Elevenlabs::Internal::Types::Model
+          # The id of the pronunciation dictionary
           field :pronunciation_dictionary_id, -> { String }, optional: false, nullable: false
+          # List of strings to remove from the pronunciation dictionary.
           field :rule_strings, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
           def self.load(str)

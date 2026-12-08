@@ -11,8 +11,17 @@ module Elevenlabs
         end
 
         # Create a new draft for an agent
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param branch_id [String] The ID of the agent branch to use
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Drafts::Types::BodyCreateAgentDraftV1ConvaiAgentsAgentIDDraftsPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           query_params = {}
           query_params['branch_id'] = params[:branch_id] if params.key?(:branch_id)
           request_body = ::Elevenlabs::Agents::Drafts::Types::BodyCreateAgentDraftV1ConvaiAgentsAgentIDDraftsPost.new(params.except(:agent_id, :branch_id))
@@ -37,8 +46,16 @@ module Elevenlabs
         end
 
         # Delete a draft for an agent
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param branch_id [String] The ID of the agent branch to use
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [Object]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           query_params = {}
           query_params['branch_id'] = params[:branch_id] if params.key?(:branch_id)
           request = ::Elevenlabs::Internal::JSON::Request.new(

@@ -12,8 +12,17 @@ module Elevenlabs
           end
 
           # Get a list of agents (and branches) that reference this analysis item.
+          #
+          # @param analysis_item_id [String] ID of the requested analysis item.
+          # @param page_size [Integer, nil] How many documents to return at maximum. Can not exceed 100, defaults to 30.
+          # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @return [::Elevenlabs::Types::GetAnalysisItemDependentAgentsResponseModel]
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
           def get(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :analysis_item_id' if params[:analysis_item_id].to_s.empty?
             query_params = {}
             query_params['page_size'] = params[:page_size] if params.key?(:page_size)
             query_params['cursor'] = params[:cursor] if params.key?(:cursor)

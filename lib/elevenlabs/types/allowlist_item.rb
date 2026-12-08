@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class AllowlistItem < ::Elevenlabs::Internal::Types::Model
+      # The hostname of the allowed origin
       field :hostname, -> { String }, optional: false, nullable: false
 
       def self.load(str)

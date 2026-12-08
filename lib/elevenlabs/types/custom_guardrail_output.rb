@@ -2,7 +2,9 @@
 
 module Elevenlabs
   module Types
+    # Container for custom guardrails, matching ModerationGuardrail pattern
     class CustomGuardrailOutput < ::Elevenlabs::Internal::Types::Model
+      # Config container for custom guardrails list
       field :config, -> { ::Elevenlabs::Types::CustomGuardrailsConfigOutput }, optional: true, nullable: false
 
       def self.load(str)

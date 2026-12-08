@@ -4,8 +4,10 @@ module Elevenlabs
   module Types
     class PendingSubscriptionSwitchResponseModel < ::Elevenlabs::Internal::Types::Model
       field :kind, -> { ::Elevenlabs::Types::PendingSubscriptionSwitchResponseModelKind }, optional: true, nullable: false
+      # The tier to change to.
       field :next_tier, -> { ::Elevenlabs::Types::PendingSubscriptionSwitchResponseModelNextTier }, optional: false, nullable: false
       field :next_billing_period, -> { ::Elevenlabs::Types::BillingPeriod }, optional: false, nullable: false
+      # The timestamp of the change.
       field :timestamp_seconds, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

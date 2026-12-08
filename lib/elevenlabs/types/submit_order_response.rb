@@ -5,6 +5,7 @@ module Elevenlabs
     class SubmitOrderResponse < ::Elevenlabs::Internal::Types::Model
       field :order_id, -> { String }, optional: false, nullable: false
       field :state, -> { ::Elevenlabs::Types::OrderState }, optional: false, nullable: false
+      # The timestamp when the order was submitted.
       field :submitted_at, -> { String }, optional: false, nullable: false
 
       def validate!

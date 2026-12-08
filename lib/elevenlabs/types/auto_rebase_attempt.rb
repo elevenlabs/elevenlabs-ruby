@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AutoRebaseAttempt < ::Elevenlabs::Internal::Types::Model
       field :outcome, -> { ::Elevenlabs::Types::AutoRebaseOutcome }, optional: false, nullable: false
+      # Unix seconds when the attempt ran
       field :attempted_at, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

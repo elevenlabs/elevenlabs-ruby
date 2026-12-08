@@ -3,8 +3,10 @@
 module Elevenlabs
   module Types
     class SectionSource < ::Elevenlabs::Internal::Types::Model
+      # The ID of the song to source the section from. You can find the song ID in the response headers when you generate a song.
       field :song_id, -> { String }, optional: false, nullable: false
       field :range, -> { ::Elevenlabs::Types::TimeRange }, optional: false, nullable: false
+      # The ranges to exclude from the 'range'.
       field :negative_ranges, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TimeRange] }, optional: true, nullable: false
 
       def validate!

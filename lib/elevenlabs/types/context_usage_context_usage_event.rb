@@ -4,8 +4,11 @@ module Elevenlabs
   module Types
     class ContextUsageContextUsageEvent < ::Elevenlabs::Internal::Types::Model
       field :event_id, -> { Integer }, optional: false, nullable: false
+      # Identifier of the LLM whose context window is reported.
       field :model, -> { String }, optional: false, nullable: false
+      # Prompt size of the turn's last LLM generation in provider tokens (uncached input plus cache reads and writes).
       field :context_tokens, -> { Integer }, optional: false, nullable: false
+      # The model's maximum context window size in tokens.
       field :context_limit_tokens, -> { Integer }, optional: false, nullable: false
 
       def self.load(str)

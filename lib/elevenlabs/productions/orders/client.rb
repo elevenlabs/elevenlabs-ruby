@@ -11,6 +11,15 @@ module Elevenlabs
         end
 
         # Lists Productions orders in the workspace. Supports filtering by status and date range, with pagination.
+        #
+        # @param page_size [Integer, nil] Maximum number of orders to return per page.
+        # @param offset [Integer, nil] Number of orders to skip for pagination.
+        # @param status [Array<String>, nil] Filter orders by one or more statuses.
+        # @param start_date [String, nil] Filter orders created on or after this date.
+        # @param end_date [String, nil] Filter orders created on or before this date.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ListOrdersResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -40,6 +49,11 @@ module Elevenlabs
         end
 
         # Creates a new Productions order in the workspace. The order starts in the open state and can be configured with items before submission.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Types::CreateOrderRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::CreateOrderResponse]
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           request_body = ::Elevenlabs::Types::CreateOrderRequest.new(params)
@@ -67,8 +81,15 @@ module Elevenlabs
         # Retrieves full details for a Productions order.
         #
         # Quote and pricing information may not be available immediately; if you wish to see the quote before submission, you may need to poll the order details until it is ready.
+        #
+        # @param order_id [String] The ID of the order.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::OrderResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :order_id' if params[:order_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',
@@ -89,8 +110,16 @@ module Elevenlabs
         end
 
         # Updates an open order.
+        #
+        # @param order_id [String] The ID of the order.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Productions::Orders::Types::BodyUpdateOrderV1ProductionsOrdersOrderIDPatch}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::UpdateOrderResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :order_id' if params[:order_id].to_s.empty?
           request_body = ::Elevenlabs::Productions::Orders::Types::BodyUpdateOrderV1ProductionsOrdersOrderIDPatch.new(params.except(:order_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
@@ -116,8 +145,15 @@ module Elevenlabs
         # Submits an open order for processing. The order must have at least one item. Once submitted, items can no longer be modified.
         #
         # Upon submission, the workspace will be charged for the order. The quote is based on information extracted from the uploaded media, such as its duration. The quote may not be available immediately; if you wish to see the quote before submission, you may need to poll the order details until the quote is ready.
+        #
+        # @param order_id [String] The ID of the order.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::SubmitOrderResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def submit(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :order_id' if params[:order_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'POST',

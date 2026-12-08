@@ -11,8 +11,16 @@ module Elevenlabs
         end
 
         # Sets the custom hold audio played on loop to callers waiting in the agent's concurrency wait queue. Replaces any previously uploaded clip.
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::HoldAudio::Types::BodyPostAgentHoldAudioV1ConvaiAgentsAgentIDHoldAudioPost}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::PostAgentHoldAudioResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           body = ::Elevenlabs::Internal::Multipart::FormData.new
           body.add_file(name: 'hold_audio_file', file: params[:hold_audio_file]) if params.key?(:hold_audio_file)
           request = ::Elevenlabs::Internal::Multipart::Request.new(
@@ -36,8 +44,15 @@ module Elevenlabs
         end
 
         # Removes the agent's custom hold audio; queued callers hear the default hold tone again.
+        #
+        # @param agent_id [String] The id of an agent. This is returned on agent creation.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::DeleteAgentHoldAudioResponseModel]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def delete(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'DELETE',

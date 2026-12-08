@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ModelRatesResponseModel < ::Elevenlabs::Internal::Types::Model
+      # The cost multiplier for characters.
       field :character_cost_multiplier, -> { Float }, optional: false, nullable: false
+      # Discount multiplier applied to cost estimates. Defaults to 1.0 (no discount).
       field :cost_discount_multiplier, -> { Float }, optional: true, nullable: false
 
       def self.load(str)

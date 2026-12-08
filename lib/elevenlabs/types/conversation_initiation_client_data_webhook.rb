@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class ConversationInitiationClientDataWebhook < ::Elevenlabs::Internal::Types::Model
+      # The URL to send the webhook to
       field :url, -> { String }, optional: false, nullable: false
+      # The headers to send with the webhook request
       field :request_headers, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::ConversationInitiationClientDataWebhookRequestHeadersValue] }, optional: false, nullable: false
 
       def self.load(str)

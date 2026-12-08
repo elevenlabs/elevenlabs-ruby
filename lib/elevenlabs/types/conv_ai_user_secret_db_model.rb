@@ -2,6 +2,7 @@
 
 module Elevenlabs
   module Types
+    # User-specific secret model that are not shared with other users in a workspace.
     class ConvAiUserSecretDbModel < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :encrypted_value, -> { String }, optional: false, nullable: false

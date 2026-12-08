@@ -3,7 +3,9 @@
 module Elevenlabs
   module Types
     class PodcastTextSource < ::Elevenlabs::Internal::Types::Model
+      # The type of source to create.
       field :type, -> { ::Elevenlabs::Types::PodcastTextSourceType }, optional: false, nullable: false
+      # The text to create the podcast from.
       field :text, -> { String }, optional: false, nullable: false
 
       def self.load(str)

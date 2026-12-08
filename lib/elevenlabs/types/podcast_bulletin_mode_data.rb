@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class PodcastBulletinModeData < ::Elevenlabs::Internal::Types::Model
+      # The ID of the host voice.
       field :host_voice_id, -> { String }, optional: false, nullable: false
 
       def self.load(str)

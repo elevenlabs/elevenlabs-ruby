@@ -2,8 +2,13 @@
 
 module Elevenlabs
   module Types
+    # Safety object that has the information of safety evaluations based on used voice.
     class SafetyCommonModelInput < ::Elevenlabs::Internal::Types::Model
+      # Safety evaluation of the agent. Prompt and first message is taken into account.
+      # The unsafe reason is provided from the evaluation
       field :ivc, -> { ::Elevenlabs::Types::SafetyEvaluation }, optional: true, nullable: false
+      # Safety evaluation of the agent. Prompt and first message is taken into account.
+      # The unsafe reason is provided from the evaluation
       field :non_ivc, -> { ::Elevenlabs::Types::SafetyEvaluation }, optional: true, nullable: false
 
       def self.load(str)

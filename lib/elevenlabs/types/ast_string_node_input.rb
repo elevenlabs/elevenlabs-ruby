@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class AstStringNodeInput < ::Elevenlabs::Internal::Types::Model
       field :type, -> { ::Elevenlabs::Types::AstStringNodeInputType }, optional: true, nullable: false
+      # Value of this literal.
       field :value, -> { String }, optional: false, nullable: false
 
       def self.load(str)

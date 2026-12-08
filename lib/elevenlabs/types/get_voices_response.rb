@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class GetVoicesResponse < ::Elevenlabs::Internal::Types::Model
+      # A list of available voices.
       field :voices, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::Voice] }, optional: false, nullable: false
 
       def self.load(str)

@@ -5,7 +5,9 @@ module Elevenlabs
     module AgentsUsers
       module Types
         class FindAgentsUserByIdentityRequestModel < ::Elevenlabs::Internal::Types::Model
+          # Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.
           field :namespace, -> { String }, optional: true, nullable: false
+          # Value of the identity.
           field :value, -> { String }, optional: false, nullable: false
 
           def validate!

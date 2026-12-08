@@ -4,10 +4,15 @@ module Elevenlabs
   module TextToVoice
     module Types
       class BodyCreateANewVoiceFromVoicePreviewV1TextToVoicePost < ::Elevenlabs::Internal::Types::Model
+        # Name to use for the created voice.
         field :voice_name, -> { String }, optional: false, nullable: false
+        # Description to use for the created voice.
         field :voice_description, -> { String }, optional: false, nullable: false
+        # The generated_voice_id to create; obtain it from POST /v1/text-to-voice/design, POST /v1/text-to-voice/:voice_id/remix, or the response headers when generating previews.
         field :generated_voice_id, -> { String }, optional: false, nullable: false
+        # Optional, metadata to add to the created voice. Defaults to None.
         field :labels, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: true
+        # List of voice ids that the user has played but not selected. Used for RLHF.
         field :played_not_selected_voice_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
 
         def validate!

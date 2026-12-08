@@ -6,6 +6,7 @@ module Elevenlabs
       module Config
         module Types
           class ReplaceWorkspaceConfigRequest < ::Elevenlabs::Internal::Types::Model
+            # The `version` of the configuration being replaced. Omit it only to create the first configuration.
             field :expected_version, -> { Integer }, optional: true, nullable: true
             field :config, -> { ::Elevenlabs::Types::CampaignConfigInput }, optional: false, nullable: false
 

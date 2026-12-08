@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class RemoveOrderItemResponse < ::Elevenlabs::Internal::Types::Model
+      # Whether the item was successfully removed.
       field :success, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
 
       def self.load(str)

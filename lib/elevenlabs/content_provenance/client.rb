@@ -8,6 +8,11 @@ module Elevenlabs
       end
 
       # Check an audio file for an embedded ElevenLabs watermark. This endpoint is in beta and may change.
+      #
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::ContentProvenance::Types::BodyCheckWatermarkV1ContentProvenanceWatermarkPost}.
+      # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+      # @return [::Elevenlabs::Types::WatermarkCheck]
+      # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def watermark(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         body = ::Elevenlabs::Internal::Multipart::FormData.new

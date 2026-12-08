@@ -4,7 +4,9 @@ module Elevenlabs
   module Types
     class WhatsAppVoiceConfig < ::Elevenlabs::Internal::Types::Model
       field :mode, -> { ::Elevenlabs::Types::WhatsAppVoiceConfigMode }, optional: true, nullable: false
+      # The approved template that asks the contact for permission to call.
       field :whatsapp_call_permission_request_template_name, -> { String }, optional: false, nullable: false
+      # The language code of that template.
       field :whatsapp_call_permission_request_template_language_code, -> { String }, optional: false, nullable: false
 
       def self.load(str)

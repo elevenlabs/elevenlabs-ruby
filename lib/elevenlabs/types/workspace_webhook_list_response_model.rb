@@ -3,6 +3,7 @@
 module Elevenlabs
   module Types
     class WorkspaceWebhookListResponseModel < ::Elevenlabs::Internal::Types::Model
+      # List of webhooks currently configured for the workspace
       field :webhooks, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkspaceWebhookResponseModel] }, optional: false, nullable: false
 
       def self.load(str)
