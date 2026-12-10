@@ -66,6 +66,8 @@ module Elevenlabs
         private
 
         # Swaps tool ids for the Tool objects they stand for. Ids missing from +by_id+ stay as they are.
+        # So does the id of a tool that shares its name with a different tool swapped earlier: the first
+        # one keeps the placeholder and build() reports the clash.
         def bind_tools(graph, by_id)
           graph.nodes.each_key do |node_id|
             graph.nodes[node_id] = ToolRefs.map_node_tool_ids(graph.nodes[node_id]) do |id|
@@ -73,6 +75,11 @@ module Elevenlabs
               next id if tool.nil?
 
               key = ToolRefs.placeholder(tool.name)
+              known = graph.tool_refs[key]
+              unless known.nil? || known.equal?(tool)
+                graph.tool_clashes << [node_id, key, id]
+                next id
+              end
               graph.tool_refs[key] = tool
               key
             end
@@ -207,7 +214,7 @@ module Elevenlabs
       def to_wire_hash(on_warning, tool_ids = nil)
         graph = @graph
         ids_by_name = (tool_ids || {}).to_h { |name, id| [name.to_s, id] }
-        issues = Validate.validate(graph) + unresolved_tools(ids_by_name)
+        issues = Validate.validate(graph) + unresolved_tools(ids_by_name) + duplicate_loaded_tools
         errors = issues.select { |issue| issue.severity == 'error' }
         raise WorkflowValidationError, errors unless errors.empty?
 
@@ -274,6 +281,22 @@ module Elevenlabs
               node_id: node_id,
             )
           end
+        end
+      end
+
+      # A loaded tool id that from_json left as it is because a different tool of the same name was swapped
+      # first, for each node that still uses that id while some node still uses the other tool.
+      def duplicate_loaded_tools
+        used = @graph.nodes.transform_values { |model| ToolRefs.node_tool_ids(model) }
+        @graph.tool_clashes.filter_map do |node_id, key, tool_id|
+          next unless used[node_id]&.include?(tool_id) && used.each_value.any? { |ids| ids.include?(key) }
+
+          WorkflowIssue.new(
+            code: 'duplicate_tool_name',
+            severity: 'error',
+            message: "Node \"#{node_id}\" uses a different tool also named \"#{@graph.tool_refs[key].name}\"",
+            node_id: node_id,
+          )
         end
       end
 

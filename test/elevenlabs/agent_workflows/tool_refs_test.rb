@@ -40,6 +40,21 @@ module Elevenlabs
         refute_includes built, 'tool_1"'
       end
 
+      def test_from_json_reports_different_tools_sharing_a_name_until_the_clashing_node_is_removed
+        wf = Workflow.new
+        wf.converse('a', 'A', tool_ids: ['tool_a'])
+        wf.converse('b', 'B', tool_ids: ['tool_b'])
+        tools_by_id = { 'tool_a' => Tool.client('lookup', 'One'), 'tool_b' => Tool.client('lookup', 'Another') }
+
+        loaded = Workflow.from_json(wf.to_json, tools_by_id: tools_by_id)
+
+        assert_equal(['duplicate_tool_name'], codes_of { loaded.build(tool_ids: { 'lookup' => 'tool_9' }) })
+
+        loaded.remove('b')
+
+        assert_equal ['tool_9'], loaded.to_json(tool_ids: { 'lookup' => 'tool_9' })['nodes']['a']['additional_tool_ids']
+      end
+
       def test_tool_nodes_take_tool_objects_with_overrides_keyed_by_name
         tool = get_order
         wf = Workflow.new
