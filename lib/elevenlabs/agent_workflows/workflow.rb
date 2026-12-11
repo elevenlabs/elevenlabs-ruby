@@ -77,7 +77,7 @@ module Elevenlabs
               key = ToolRefs.placeholder(tool.name)
               known = graph.tool_refs[key]
               unless known.nil? || known.equal?(tool)
-                graph.tool_clashes << [node_id, key, id]
+                graph.tool_clashes << [node_id, key, id, tool]
                 next id
               end
               graph.tool_refs[key] = tool
@@ -123,7 +123,7 @@ module Elevenlabs
           @graph.issue('cannot_remove_start', "The start node can't be removed", id)
           return self
         end
-        @graph.nodes.delete(id)
+        @graph.remove_node(id)
         @graph.edges = @graph.edges.reject { |edge| edge.source == id || edge.target == id }
         self
       end
@@ -249,12 +249,16 @@ module Elevenlabs
           edges[id_of[edge]] = wire
         end
 
+        same_tool = loaded_ids_of_held_tools
         nodes = {}
         graph.nodes.each do |node_id, model|
           order = edge_order(graph.loaded_order[node_id] || [], outgoing[node_id] || [])
+          names = same_tool[node_id] || {}
           resolved = ToolRefs.map_node_tool_ids(model) do |id|
             tool = graph.tool_refs[id]
-            tool.nil? ? id : ids_by_name[tool.name]
+            next ids_by_name[tool.name] unless tool.nil?
+
+            ids_by_name[names[id]] || id
           end
           nodes[node_id] = resolved.merge(
             'position' => positions[node_id],
@@ -284,12 +288,26 @@ module Elevenlabs
         end
       end
 
+      # node id => { loaded tool id => tool name } for each loaded id whose own tool has since taken the
+      # name's placeholder. Such an id resolves like that tool, so one tool isn't sent under two ids. Only
+      # while a node uses the placeholder: tool_refs keeps tools that removed or edited nodes left behind.
+      def loaded_ids_of_held_tools
+        used = @graph.nodes.values.flat_map { |model| ToolRefs.node_tool_ids(model) }
+        @graph.tool_clashes.each_with_object({}) do |(node_id, key, tool_id, tool), acc|
+          next unless used.include?(key) && @graph.tool_refs[key].equal?(tool)
+
+          (acc[node_id] ||= {})[tool_id] = tool.name
+        end
+      end
+
       # A loaded tool id that from_json left as it is because a different tool of the same name was swapped
-      # first, for each node that still uses that id while some node still uses the other tool.
+      # first, for each node that still uses that id while some node still uses a different tool under the
+      # name. The placeholder may since have been freed and taken by the id's own tool, which is no clash.
       def duplicate_loaded_tools
         used = @graph.nodes.transform_values { |model| ToolRefs.node_tool_ids(model) }
-        @graph.tool_clashes.filter_map do |node_id, key, tool_id|
-          next unless used[node_id]&.include?(tool_id) && used.each_value.any? { |ids| ids.include?(key) }
+        @graph.tool_clashes.filter_map do |node_id, key, tool_id, tool|
+          taken = used.each_value.any? { |ids| ids.include?(key) } && !@graph.tool_refs[key].equal?(tool)
+          next unless taken && used[node_id]&.include?(tool_id)
 
           WorkflowIssue.new(
             code: 'duplicate_tool_name',

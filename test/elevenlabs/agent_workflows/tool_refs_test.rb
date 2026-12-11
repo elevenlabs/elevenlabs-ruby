@@ -53,6 +53,41 @@ module Elevenlabs
         loaded.remove('b')
 
         assert_equal ['tool_9'], loaded.to_json(tool_ids: { 'lookup' => 'tool_9' })['nodes']['a']['additional_tool_ids']
+
+        # Nor does it come back for a new node that reuses the id.
+        loaded.converse('b', 'B', tool_ids: ['tool_b'])
+
+        assert_equal ['tool_b'], loaded.to_json(tool_ids: { 'lookup' => 'tool_9' })['nodes']['b']['additional_tool_ids']
+      end
+
+      def test_from_json_lets_a_freed_tool_name_be_taken_by_the_loaded_tool_that_clashed_with_it
+        wf = Workflow.new
+        wf.converse('a', 'A', tool_ids: ['tool_a'])
+        wf.converse('b', 'B', tool_ids: ['tool_b'])
+        customer = Tool.client('lookup', 'Look up a customer')
+        tools_by_id = { 'tool_a' => Tool.client('lookup', 'Look up an order'), 'tool_b' => customer }
+        ids = { 'lookup' => 'tool_9' }
+        loaded = Workflow.from_json(wf.to_json, tools_by_id: tools_by_id)
+
+        # Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
+        loaded.node('a').update(tool_ids: ['tool_raw'])
+        loaded.converse('c', 'C', tool_ids: [customer])
+
+        # Nodes "b" and "c" now use one tool, so both get its id.
+        nodes = loaded.to_json(tool_ids: ids)['nodes']
+
+        assert_equal ['tool_9'], nodes['b']['additional_tool_ids']
+        assert_equal ['tool_9'], nodes['c']['additional_tool_ids']
+
+        # Once no node uses the name, node "b" keeps the id it was loaded with.
+        loaded.node('c').update(tool_ids: ['tool_raw'])
+
+        assert_equal ['tool_b'], loaded.to_json(tool_ids: ids)['nodes']['b']['additional_tool_ids']
+
+        # A different tool taking the name still clashes with node "b".
+        loaded.node('c').update(tool_ids: [Tool.client('lookup', 'Look up a refund')])
+
+        assert_equal(['duplicate_tool_name'], codes_of { loaded.build(tool_ids: ids) })
       end
 
       def test_tool_nodes_take_tool_objects_with_overrides_keyed_by_name
