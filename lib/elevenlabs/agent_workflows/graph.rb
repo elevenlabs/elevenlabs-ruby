@@ -108,7 +108,8 @@ module Elevenlabs
 
       TRANSFER_TYPES = %w[phone_number standalone_agent].freeze
 
-      attr_accessor :nodes, :edges, :issues, :start_id, :loaded_order, :prevent_subagent_loops, :tool_refs
+      attr_accessor :nodes, :edges, :issues, :start_id, :loaded_order, :prevent_subagent_loops, :tool_refs,
+                    :tool_clashes
 
       def initialize
         @nodes = {}
@@ -120,6 +121,16 @@ module Elevenlabs
         @prevent_subagent_loops = nil
         # Tool objects referenced by nodes, by placeholder.
         @tool_refs = {}
+        # [node_id, placeholder, tool_id, tool] for each loaded tool id left as it is because a different
+        # tool of the same name already holds the placeholder; tool is the one the id stands for.
+        # build() reports the ones that still apply.
+        @tool_clashes = []
+      end
+
+      # Removes a node. A new node that reuses the id starts without the removed node's clashes.
+      def remove_node(id)
+        @nodes.delete(id)
+        @tool_clashes.reject! { |node_id, *| node_id == id }
       end
 
       # Swaps Tool objects for placeholders, remembering each one. Ids are kept as they are.
