@@ -7,6 +7,8 @@ module Elevenlabs
       field :status, -> { ::Elevenlabs::Types::KnowledgeBaseToolStatus }, optional: true, nullable: false
       field :chunk_count, -> { Integer }, optional: true, nullable: false
       field :message, -> { String }, optional: true, nullable: false
+      # Document content returned by the cat and keyword strategies.
+      field :entries, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::KnowledgeBaseToolResultModelEntriesItem] }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

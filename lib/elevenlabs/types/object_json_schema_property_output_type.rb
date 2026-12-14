@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ObjectJSONSchemaPropertyOutputType
+    module ObjectJsonSchemaPropertyOutputType
       extend ::Elevenlabs::Internal::Types::Enum
 
       OBJECT = :object

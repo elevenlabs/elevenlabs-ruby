@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class GetKnowledgeBaseURLResponseModel < ::Elevenlabs::Internal::Types::Model
+    class GetKnowledgeBaseUrlResponseModel < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false
       field :metadata, -> { ::Elevenlabs::Types::KnowledgeBaseDocumentMetadataResponseModel }, optional: false, nullable: false
@@ -14,7 +14,7 @@ module Elevenlabs
       field :chunking_override, -> { ::Elevenlabs::Types::ChunkingOverride }, optional: true, nullable: false
       # The folder path segments leading to this entity, from root to parent folder.
       field :folder_path, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::KnowledgeBaseFolderPathSegmentResponseModel] }, optional: true, nullable: false
-      field :type, -> { ::Elevenlabs::Types::GetKnowledgeBaseURLResponseModelType }, optional: false, nullable: false
+      field :type, -> { ::Elevenlabs::Types::GetKnowledgeBaseUrlResponseModelType }, optional: false, nullable: false
       field :url, -> { String }, optional: false, nullable: false
       field :extracted_inner_html, -> { String }, optional: false, nullable: false
       # Canonical representation of a knowledge base document's stored content.

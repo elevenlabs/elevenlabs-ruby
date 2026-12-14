@@ -41,7 +41,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -71,7 +71,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -104,7 +104,36 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+
+        # Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+        #
+        # @param workspace_id [String] ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Elevenlabs::Types::ResellerWorkspaceSoftDeleteResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
+        def delete(request_options: {}, **params)
+          params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :workspace_id' if params[:workspace_id].to_s.empty?
+          request = ::Elevenlabs::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'DELETE',
+            path: "v1/reception/reseller/workspaces/#{URI.encode_uri_component(params[:workspace_id].to_s)}",
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ResellerWorkspaceSoftDeleteResponse.load(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -133,9 +162,17 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
+        end
+
+        def usage
+          @usage ||= Usage::Client.new(client: @client)
+        end
+
+        def billing_periods
+          @billing_periods ||= BillingPeriods::Client.new(client: @client)
         end
 
         def team

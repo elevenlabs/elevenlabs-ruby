@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ConversationHistoryTranscriptAPIIntegrationWebhookToolsResultCommonModelInputType
+    module ConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelInputType
       extend ::Elevenlabs::Internal::Types::Enum
 
       API_INTEGRATION_WEBHOOK = :api_integration_webhook

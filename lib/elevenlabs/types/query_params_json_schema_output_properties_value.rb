@@ -2,11 +2,11 @@
 
 module Elevenlabs
   module Types
-    module QueryParamsJSONSchemaOutputPropertiesValue
+    module QueryParamsJsonSchemaOutputPropertiesValue
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::LiteralJSONSchemaProperty }
-      member -> { ::Elevenlabs::Types::QueryArrayJSONSchemaPropertyOutput }
+      member -> { ::Elevenlabs::Types::LiteralJsonSchemaProperty }
+      member -> { ::Elevenlabs::Types::QueryArrayJsonSchemaPropertyOutput }
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

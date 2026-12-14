@@ -9,7 +9,7 @@ module Elevenlabs
       # A text description of the image to generate.
       field :prompt, -> { String }, optional: false, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::Gemini31FlashImageRequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::Gemini31FlashImageRequestModelId }, optional: false, nullable: false
       # Up to 14 reference images to edit or draw from.
       field :images, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ImageReference] }, optional: true, nullable: false
       # The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.

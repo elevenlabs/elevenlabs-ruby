@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class OrderResponseTest < Minitest::Test
   def test_round_trip
-    wire = { 'order_id' => 'test-value', 'name' => 'test-value', 'state' => 'open', 'items' => [{ 'item_id' => 'test-value', 'item' => { 'kind' => 'dub', 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'quote' => { 'amount_usd' => 1 } }], 'total_amount_usd' => 1, 'sandbox' => true, 'created_at' => 'test-value', 'submitted_at' => 'test-value', 'paid_at' => 'test-value', 'accepted_at' => 'test-value', 'completed_at' => 'test-value', 'cancel_reason' => 'test-value' }
+    wire = { 'order_id' => 'test-value', 'name' => 'test-value', 'state' => 'open', 'items' => [{ 'item_id' => 'test-value', 'item' => { 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'quote' => { 'amount_usd' => 1 } }], 'total_amount_usd' => 1, 'sandbox' => true, 'created_at' => 'test-value', 'submitted_at' => 'test-value', 'paid_at' => 'test-value', 'accepted_at' => 'test-value', 'completed_at' => 'test-value', 'cancel_reason' => 'test-value' }
 
     instance = ::Elevenlabs::Types::OrderResponse.new(wire)
 

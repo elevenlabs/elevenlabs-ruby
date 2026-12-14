@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WhatsAppTemplateHeaderComponentParamsTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'header', 'parameters' => [{ 'parameter_name' => 'test-value', 'type' => 'text', 'text' => 'test-value' }] }
+    wire = { 'type' => 'header', 'parameters' => [{ 'parameter_name' => 'test-value', 'text' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::WhatsAppTemplateHeaderComponentParams.new(wire)
 

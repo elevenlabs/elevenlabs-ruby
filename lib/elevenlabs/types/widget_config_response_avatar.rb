@@ -6,7 +6,7 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { ::Elevenlabs::Types::OrbAvatar }
-      member -> { ::Elevenlabs::Types::URLAvatar }
+      member -> { ::Elevenlabs::Types::UrlAvatar }
       member -> { ::Elevenlabs::Types::ImageAvatar }
 
       def self.load(str)

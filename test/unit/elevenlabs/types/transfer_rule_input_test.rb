@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TransferRuleInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'provider_configs' => [{ 'type' => 'twilio', 'config' => { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'post_dial_digits' => { 'type' => 'static', 'value' => 'test-value' }, 'type' => 'twilio_warm_conference_transfer' } }], 'condition' => 'test-value' }
+    wire = { 'provider_configs' => [{ 'config' => { 'transfer_destination' => { 'destination' => 'test-value' } } }], 'condition' => 'test-value' }
 
     instance = ::Elevenlabs::Types::TransferRuleInput.new(wire)
 

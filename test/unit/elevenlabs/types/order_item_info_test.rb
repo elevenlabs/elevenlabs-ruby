@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class OrderItemInfoTest < Minitest::Test
   def test_round_trip
-    wire = { 'item_id' => 'test-value', 'item' => { 'kind' => 'dub', 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'quote' => { 'amount_usd' => 1 } }
+    wire = { 'item_id' => 'test-value', 'item' => { 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'quote' => { 'amount_usd' => 1 } }
 
     instance = ::Elevenlabs::Types::OrderItemInfo.new(wire)
 

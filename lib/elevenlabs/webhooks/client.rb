@@ -34,7 +34,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -64,7 +64,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -72,7 +72,7 @@ module Elevenlabs
       # Update the specified workspace webhook
       #
       # @param webhook_id [String] The unique ID for the webhook
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Webhooks::Types::BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIDPatch}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Webhooks::Types::BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPatch}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::PatchWorkspaceWebhookResponseModel]
       # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -80,7 +80,7 @@ module Elevenlabs
       def update(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         raise ArgumentError, 'missing keyword: :webhook_id' if params[:webhook_id].to_s.empty?
-        request_body = ::Elevenlabs::Webhooks::Types::BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIDPatch.new(params.except(:webhook_id))
+        request_body = ::Elevenlabs::Webhooks::Types::BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPatch.new(params.except(:webhook_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -97,7 +97,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -126,7 +126,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -134,7 +134,7 @@ module Elevenlabs
       # Sends a sample event of the given type to the webhook once and returns the endpoint's status code, response time, content type and response size. Test events are signed like real ones, are never retried, and share a limit of 10 per webhook per minute with redeliveries.
       #
       # @param webhook_id [String] The ID of the webhook.
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Webhooks::Types::BodySendTestWebhookEventV1WorkspaceWebhooksWebhookIDTestPost}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Webhooks::Types::BodySendTestWebhookEventV1WorkspaceWebhooksWebhookIdTestPost}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::WebhookSendResultResponseModel]
       # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -142,7 +142,7 @@ module Elevenlabs
       def test(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         raise ArgumentError, 'missing keyword: :webhook_id' if params[:webhook_id].to_s.empty?
-        request_body = ::Elevenlabs::Webhooks::Types::BodySendTestWebhookEventV1WorkspaceWebhooksWebhookIDTestPost.new(params.except(:webhook_id))
+        request_body = ::Elevenlabs::Webhooks::Types::BodySendTestWebhookEventV1WorkspaceWebhooksWebhookIdTestPost.new(params.except(:webhook_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -159,7 +159,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -190,7 +190,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end

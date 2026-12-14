@@ -27,7 +27,7 @@ module Elevenlabs
       field :tool_error_handling_mode, -> { ::Elevenlabs::Types::ToolErrorHandlingMode }, optional: true, nullable: false
       field :dynamic_variables, -> { ::Elevenlabs::Types::DynamicVariablesConfig }, optional: true, nullable: false
       field :execution_mode, -> { ::Elevenlabs::Types::ToolExecutionMode }, optional: true, nullable: false
-      field :api_schema, -> { ::Elevenlabs::Types::WebhookToolAPISchemaConfigInput }, optional: false, nullable: false
+      field :api_schema, -> { ::Elevenlabs::Types::WebhookToolApiSchemaConfigInput }, optional: false, nullable: false
       # Whether to resolve a redirect from the endpoint and return the final response. One redirect is followed, as a GET without the request body; nothing configured on this tool (headers, authentication, client certificate) is sent to the redirect target. Both the endpoint and the redirect target must use HTTPS. Not supported for API integration tools.
       field :follow_redirects, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Domains a redirect may point at, e.g. 'test.example.com'. Required when following redirects, and a target outside the list is refused.

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SipURIDynamicVariableTransferDestinationType
+    module SipUriDynamicVariableTransferDestinationType
       extend ::Elevenlabs::Internal::Types::Enum
 
       SIP_URI_DYNAMIC_VARIABLE = :sip_uri_dynamic_variable

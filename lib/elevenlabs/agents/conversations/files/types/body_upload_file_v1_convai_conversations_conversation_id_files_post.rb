@@ -5,7 +5,7 @@ module Elevenlabs
     module Conversations
       module Files
         module Types
-          class BodyUploadFileV1ConvaiConversationsConversationIDFilesPost < ::Elevenlabs::Internal::Types::Model
+          class BodyUploadFileV1ConvaiConversationsConversationIdFilesPost < ::Elevenlabs::Internal::Types::Model
             field :conversation_id, -> { String }, optional: false, nullable: false
             # Image, PDF, or text file to upload
             field :file, -> { String }, optional: false, nullable: false

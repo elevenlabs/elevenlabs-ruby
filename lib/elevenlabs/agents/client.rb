@@ -38,7 +38,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -75,7 +75,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -116,7 +116,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -145,7 +145,7 @@ module Elevenlabs
         code = response.code.to_i
         unless code.between?(200, 299)
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
         case code
@@ -195,7 +195,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -203,7 +203,7 @@ module Elevenlabs
       # Create a new agent by duplicating an existing one. The new agent gets a copy of every unarchived branch of the source agent, each with the same name and description and starting from the latest version on that branch. The live traffic split is copied onto the new branches, with any share held by a branch that was not copied moved to main. Version history, drafts, archived branches, past traffic splits and experiments are not copied.
       #
       # @param agent_id [String] The id of an agent. This is returned on agent creation.
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIDDuplicatePost}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIdDuplicatePost}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::CreateAgentResponseModel]
       # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -211,7 +211,7 @@ module Elevenlabs
       def duplicate(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
-        request_body = ::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIDDuplicatePost.new(params.except(:agent_id))
+        request_body = ::Elevenlabs::Agents::Types::BodyDuplicateAgentV1ConvaiAgentsAgentIdDuplicatePost.new(params.except(:agent_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -228,7 +228,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -261,7 +261,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -286,7 +286,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -315,7 +315,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -346,7 +346,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end

@@ -3,7 +3,7 @@
 module Elevenlabs
   module V1TranslationRealtime
     module Types
-      module TranslationRealtimeSttModelID
+      module TranslationRealtimeSttModelId
         extend ::Elevenlabs::Internal::Types::Enum
 
         SCRIBE_V3_LIVE = :scribe_v3_live

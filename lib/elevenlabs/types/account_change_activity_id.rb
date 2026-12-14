@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module AccountChangeActivityID
+    module AccountChangeActivityId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

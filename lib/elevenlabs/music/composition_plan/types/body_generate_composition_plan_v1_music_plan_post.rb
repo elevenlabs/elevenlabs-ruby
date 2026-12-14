@@ -13,7 +13,7 @@ module Elevenlabs
           field :music_length_ms, -> { Integer }, optional: true, nullable: true
           # An optional composition plan to use as a source for the new composition plan.
           field :source_composition_plan, -> { ::Elevenlabs::Music::CompositionPlan::Types::BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan }, optional: true, nullable: true
-          field :model_id, -> { ::Elevenlabs::Types::MusicModelID }, optional: true, nullable: false
+          field :model_id, -> { ::Elevenlabs::Types::MusicModelId }, optional: true, nullable: false
 
           def validate!
             ::Elevenlabs::Validator.validate_string!(prompt, 'prompt', max_length: 4100)

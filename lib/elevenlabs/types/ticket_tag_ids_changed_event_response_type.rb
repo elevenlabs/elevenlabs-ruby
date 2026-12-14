@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module TicketTagIDsChangedEventResponseType
+    module TicketTagIdsChangedEventResponseType
       extend ::Elevenlabs::Internal::Types::Enum
 
       TAG_IDS_CHANGED = :tag_ids_changed

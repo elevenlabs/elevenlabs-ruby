@@ -40,10 +40,10 @@ module Elevenlabs
         # The headers that identify this SDK on every request it sends, the OAuth token request
         # included.
         IDENTITY_HEADERS = {
-          'User-Agent' => 'elevenlabs/1.2.0',
+          'User-Agent' => 'elevenlabs/1.3.1',
           'X-Fern-Language' => 'Ruby',
           'X-Fern-SDK-Name' => 'elevenlabs',
-          'X-Fern-SDK-Version' => '1.2.0',
+          'X-Fern-SDK-Version' => '1.3.1',
         }.freeze
 
         # Methods RFC 9110 defines as idempotent: replaying one cannot cause a second effect, so a

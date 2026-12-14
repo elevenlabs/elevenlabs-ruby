@@ -5,7 +5,7 @@ module Elevenlabs
     module Pvc
       module Verification
         module Types
-          class BodyRequestManualVerificationV1VoicesPvcVoiceIDVerificationPost < ::Elevenlabs::Internal::Types::Model
+          class BodyRequestManualVerificationV1VoicesPvcVoiceIdVerificationPost < ::Elevenlabs::Internal::Types::Model
             # Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
             field :voice_id, -> { String }, optional: false, nullable: false
             # Verification documents

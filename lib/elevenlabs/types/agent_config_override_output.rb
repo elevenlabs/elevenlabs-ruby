@@ -10,7 +10,7 @@ module Elevenlabs
       # If non-empty, the message the agent will send when max conversation duration is reached.
       field :max_conversation_duration_message, -> { String }, optional: true, nullable: true
       # The prompt for the agent
-      field :prompt, -> { ::Elevenlabs::Types::PromptAgentAPIModelOverrideOutput }, optional: true, nullable: true
+      field :prompt, -> { ::Elevenlabs::Types::PromptAgentApiModelOverrideOutput }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

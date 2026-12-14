@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class UpdateProcedureVisibilityRequestModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'visibility' => { 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' } } }
+    wire = { 'visibility' => { 'expression' => { 'value' => 'test-value' } } }
 
     instance = ::Elevenlabs::Agents::Procedures::Types::UpdateProcedureVisibilityRequestModel.new(wire)
 

@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module MergeProposals
       module Types
-        class BodyCreateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsPost < ::Elevenlabs::Internal::Types::Model
+        class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost < ::Elevenlabs::Internal::Types::Model
           # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
           # Branch whose changes should be merged.

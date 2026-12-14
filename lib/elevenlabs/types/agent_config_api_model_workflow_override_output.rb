@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class AgentConfigAPIModelWorkflowOverrideOutput < ::Elevenlabs::Internal::Types::Model
+    class AgentConfigApiModelWorkflowOverrideOutput < ::Elevenlabs::Internal::Types::Model
       # If non-empty, the first message the agent will say. If empty, the agent waits for the user to start the discussion.
       field :first_message, -> { String }, optional: true, nullable: true
       # Language of the agent - used for ASR and TTS
@@ -18,7 +18,7 @@ module Elevenlabs
       # Per-channel response behavior overrides for text conversations. Built-in channel defaults apply when unset.
       field :text_behavior_overrides, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::BehaviorOverride] }, optional: true, nullable: true
       # The prompt for the agent
-      field :prompt, -> { ::Elevenlabs::Types::PromptAgentAPIModelWorkflowOverrideOutput }, optional: true, nullable: true
+      field :prompt, -> { ::Elevenlabs::Types::PromptAgentApiModelWorkflowOverrideOutput }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

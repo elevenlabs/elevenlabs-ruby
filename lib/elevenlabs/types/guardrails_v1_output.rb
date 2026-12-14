@@ -6,6 +6,10 @@ module Elevenlabs
       field :version, -> { ::Elevenlabs::Types::GuardrailsV1OutputVersion }, optional: true, nullable: false
       field :focus, -> { ::Elevenlabs::Types::FocusGuardrail }, optional: true, nullable: false
       field :prompt_injection, -> { ::Elevenlabs::Types::PromptInjectionGuardrail }, optional: true, nullable: false
+      # Flags caller audio as synthetic. There is no configurable trigger action.
+      field :synthetic_voice, -> { ::Elevenlabs::Types::SyntheticVoiceGuardrail }, optional: true, nullable: false
+      # Flags caller audio as human. There is no configurable trigger action.
+      field :human_voice, -> { ::Elevenlabs::Types::HumanVoiceGuardrail }, optional: true, nullable: false
       field :content, -> { ::Elevenlabs::Types::ContentGuardrailOutput }, optional: true, nullable: false
       # Container for custom guardrails, matching ModerationGuardrail pattern
       field :custom, -> { ::Elevenlabs::Types::CustomGuardrailOutput }, optional: true, nullable: false

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConversationHistoryTranscriptSystemToolResultCommonModelOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'request_id' => 'test-value', 'tool_name' => 'test-value', 'tool_id' => 'test-value', 'result_value' => 'test-value', 'is_error' => true, 'is_blocked' => true, 'tool_has_been_called' => true, 'tool_latency_secs' => 1, 'error_type' => 'test-value', 'raw_error_message' => 'test-value', 'dynamic_variable_updates' => [{ 'variable_name' => 'test-value', 'old_value' => 'test-value', 'new_value' => 'test-value', 'updated_at' => 1, 'tool_name' => 'test-value', 'tool_request_id' => 'test-value' }], 'type' => 'system', 'result' => { 'result_type' => 'end_call_success', 'status' => 'success', 'reason' => 'test-value', 'message' => 'test-value' } }
+    wire = { 'request_id' => 'test-value', 'tool_name' => 'test-value', 'tool_id' => 'test-value', 'result_value' => 'test-value', 'is_error' => true, 'is_blocked' => true, 'tool_has_been_called' => true, 'tool_latency_secs' => 1, 'error_type' => 'test-value', 'raw_error_message' => 'test-value', 'dynamic_variable_updates' => [{ 'variable_name' => 'test-value', 'old_value' => 'test-value', 'new_value' => 'test-value', 'updated_at' => 1, 'tool_name' => 'test-value', 'tool_request_id' => 'test-value' }], 'type' => 'system', 'result' => { 'reason' => 'test-value', 'message' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::ConversationHistoryTranscriptSystemToolResultCommonModelOutput.new(wire)
 

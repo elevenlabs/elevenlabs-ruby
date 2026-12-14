@@ -31,6 +31,25 @@ module Elevenlabs
         field :remove_background_noise, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         # The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
         field :file_format, -> { ::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechStreamRequestFileFormat }, optional: true, nullable: true
+        # Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+        field :voice_changer_mode, -> { ::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechStreamRequestVoiceChangerMode }, optional: true, nullable: false
+        # Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+        field :pitch_shift_semitones, -> { Float }, optional: true, nullable: false
+        # Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+        field :accent_strength, -> { Float }, optional: true, nullable: false
+        # Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        field :melody_strength, -> { Float }, optional: true, nullable: true
+        # Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+        field :cadence_strength, -> { Float }, optional: true, nullable: false
+        # Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        field :target_accent, -> { ::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechStreamRequestTargetAccent }, optional: true, nullable: true
+
+        def validate!
+          Validator.validate_number!(pitch_shift_semitones, 'pitch_shift_semitones', min: -24, max: 24)
+          Validator.validate_number!(accent_strength, 'accent_strength', min: 0, max: 1)
+          Validator.validate_number!(melody_strength, 'melody_strength', min: 0, max: 1)
+          Validator.validate_number!(cadence_strength, 'cadence_strength', min: 0, max: 1)
+        end
 
         def self.load(str)
           coerce(::JSON.parse(str, symbolize_names: true))

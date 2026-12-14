@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ResellerWelcomeCopyTest < Minitest::Test
   def test_round_trip
-    wire = { 'details_table' => [{ 'label' => [{ 'type' => 'text', 'value' => 'test-value' }], 'value' => [{ 'type' => 'text', 'value' => 'test-value' }] }], 'subject' => [{ 'type' => 'text', 'value' => 'test-value' }], 'heading' => [{ 'type' => 'text', 'value' => 'test-value' }], 'greeting' => [{ 'type' => 'text', 'value' => 'test-value' }], 'intro' => [{ 'type' => 'text', 'value' => 'test-value' }], 'body' => [{ 'type' => 'text', 'value' => 'test-value' }], 'cta_label' => [{ 'type' => 'text', 'value' => 'test-value' }], 'closing' => [{ 'type' => 'text', 'value' => 'test-value' }] }
+    wire = { 'details_table' => [{ 'label' => [{ 'value' => 'test-value' }], 'value' => [{ 'value' => 'test-value' }] }], 'subject' => [{ 'value' => 'test-value' }], 'heading' => [{ 'value' => 'test-value' }], 'greeting' => [{ 'value' => 'test-value' }], 'intro' => [{ 'value' => 'test-value' }], 'body' => [{ 'value' => 'test-value' }], 'cta_label' => [{ 'value' => 'test-value' }], 'closing' => [{ 'value' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::ResellerWelcomeCopy.new(wire)
 

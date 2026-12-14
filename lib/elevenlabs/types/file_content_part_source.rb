@@ -7,7 +7,7 @@ module Elevenlabs
 
       discriminant :type
       member -> { ::Elevenlabs::Types::Base64FileSource }, key: 'base64'
-      member -> { ::Elevenlabs::Types::FileIDSource }, key: 'file_id'
+      member -> { ::Elevenlabs::Types::FileIdSource }, key: 'file_id'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

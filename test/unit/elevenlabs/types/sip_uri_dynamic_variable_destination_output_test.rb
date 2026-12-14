@@ -6,11 +6,11 @@ require 'minitest/autorun'
 # Round-trip test generated for FSDK-1716. Proves the model's deserialize/serialize pair is
 # actually wire-shaped -- not just that it runs -- by asserting the exact wire hash it started
 # from comes back out unchanged.
-class SipURIDynamicVariableDestinationOutputTest < Minitest::Test
+class SipUriDynamicVariableDestinationOutputTest < Minitest::Test
   def test_round_trip
     wire = { 'destination' => 'test-value', 'type' => 'sip_uri_dynamic_variable' }
 
-    instance = ::Elevenlabs::Types::SipURIDynamicVariableDestinationOutput.new(wire)
+    instance = ::Elevenlabs::Types::SipUriDynamicVariableDestinationOutput.new(wire)
 
     assert_equal(wire, instance.to_h)
   end

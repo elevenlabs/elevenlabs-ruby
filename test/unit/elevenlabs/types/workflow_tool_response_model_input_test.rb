@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowToolResponseModelInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'steps' => [{ 'step_latency_secs' => 1, 'type' => 'edge', 'edge_id' => 'test-value', 'target_node_id' => 'test-value' }] }
+    wire = { 'steps' => [{ 'step_latency_secs' => 1, 'edge_id' => 'test-value', 'target_node_id' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::WorkflowToolResponseModelInput.new(wire)
 

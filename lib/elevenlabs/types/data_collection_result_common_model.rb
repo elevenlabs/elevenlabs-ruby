@@ -6,7 +6,7 @@ module Elevenlabs
       field :data_collection_id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: true, nullable: true
       field :value, -> { Object }, optional: true, nullable: false
-      field :json_schema, -> { ::Elevenlabs::Types::LiteralJSONSchemaProperty }, optional: true, nullable: false
+      field :json_schema, -> { ::Elevenlabs::Types::LiteralJsonSchemaProperty }, optional: true, nullable: false
       field :rationale, -> { String }, optional: false, nullable: false
 
       def self.load(str)

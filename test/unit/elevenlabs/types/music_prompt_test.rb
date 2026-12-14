@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class MusicPromptTest < Minitest::Test
   def test_round_trip
-    wire = { 'positive_global_styles' => ['test-value'], 'negative_global_styles' => ['test-value'], 'sections' => [{ 'section_name' => 'test-value', 'positive_local_styles' => ['test-value'], 'negative_local_styles' => ['test-value'], 'duration_ms' => 3000, 'lines' => ['test-value'], 'source_from' => { 'song_id' => 'test-value', 'range' => { 'start_ms' => 1, 'end_ms' => 1 }, 'negative_ranges' => [{ 'start_ms' => 1, 'end_ms' => 1 }] } }] }
+    wire = { 'positive_global_styles' => ['test-value'], 'negative_global_styles' => ['test-value'], 'sections' => [{ 'section_name' => 'test-value', 'positive_local_styles' => ['test-value'], 'negative_local_styles' => ['test-value'], 'duration_ms' => 3000, 'lines' => ['test-value'], 'source_from' => { 'song_id' => 'test-value', 'range' => { 'start_ms' => 1, 'end_ms' => 1 } } }] }
 
     instance = ::Elevenlabs::Types::MusicPrompt.new(wire)
 

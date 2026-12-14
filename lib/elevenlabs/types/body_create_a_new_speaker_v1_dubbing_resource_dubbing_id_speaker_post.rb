@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodyCreateANewSpeakerV1DubbingResourceDubbingIDSpeakerPost < ::Elevenlabs::Internal::Types::Model
+    class BodyCreateANewSpeakerV1DubbingResourceDubbingIdSpeakerPost < ::Elevenlabs::Internal::Types::Model
       # Name to attribute to this speaker.
       field :speaker_name, -> { String }, optional: true, nullable: true
       # Either the identifier of a voice from the ElevenLabs voice library, or one of ['track-clone', 'clip-clone'].

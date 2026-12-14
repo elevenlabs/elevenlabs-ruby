@@ -14,7 +14,7 @@ module Elevenlabs
           # Add audio samples to a PVC voice
           #
           # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Samples::Types::BodyAddSamplesToPvcVoiceV1VoicesPvcVoiceIDSamplesPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Samples::Types::BodyAddSamplesToPvcVoiceV1VoicesPvcVoiceIdSamplesPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [Array<::Elevenlabs::Types::VoiceSample>]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -40,7 +40,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -49,7 +49,7 @@ module Elevenlabs
           #
           # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
           # @param sample_id [String] Sample ID to be used
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Samples::Types::BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIDSamplesSampleIDPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Samples::Types::BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIdSamplesSampleIdPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::AddVoiceResponseModel]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -58,7 +58,7 @@ module Elevenlabs
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
             raise ArgumentError, 'missing keyword: :sample_id' if params[:sample_id].to_s.empty?
-            request_body = ::Elevenlabs::Voices::Pvc::Samples::Types::BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIDSamplesSampleIDPost.new(params.except(:voice_id, :sample_id))
+            request_body = ::Elevenlabs::Voices::Pvc::Samples::Types::BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIdSamplesSampleIdPost.new(params.except(:voice_id, :sample_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
@@ -75,7 +75,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -106,7 +106,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

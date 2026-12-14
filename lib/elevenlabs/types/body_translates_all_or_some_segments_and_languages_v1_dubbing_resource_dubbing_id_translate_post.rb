@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodyTranslatesAllOrSomeSegmentsAndLanguagesV1DubbingResourceDubbingIDTranslatePost < ::Elevenlabs::Internal::Types::Model
+    class BodyTranslatesAllOrSomeSegmentsAndLanguagesV1DubbingResourceDubbingIdTranslatePost < ::Elevenlabs::Internal::Types::Model
       # Translate only this list of segments.
       field :segments, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
       # Translate only these languages for each segment.

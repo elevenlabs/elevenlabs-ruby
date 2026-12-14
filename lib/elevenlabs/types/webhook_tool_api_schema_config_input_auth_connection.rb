@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module WebhookToolAPISchemaConfigInputAuthConnection
+    module WebhookToolApiSchemaConfigInputAuthConnection
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { ::Elevenlabs::Types::AuthConnectionLocator }

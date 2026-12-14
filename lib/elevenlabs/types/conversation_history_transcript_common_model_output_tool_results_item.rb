@@ -7,7 +7,7 @@ module Elevenlabs
 
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptOtherToolsResultCommonModel }
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptSystemToolResultCommonModelOutput }
-      member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptAPIIntegrationWebhookToolsResultCommonModelOutput }
+      member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptApiIntegrationWebhookToolsResultCommonModelOutput }
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptWorkflowToolsResultCommonModelOutput }
 
       def self.load(str)

@@ -5,6 +5,8 @@ module Elevenlabs
     class SubtitlingPartialTranscript < ::Elevenlabs::Internal::Types::Model
       field :message_type, -> { ::Elevenlabs::Types::SubtitlingPartialTranscriptMessageType }, optional: false, nullable: false
       field :text, -> { String }, optional: false, nullable: false
+      # The language of the speech so far in the current segment. Null until the text is long enough to tell and the same language has been seen on consecutive partials. The final transcript's language_code is authoritative.
+      field :language_code, -> { String }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

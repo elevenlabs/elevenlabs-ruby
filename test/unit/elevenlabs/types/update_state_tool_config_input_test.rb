@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class UpdateStateToolConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'system_tool_type' => 'update_state', 'updates' => [{ 'type' => 'dynamic_variable', 'variable_name' => 'test-value', 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'required' => true }] }
+    wire = { 'system_tool_type' => 'update_state', 'updates' => [{ 'type' => 'dynamic_variable', 'variable_name' => 'test-value', 'expression' => { 'value' => 'test-value' }, 'required' => true }] }
 
     instance = ::Elevenlabs::Types::UpdateStateToolConfigInput.new(wire)
 

@@ -8,9 +8,11 @@ module Elevenlabs
       field :monthly_price_usd, -> { Float }, optional: false, nullable: false
       # What a year up front is sold for. Null for the trial.
       field :annual_price_usd, -> { Float }, optional: false, nullable: true
-      # Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+      # Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
       field :included_minutes_per_month, -> { Float }, optional: false, nullable: false
-      # Charged per minute past the included ones. Null for the trial.
+      # Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
+      field :channel_pools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ChannelPool] }, optional: true, nullable: false
+      # Charged per minute past the included ones. Null for the trial and when channel_pools is set.
       field :overage_price_per_minute_usd, -> { Float }, optional: false, nullable: true
       # Phone numbers a workspace on this tier can hold at once.
       field :max_phone_numbers, -> { Integer }, optional: false, nullable: false

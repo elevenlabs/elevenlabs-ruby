@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module Branches
       module Types
-        class BodyUpdateAgentBranchV1ConvaiAgentsAgentIDBranchesBranchIDPatch < ::Elevenlabs::Internal::Types::Model
+        class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch < ::Elevenlabs::Internal::Types::Model
           # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
           # Unique identifier for the branch.

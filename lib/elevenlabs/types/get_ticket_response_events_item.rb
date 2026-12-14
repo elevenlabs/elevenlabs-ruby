@@ -14,7 +14,8 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::TicketStatusChangedEventResponse }, key: 'status_changed'
       member -> { ::Elevenlabs::Types::TicketSubjectChangedEventResponse }, key: 'subject_changed'
       member -> { ::Elevenlabs::Types::TicketSubscribersChangedEventResponse }, key: 'subscribers_changed'
-      member -> { ::Elevenlabs::Types::TicketTagIDsChangedEventResponse }, key: 'tag_ids_changed'
+      member -> { ::Elevenlabs::Types::TicketTagIdsChangedEventResponse }, key: 'tag_ids_changed'
+      member -> { ::Elevenlabs::Types::TicketArchivedEventResponse }, key: 'ticket_archived'
       member -> { ::Elevenlabs::Types::TicketCreatedEventResponse }, key: 'ticket_created'
       member -> { ::Elevenlabs::Types::TicketDeletedEventResponse }, key: 'ticket_deleted'
 

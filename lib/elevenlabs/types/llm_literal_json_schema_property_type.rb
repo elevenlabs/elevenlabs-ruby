@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module LlmLiteralJSONSchemaPropertyType
+    module LlmLiteralJsonSchemaPropertyType
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { ::Elevenlabs::Types::Type12 }

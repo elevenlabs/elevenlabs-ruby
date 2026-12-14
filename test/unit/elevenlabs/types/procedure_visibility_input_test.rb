@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ProcedureVisibilityInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'expression' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::ProcedureVisibilityInput.new(wire)
 

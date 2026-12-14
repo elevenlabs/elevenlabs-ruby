@@ -34,6 +34,8 @@ module Elevenlabs
       field :agent_created_from, -> { ::Elevenlabs::Types::AgentDefinitionSource }, optional: true, nullable: false
       field :agent_last_updated_from, -> { ::Elevenlabs::Types::AgentDefinitionSource }, optional: true, nullable: false
       field :voice_rewards, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationVoiceRewardModel] }, optional: true, nullable: false
+      # Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+      field :post_call_webhooks, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::PostCallWebhookDelivery] }, optional: true, nullable: true
       # Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).
       field :cost_fiat, -> { Float }, optional: true, nullable: true
 

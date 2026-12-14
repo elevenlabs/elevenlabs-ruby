@@ -17,7 +17,7 @@ module Elevenlabs
       # Per-channel response behavior overrides for text conversations. Built-in channel defaults apply when unset.
       field :text_behavior_overrides, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::BehaviorOverride] }, optional: true, nullable: true
       field :subagent_config, -> { ::Elevenlabs::Types::SubagentConfigInput }, optional: true, nullable: false
-      field :prompt, -> { ::Elevenlabs::Types::PromptAgentAPIModelInput }, optional: true, nullable: false
+      field :prompt, -> { ::Elevenlabs::Types::PromptAgentApiModelInput }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

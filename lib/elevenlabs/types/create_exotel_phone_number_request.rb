@@ -20,7 +20,7 @@ module Elevenlabs
       field :api_key, -> { String }, optional: false, nullable: false
       # Exotel API Token
       field :api_token, -> { String }, optional: false, nullable: false
-      field :api_subdomain, -> { ::Elevenlabs::Types::ExotelAPISubdomain }, optional: false, nullable: false
+      field :api_subdomain, -> { ::Elevenlabs::Types::ExotelApiSubdomain }, optional: false, nullable: false
       # Exotel applet identifier used in Calls/connect
       field :app_id, -> { String }, optional: false, nullable: false
       # Optional full applet URL override. Defaults to Exotel start_voice URL derived from account SID and app ID.

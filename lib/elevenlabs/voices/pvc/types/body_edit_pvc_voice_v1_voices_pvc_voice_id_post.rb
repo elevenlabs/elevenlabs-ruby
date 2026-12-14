@@ -4,7 +4,7 @@ module Elevenlabs
   module Voices
     module Pvc
       module Types
-        class BodyEditPvcVoiceV1VoicesPvcVoiceIDPost < ::Elevenlabs::Internal::Types::Model
+        class BodyEditPvcVoiceV1VoicesPvcVoiceIdPost < ::Elevenlabs::Internal::Types::Model
           # Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
           field :voice_id, -> { String }, optional: false, nullable: false
           # The name that identifies this voice. This will be displayed in the dropdown of the website.

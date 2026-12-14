@@ -9,7 +9,7 @@ module Elevenlabs
       field :position, -> { ::Elevenlabs::Types::PositionInput }, optional: true, nullable: false
       # The ids of outgoing edges in the order they should be evaluated.
       field :edge_order, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
-      field :conversation_config, -> { ::Elevenlabs::Types::ConversationalConfigAPIModelWorkflowOverrideInput }, optional: true, nullable: false
+      field :conversation_config, -> { ::Elevenlabs::Types::ConversationalConfigApiModelWorkflowOverrideInput }, optional: true, nullable: false
       # Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.
       field :additional_prompt, -> { String }, optional: true, nullable: false
       # Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.

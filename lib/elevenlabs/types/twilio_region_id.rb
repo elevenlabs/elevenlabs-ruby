@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module TwilioRegionID
+    module TwilioRegionId
       extend ::Elevenlabs::Internal::Types::Enum
 
       US1 = :us1

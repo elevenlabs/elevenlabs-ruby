@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AstAdditionOperatorNodeInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'add_operator', 'left' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'right' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'type' => 'add_operator', 'left' => { 'value' => 'test-value' }, 'right' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::AstAdditionOperatorNodeInput.new(wire)
 

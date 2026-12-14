@@ -5,7 +5,7 @@ module Elevenlabs
     # Configuration for conversational text to speech
     class ConversationInitiationClientDataConversationConfigOverrideTts < ::Elevenlabs::Internal::Types::Model
       # The model to use for TTS
-      field :model_id, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTtsModelID }, optional: true, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTtsModelId }, optional: true, nullable: false
       # The voice ID to use for TTS
       field :voice_id, -> { String }, optional: true, nullable: false
       # Additional supported voices for the agent
@@ -18,6 +18,8 @@ module Elevenlabs
       field :similarity_boost, -> { Float }, optional: true, nullable: false
       # The clone strength for generated speech
       field :clone_strength, -> { Float }, optional: true, nullable: false
+      # The gain in dB for generated speech
+      field :gain_db, -> { Float }, optional: true, nullable: false
       # The pronunciation dictionary locators
       field :pronunciation_dictionary_locators, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem] }, optional: true, nullable: false
 

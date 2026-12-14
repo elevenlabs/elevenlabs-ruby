@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module Gemini3ProImageRequestModelID
+    module Gemini3ProImageRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       GEMINI_3_PRO_IMAGE = :'gemini-3-pro-image'

@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class SipURITransferDestination < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::SipURITransferDestinationType }, optional: true, nullable: false
+    class SipUriTransferDestination < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::SipUriTransferDestinationType }, optional: true, nullable: false
       field :sip_uri, -> { String }, optional: false, nullable: false
 
       def self.load(str)

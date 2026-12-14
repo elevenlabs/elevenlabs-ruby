@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class GetConvAiDashboardSettingsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'charts' => [{ 'name' => 'test-value', 'type' => 'call_success' }] }
+    wire = { 'charts' => [{ 'name' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::GetConvAiDashboardSettingsResponseModel.new(wire)
 

@@ -5,7 +5,7 @@ module Elevenlabs
     module Orders
       module Media
         module Types
-          class BodyRegisterMediaV1ProductionsOrdersOrderIDMediaPost < ::Elevenlabs::Internal::Types::Model
+          class BodyRegisterMediaV1ProductionsOrdersOrderIdMediaPost < ::Elevenlabs::Internal::Types::Model
             # The ID of the order to which this media will be attached.
             field :order_id, -> { String }, optional: false, nullable: false
             # The language code of the media content (e.g. 'en', 'es-ES'). Must be a supported source language for some order item kind.

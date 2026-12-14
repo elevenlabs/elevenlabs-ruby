@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplateVersionTest < Minitest::Test
   def test_round_trip
-    wire = { 'version_id' => 'test-value', 'published_at_unix' => 1, 'is_latest' => true, 'inputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }], 'outputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }] }
+    wire = { 'version_id' => 'test-value', 'published_at_unix' => 1, 'is_latest' => true, 'inputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }], 'outputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }] }
 
     instance = ::Elevenlabs::Types::TemplateVersion.new(wire)
 

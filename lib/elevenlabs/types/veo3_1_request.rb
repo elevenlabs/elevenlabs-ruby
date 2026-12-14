@@ -29,7 +29,7 @@ module Elevenlabs
       # Up to 3 reference images to draw subjects or style from. Cannot be combined with `start_frame`/`end_frame`, and requires the 8-second duration.
       field :images, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::VeoImageReference] }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::Veo31RequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::Veo31RequestModelId }, optional: false, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(images, 'images', max_items: 3)

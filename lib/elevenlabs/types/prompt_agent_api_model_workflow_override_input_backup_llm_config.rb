@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module PromptAgentAPIModelWorkflowOverrideInputBackupLlmConfig
+    module PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { ::Elevenlabs::Types::BackupLlmDefault }

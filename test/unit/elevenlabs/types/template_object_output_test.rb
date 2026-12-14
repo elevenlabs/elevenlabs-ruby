@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplateObjectOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'type' => 'object', 'content' => { 'key' => { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' } } }
+    wire = { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'type' => 'object', 'content' => { 'key' => { 'id' => 'test-value', 'status' => 'pending', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' } } }
 
     instance = ::Elevenlabs::Types::TemplateObjectOutput.new(wire)
 

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ConversationInitiationClientDataConversationConfigOverrideTtsModelID
+    module ConversationInitiationClientDataConversationConfigOverrideTtsModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       ELEVEN_TURBO_V2 = :eleven_turbo_v2

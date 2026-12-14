@@ -47,7 +47,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -76,7 +76,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -84,7 +84,7 @@ module Elevenlabs
       # Updates content for the specific AudioNative Project.
       #
       # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeProjectContentV1AudioNativeProjectIDContentPost}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeProjectContentV1AudioNativeProjectIdContentPost}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::AudioNativeEditContentResponseModel]
       # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -111,20 +111,20 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
 
       # Finds an AudioNative project matching the provided URL, extracts content from the URL, updates the project content, and queues it for conversion and auto-publishing.
       #
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromUrlV1AudioNativeContentPost}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::AudioNativeEditContentResponseModel]
       # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
       def update_content_from_url(request_options: {}, **params)
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
-        request_body = ::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost.new(params)
+        request_body = ::Elevenlabs::AudioNative::Types::BodyUpdateAudioNativeContentFromUrlV1AudioNativeContentPost.new(params)
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -141,7 +141,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end

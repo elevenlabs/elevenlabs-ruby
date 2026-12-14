@@ -40,7 +40,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -48,7 +48,7 @@ module Elevenlabs
         # Create a new deployment for an agent
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Deployments::Types::BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIDDeploymentsPost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Deployments::Types::BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentDeploymentResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -56,7 +56,7 @@ module Elevenlabs
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::Deployments::Types::BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIDDeploymentsPost.new(params.except(:agent_id))
+          request_body = ::Elevenlabs::Agents::Deployments::Types::BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPost.new(params.except(:agent_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -73,7 +73,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end

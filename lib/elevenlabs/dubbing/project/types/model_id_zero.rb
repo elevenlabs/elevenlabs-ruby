@@ -4,7 +4,7 @@ module Elevenlabs
   module Dubbing
     module Project
       module Types
-        module ModelIDZero
+        module ModelIdZero
           extend ::Elevenlabs::Internal::Types::Enum
 
           DUBBING_V1 = :dubbing_v1

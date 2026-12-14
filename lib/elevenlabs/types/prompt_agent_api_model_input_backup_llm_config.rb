@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module PromptAgentAPIModelInputBackupLlmConfig
+    module PromptAgentApiModelInputBackupLlmConfig
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :preference

@@ -9,7 +9,7 @@ module Elevenlabs
       # Event time in milliseconds since epoch
       field :time, -> { Integer }, optional: true, nullable: false
       # Activity ID
-      field :activity_id, -> { ::Elevenlabs::Types::WorkspaceAuditLogEntryResponseActivityID }, optional: false, nullable: false
+      field :activity_id, -> { ::Elevenlabs::Types::WorkspaceAuditLogEntryResponseActivityId }, optional: false, nullable: false
       # Activity name
       field :activity_name, -> { String }, optional: false, nullable: false
       # Event category
@@ -23,11 +23,11 @@ module Elevenlabs
       # OCSF Severity levels.
       #
       # Spec: https://schema.ocsf.io/1.6.0/objects/severity_id
-      field :severity_id, -> { ::Elevenlabs::Types::SeverityID }, optional: true, nullable: false
+      field :severity_id, -> { ::Elevenlabs::Types::SeverityId }, optional: true, nullable: false
       # OCSF Status levels.
       #
       # Spec: https://schema.ocsf.io/1.6.0/objects/status_id
-      field :status_id, -> { ::Elevenlabs::Types::StatusID }, optional: false, nullable: false
+      field :status_id, -> { ::Elevenlabs::Types::StatusId }, optional: false, nullable: false
       # OCSF Actor object - describes the entity that performed the action.
       #
       # Spec: https://schema.ocsf.io/1.6.0/objects/actor
@@ -35,7 +35,7 @@ module Elevenlabs
       # Device information
       field :device, -> { ::Elevenlabs::Types::DeviceModel }, optional: true, nullable: true
       # HTTP request details
-      field :http_request, -> { ::Elevenlabs::Types::HTTPRequestModel }, optional: true, nullable: true
+      field :http_request, -> { ::Elevenlabs::Types::HttpRequestModel }, optional: true, nullable: true
       # Human-readable event description
       field :message, -> { String }, optional: false, nullable: false
       # Attributes not mapped to OCSF

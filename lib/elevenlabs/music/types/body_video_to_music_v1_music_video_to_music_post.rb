@@ -16,7 +16,7 @@ module Elevenlabs
         field :description, -> { String }, optional: true, nullable: true
         # Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
         field :tags, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
-        field :model_id, -> { ::Elevenlabs::Types::MusicModelID }, optional: true, nullable: false
+        field :model_id, -> { ::Elevenlabs::Types::MusicModelId }, optional: true, nullable: false
         # When true, incorporate SFX cues from the video.
         field :add_sfx, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         # When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module FileIDSourceType
+    module FileIdSourceType
       extend ::Elevenlabs::Internal::Types::Enum
 
       FILE_ID = :file_id

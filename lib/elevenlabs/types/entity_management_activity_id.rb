@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module EntityManagementActivityID
+    module EntityManagementActivityId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

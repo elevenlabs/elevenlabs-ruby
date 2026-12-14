@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodyAddALanguageToTheResourceV1DubbingResourceDubbingIDLanguagePost < ::Elevenlabs::Internal::Types::Model
+    class BodyAddALanguageToTheResourceV1DubbingResourceDubbingIdLanguagePost < ::Elevenlabs::Internal::Types::Model
       # The Target language.
       field :language, -> { String }, optional: false, nullable: true
 

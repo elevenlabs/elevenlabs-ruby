@@ -16,7 +16,7 @@ module Elevenlabs
 
           field :priority, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketPriority] }, optional: true, nullable: true
 
-          field :sla_status, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSLAStatus] }, optional: true, nullable: true
+          field :sla_status, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSlaStatus] }, optional: true, nullable: true
 
           field :deadline_status, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketDeadlineStatus] }, optional: true, nullable: true
 

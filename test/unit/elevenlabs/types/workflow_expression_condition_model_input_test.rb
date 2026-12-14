@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowExpressionConditionModelInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'label' => 'test-value', 'type' => 'expression', 'expression' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'label' => 'test-value', 'type' => 'expression', 'expression' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::WorkflowExpressionConditionModelInput.new(wire)
 

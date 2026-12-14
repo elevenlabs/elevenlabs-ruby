@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SipURIDestinationInputType
+    module SipUriDestinationInputType
       extend ::Elevenlabs::Internal::Types::Enum
 
       SIP_URI = :sip_uri

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AstGreaterThanOrEqualsOperatorNodeInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'gte_operator', 'left' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'right' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'type' => 'gte_operator', 'left' => { 'value' => 'test-value' }, 'right' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::AstGreaterThanOrEqualsOperatorNodeInput.new(wire)
 

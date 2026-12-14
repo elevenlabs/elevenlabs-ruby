@@ -9,7 +9,7 @@ module Elevenlabs
       field :position, -> { ::Elevenlabs::Types::PositionInput }, optional: true, nullable: false
       # The ids of outgoing edges in the order they should be evaluated.
       field :edge_order, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
-      field :conversation_config, -> { ::Elevenlabs::Types::ConversationalConfigAPIModelWorkflowOverrideInput }, optional: true, nullable: false
+      field :conversation_config, -> { ::Elevenlabs::Types::ConversationalConfigApiModelWorkflowOverrideInput }, optional: true, nullable: false
       # Accepted for consistency with subagent nodes but not used. Describe the message in `message.prompt`, or replace the system prompt with `conversation_config.agent.prompt.prompt`.
       field :additional_prompt, -> { String }, optional: true, nullable: false
       # Knowledge base documents available to the LLM while this node generates its message, in addition to the agent's documents.

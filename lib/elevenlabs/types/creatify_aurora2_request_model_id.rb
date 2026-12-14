@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module CreatifyAurora2RequestModelID
+    module CreatifyAurora2RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       CREATIFY_AURORA_2 = :'creatify-aurora-2'

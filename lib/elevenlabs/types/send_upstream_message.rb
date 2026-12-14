@@ -6,6 +6,7 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type
+      member -> { ::Elevenlabs::Types::InitAck }, key: 'init_ack'
       member -> { ::Elevenlabs::Types::AgentResponse }, key: 'agent_response'
       member -> { ::Elevenlabs::Types::Pong }, key: 'pong'
 

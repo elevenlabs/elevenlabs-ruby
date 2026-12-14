@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationOAuth2AuthCodeResponseScopeSeparator
+    module ApiIntegrationOAuth2AuthCodeResponseScopeSeparator
       extend ::Elevenlabs::Internal::Types::Enum
 
       SPACE = :' '

@@ -10,7 +10,7 @@ module Elevenlabs
       # Supported MCP server transport types.
       field :transport, -> { ::Elevenlabs::Types::McpServerTransport }, optional: true, nullable: false
       # The URL of the MCP server, if this contains a secret please store as a workspace secret, otherwise store as a plain string. Must use https
-      field :url, -> { ::Elevenlabs::Types::McpServerConfigOutputURL }, optional: false, nullable: false
+      field :url, -> { ::Elevenlabs::Types::McpServerConfigOutputUrl }, optional: false, nullable: false
       # The secret token (Authorization header) stored as a workspace secret or in-place secret
       field :secret_token, -> { ::Elevenlabs::Types::McpServerConfigOutputSecretToken }, optional: true, nullable: true
       # The headers included in the request

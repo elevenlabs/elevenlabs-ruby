@@ -4,7 +4,7 @@ module Elevenlabs
   module Types
     class AttachedSystemDataCollectionRef < ::Elevenlabs::Internal::Types::Model
       field :source, -> { ::Elevenlabs::Types::AttachedSystemDataCollectionRefSource }, optional: false, nullable: false
-      field :analysis_item_id, -> { ::Elevenlabs::Types::SystemDataCollectionID }, optional: false, nullable: false
+      field :analysis_item_id, -> { ::Elevenlabs::Types::SystemDataCollectionId }, optional: false, nullable: false
       field :scope, -> { ::Elevenlabs::Types::AnalysisScope }, optional: true, nullable: false
 
       def self.load(str)

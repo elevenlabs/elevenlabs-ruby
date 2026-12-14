@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    module MediaID
-      # MediaID is an alias for String
+    module MediaId
+      # MediaId is an alias for String
 
       # @option str [String]
       #

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SystemDataCollectionID
+    module SystemDataCollectionId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V_SYSTEM_DATA_COLLECTION_TOPIC = :__system_data_collection_topic

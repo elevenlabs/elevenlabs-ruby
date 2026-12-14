@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AgentDeploymentRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'requests' => [{ 'branch_id' => 'test-value', 'deployment_strategy' => { 'type' => 'percentage', 'traffic_percentage' => 0 } }] }
+    wire = { 'requests' => [{ 'branch_id' => 'test-value', 'deployment_strategy' => { 'traffic_percentage' => 0 } }] }
 
     instance = ::Elevenlabs::Types::AgentDeploymentRequest.new(wire)
 

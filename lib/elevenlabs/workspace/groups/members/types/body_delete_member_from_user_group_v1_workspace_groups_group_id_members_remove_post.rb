@@ -5,7 +5,7 @@ module Elevenlabs
     module Groups
       module Members
         module Types
-          class BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIDMembersRemovePost < ::Elevenlabs::Internal::Types::Model
+          class BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost < ::Elevenlabs::Internal::Types::Model
             # The ID of the target group.
             field :group_id, -> { String }, optional: false, nullable: false
             # The email of the target workspace member.

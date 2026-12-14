@@ -6,8 +6,8 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :auth_type
-      member -> { ::Elevenlabs::Types::APIIntegrationOAuth2AuthCodeResponse }, key: 'api_integration_oauth2_auth_code'
-      member -> { ::Elevenlabs::Types::APIIntegrationOAuth2CustomAppResponse }, key: 'api_integration_oauth2_custom_app'
+      member -> { ::Elevenlabs::Types::ApiIntegrationOAuth2AuthCodeResponse }, key: 'api_integration_oauth2_auth_code'
+      member -> { ::Elevenlabs::Types::ApiIntegrationOAuth2CustomAppResponse }, key: 'api_integration_oauth2_custom_app'
       member -> { ::Elevenlabs::Types::BasicAuthResponse }, key: 'basic_auth'
       member -> { ::Elevenlabs::Types::BearerAuthResponse }, key: 'bearer_auth'
       member -> { ::Elevenlabs::Types::CustomHeaderAuthResponse }, key: 'custom_header_auth'
@@ -17,7 +17,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::PrivateKeyJwtResponse }, key: 'private_key_jwt'
       member -> { ::Elevenlabs::Types::RefreshTokenAuthResponse }, key: 'refresh_token_auth'
       member -> { ::Elevenlabs::Types::SlackBotAuthResponse }, key: 'slack_bot_auth'
-      member -> { ::Elevenlabs::Types::URLSecretAuthResponse }, key: 'url_secret'
+      member -> { ::Elevenlabs::Types::UrlSecretAuthResponse }, key: 'url_secret'
       member -> { ::Elevenlabs::Types::WhatsAppAuthResponse }, key: 'whatsapp_auth'
 
       def self.load(str)

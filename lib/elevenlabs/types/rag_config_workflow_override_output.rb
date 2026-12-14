@@ -17,6 +17,8 @@ module Elevenlabs
       field :query_rewrite_prompt_override, -> { String }, optional: true, nullable: true
       # When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
       field :knowledge_base_tool_info, -> { ::Elevenlabs::Types::KnowledgeBaseToolInfo }, optional: true, nullable: false
+      # When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+      field :include_source_urls, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

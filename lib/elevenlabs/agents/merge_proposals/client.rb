@@ -48,7 +48,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -56,7 +56,7 @@ module Elevenlabs
         # Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyCreateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsPost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::CreateAgentMergeProposalResponseModel]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -64,7 +64,7 @@ module Elevenlabs
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyCreateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsPost.new(params.except(:agent_id))
+          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost.new(params.except(:agent_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -81,7 +81,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -112,7 +112,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -121,7 +121,7 @@ module Elevenlabs
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param merge_proposal_id [String] Unique identifier for the merge_proposal.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyUpdateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDPatch}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentMergeProposalResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -130,7 +130,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           raise ArgumentError, 'missing keyword: :merge_proposal_id' if params[:merge_proposal_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyUpdateAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDPatch.new(params.except(:agent_id, :merge_proposal_id))
+          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch.new(params.except(:agent_id, :merge_proposal_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -147,7 +147,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -156,7 +156,7 @@ module Elevenlabs
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param merge_proposal_id [String] Unique identifier for the merge_proposal.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyReviewAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDReviewsPost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentMergeProposalResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -165,7 +165,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           raise ArgumentError, 'missing keyword: :merge_proposal_id' if params[:merge_proposal_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyReviewAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDReviewsPost.new(params.except(:agent_id, :merge_proposal_id))
+          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost.new(params.except(:agent_id, :merge_proposal_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -182,7 +182,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -191,7 +191,7 @@ module Elevenlabs
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param merge_proposal_id [String] Unique identifier for the merge_proposal.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyCommentOnAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDCommentsPost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyCommentOnAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdCommentsPost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentMergeProposalResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -200,7 +200,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           raise ArgumentError, 'missing keyword: :merge_proposal_id' if params[:merge_proposal_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyCommentOnAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDCommentsPost.new(params.except(:agent_id, :merge_proposal_id))
+          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyCommentOnAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdCommentsPost.new(params.except(:agent_id, :merge_proposal_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -217,7 +217,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -226,7 +226,7 @@ module Elevenlabs
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param merge_proposal_id [String] Unique identifier for the merge_proposal.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyMergeAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDMergePost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::MergeProposals::Types::BodyMergeAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdMergePost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentMergeProposalResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -235,7 +235,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           raise ArgumentError, 'missing keyword: :merge_proposal_id' if params[:merge_proposal_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyMergeAMergeProposalV1ConvaiAgentsAgentIDMergeProposalsMergeProposalIDMergePost.new(params.except(:agent_id, :merge_proposal_id))
+          request_body = ::Elevenlabs::Agents::MergeProposals::Types::BodyMergeAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdMergePost.new(params.except(:agent_id, :merge_proposal_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -252,7 +252,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end

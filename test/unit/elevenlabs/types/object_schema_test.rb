@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ObjectSchemaTest < Minitest::Test
   def test_round_trip
-    wire = { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'object', 'properties' => { 'key' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }, 'required' => ['test-value'] }
+    wire = { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'object', 'properties' => { 'key' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }, 'required' => ['test-value'] }
 
     instance = ::Elevenlabs::Types::ObjectSchema.new(wire)
 

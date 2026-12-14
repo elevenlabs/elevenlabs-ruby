@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class WorkspaceCreateAPIKeyResponseModel < ::Elevenlabs::Internal::Types::Model
+    class WorkspaceCreateApiKeyResponseModel < ::Elevenlabs::Internal::Types::Model
       field :xi_api_key, -> { String }, optional: false, nullable: false, api_name: 'xi-api-key'
       field :key_id, -> { String }, optional: false, nullable: false
 

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplateListResponseTest < Minitest::Test
   def test_round_trip
-    wire = { 'templates' => [{ 'id' => 'test-value', 'name' => 'test-value', 'description' => 'test-value', 'versions' => [{ 'version_id' => 'test-value', 'published_at_unix' => 1, 'is_latest' => true, 'inputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }], 'outputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }] }], 'has_more_versions' => true }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'templates' => [{ 'id' => 'test-value', 'name' => 'test-value', 'description' => 'test-value', 'versions' => [{ 'version_id' => 'test-value', 'published_at_unix' => 1, 'is_latest' => true, 'inputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }], 'outputs' => [{ 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }] }], 'has_more_versions' => true }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::TemplateListResponse.new(wire)
 

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SfxModelID
+    module SfxModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       ELEVEN_TEXT_TO_SOUND_V2 = :eleven_text_to_sound_v2

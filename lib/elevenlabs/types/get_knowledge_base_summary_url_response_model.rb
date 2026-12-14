@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class GetKnowledgeBaseSummaryURLResponseModel < ::Elevenlabs::Internal::Types::Model
+    class GetKnowledgeBaseSummaryUrlResponseModel < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false
       field :metadata, -> { ::Elevenlabs::Types::KnowledgeBaseDocumentMetadataResponseModel }, optional: false, nullable: false
@@ -15,8 +15,8 @@ module Elevenlabs
       # The folder path segments leading to this entity, from root to parent folder.
       field :folder_path, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::KnowledgeBaseFolderPathSegmentSummaryResponseModel] }, optional: true, nullable: false
       # This field is deprecated, always empty, and will be removed in the future. Use the separate endpoint to get dependent agents instead.
-      field :dependent_agents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::GetKnowledgeBaseSummaryURLResponseModelDependentAgentsItem] }, optional: false, nullable: false
-      field :type, -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryURLResponseModelType }, optional: false, nullable: false
+      field :dependent_agents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::GetKnowledgeBaseSummaryUrlResponseModelDependentAgentsItem] }, optional: false, nullable: false
+      field :type, -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryUrlResponseModelType }, optional: false, nullable: false
       field :url, -> { String }, optional: false, nullable: false
       field :auto_sync_info, -> { ::Elevenlabs::Types::AutoSyncInfo }, optional: true, nullable: true
 

@@ -14,7 +14,7 @@ module Elevenlabs
       field :group_music_concurrency_limit, -> { ::Elevenlabs::Types::WorkspaceGroupResponseModelGroupMusicConcurrencyLimit }, optional: true, nullable: true
       field :character_count, -> { Integer }, optional: true, nullable: true
       field :is_scim_synced, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
-      field :scim_group, -> { ::Elevenlabs::Types::SCIMGroupResponseModel }, optional: true, nullable: true
+      field :scim_group, -> { ::Elevenlabs::Types::ScimGroupResponseModel }, optional: true, nullable: true
       field :scim_frozen, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
       def self.load(str)

@@ -5,7 +5,7 @@ module Elevenlabs
     module Analytics
       module Requests
         module Types
-          module BodyListAPIRequestsV1WorkspaceAnalyticsRequestsPostSort
+          module BodyListApiRequestsV1WorkspaceAnalyticsRequestsPostSort
             extend ::Elevenlabs::Internal::Types::Enum
 
             ASC = :asc

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConvAiStoredSecretDependenciesTest < Minitest::Test
   def test_round_trip
-    wire = { 'tools' => [{ 'id' => 'test-value', 'name' => 'test-value', 'type' => 'available', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'tools_has_more' => true, 'agents' => [{ 'referenced_resource_ids' => ['test-value'], 'id' => 'test-value', 'name' => 'test-value', 'type' => 'available', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'agents_has_more' => true, 'phone_numbers' => [{ 'phone_number_id' => 'test-value', 'phone_number' => 'test-value', 'label' => 'test-value', 'provider' => 'twilio' }], 'phone_numbers_has_more' => true, 'mcp_servers' => [{ 'id' => 'test-value', 'name' => 'test-value', 'type' => 'available', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'others' => ['conversation_initiation_webhook'] }
+    wire = { 'tools' => [{ 'id' => 'test-value', 'name' => 'test-value', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'tools_has_more' => true, 'agents' => [{ 'referenced_resource_ids' => ['test-value'], 'id' => 'test-value', 'name' => 'test-value', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'agents_has_more' => true, 'phone_numbers' => [{ 'phone_number_id' => 'test-value', 'phone_number' => 'test-value', 'label' => 'test-value', 'provider' => 'twilio' }], 'phone_numbers_has_more' => true, 'mcp_servers' => [{ 'id' => 'test-value', 'name' => 'test-value', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'others' => ['conversation_initiation_webhook'] }
 
     instance = ::Elevenlabs::Types::ConvAiStoredSecretDependencies.new(wire)
 

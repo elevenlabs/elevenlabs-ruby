@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class BodyCreateDubbingProjectV1DubbingProjectPostTest < Minitest::Test
   def test_round_trip
-    wire = { 'file' => 'test-value', 'source_url' => 'test-value', 'reference' => 'test-value', 'source_language' => 'test-value', 'model_id' => 'dubbing_v1', 'keyterms' => ['test-value'], 'webhook_ids' => ['test-value'], 'target_language' => 'test-value', 'transcript' => 'test-value' }
+    wire = { 'file' => 'test-value', 'source_url' => 'test-value', 'reference' => 'test-value', 'source_language' => 'test-value', 'model_id' => 'dubbing_v1', 'keyterms' => ['test-value'], 'webhook_ids' => ['test-value'], 'target_language' => 'test-value', 'priority' => 0, 'transcript' => 'test-value' }
 
     instance = ::Elevenlabs::Dubbing::Project::Types::BodyCreateDubbingProjectV1DubbingProjectPost.new(wire)
 

@@ -4,7 +4,7 @@ module Elevenlabs
   module Productions
     module Orders
       module Types
-        class BodyUpdateOrderV1ProductionsOrdersOrderIDPatch < ::Elevenlabs::Internal::Types::Model
+        class BodyUpdateOrderV1ProductionsOrdersOrderIdPatch < ::Elevenlabs::Internal::Types::Model
           # The ID of the order.
           field :order_id, -> { String }, optional: false, nullable: false
           field :request, -> { ::Elevenlabs::Types::UpdateOrderRequest }, optional: false, nullable: false
