@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CreateTicketRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'requester' => { 'type' => 'user_id', 'value' => 'test-value' }, 'author' => { 'type' => 'requester' }, 'subject' => 'test-value', 'description' => 'test-value', 'priority' => 'low', 'deadline_at_unix_secs' => 1, 'tag_ids' => ['test-value'], 'assignee' => { 'type' => 'ai_agent', 'id' => 'test-value' }, 'secondary_assignee' => { 'type' => 'ai_agent', 'id' => 'test-value' }, 'subscribers' => [{ 'type' => 'human_agent', 'id' => 'test-value' }] }
+    wire = { 'requester' => { 'value' => 'test-value' }, 'author' => {}, 'subject' => 'test-value', 'description' => 'test-value', 'priority' => 'low', 'deadline_at_unix_secs' => 1, 'tag_ids' => ['test-value'], 'assignee' => { 'id' => 'test-value' }, 'secondary_assignee' => { 'id' => 'test-value' }, 'subscribers' => [{ 'type' => 'human_agent', 'id' => 'test-value' }] }
 
     instance = ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequest.new(wire)
 

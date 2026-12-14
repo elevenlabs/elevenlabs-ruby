@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module McpServerConfigOutputURL
+    module McpServerConfigOutputUrl
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { String }

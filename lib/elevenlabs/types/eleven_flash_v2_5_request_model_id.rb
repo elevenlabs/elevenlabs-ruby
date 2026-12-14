@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ElevenFlashV25RequestModelID
+    module ElevenFlashV25RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       ELEVEN_FLASH_V2_5 = :eleven_flash_v2_5

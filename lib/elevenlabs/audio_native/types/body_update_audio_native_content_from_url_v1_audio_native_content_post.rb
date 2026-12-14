@@ -3,7 +3,7 @@
 module Elevenlabs
   module AudioNative
     module Types
-      class BodyUpdateAudioNativeContentFromURLV1AudioNativeContentPost < ::Elevenlabs::Internal::Types::Model
+      class BodyUpdateAudioNativeContentFromUrlV1AudioNativeContentPost < ::Elevenlabs::Internal::Types::Model
         # URL of the page to extract content from.
         field :url, -> { String }, optional: false, nullable: false
         # Author used in the player and inserted at the start of the uploaded article. If not provided, the default author set in the Player settings is used.

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CreateAgentConversationRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'agent' => { 'type' => 'persisted', 'agent_id' => 'test-value', 'branch_id' => 'test-value', 'overrides' => { 'prompt' => 'test-value', 'llm' => 'gpt-4o-mini', 'language' => 'test-value', 'tool_ids' => ['test-value'], 'native_mcp_server_ids' => ['test-value'], 'knowledge_base_ids' => ['test-value'], 'procedure_ids' => ['test-value'], 'custom_llm_extra_body' => {} } }, 'environment' => 'test-value', 'user_id' => 'test-value', 'dynamic_variables' => {} }
+    wire = { 'agent' => { 'type' => 'persisted', 'agent_id' => 'test-value', 'branch_id' => 'test-value', 'overrides' => { 'prompt' => 'test-value', 'language' => 'test-value', 'tool_ids' => ['test-value'], 'native_mcp_server_ids' => ['test-value'], 'knowledge_base_ids' => ['test-value'], 'procedure_ids' => ['test-value'], 'custom_llm_extra_body' => {} } }, 'environment' => 'test-value', 'user_id' => 'test-value', 'dynamic_variables' => {} }
 
     instance = ::Elevenlabs::Agents::Conversations::Types::CreateAgentConversationRequest.new(wire)
 

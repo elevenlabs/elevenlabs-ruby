@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class SipURIDynamicVariableTransferDestination < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::SipURIDynamicVariableTransferDestinationType }, optional: true, nullable: false
+    class SipUriDynamicVariableTransferDestination < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::SipUriDynamicVariableTransferDestinationType }, optional: true, nullable: false
       field :sip_uri, -> { String }, optional: false, nullable: false
 
       def self.load(str)

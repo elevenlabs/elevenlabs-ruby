@@ -36,7 +36,7 @@ module Elevenlabs
       field :enable_play_keypad_touch_tone_tool, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Show the business's own number, rather than the caller's, as the caller ID on transferred calls.
       field :hide_caller_number_on_transfers, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
-      # Keep recording after a call is transferred and add that audio to the call recording.
+      # Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
       field :record_after_transfers, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # When enabled, the receptionist may only look up or modify appointments and client records tied to the caller's verified phone number.
       field :enable_secure_mode, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

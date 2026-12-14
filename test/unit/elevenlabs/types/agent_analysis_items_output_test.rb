@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AgentAnalysisItemsOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'evaluation_criteria' => [{ 'source' => 'user', 'analysis_item_id' => 'test-value', 'version_id' => 'test-value', 'additional_version_ids' => ['test-value'], 'scope' => 'conversation', 'weight' => 1 }], 'data_collection' => [{ 'source' => 'user', 'analysis_item_id' => 'test-value', 'version_id' => 'test-value', 'scope' => 'conversation' }] }
+    wire = { 'evaluation_criteria' => [{ 'source' => 'user', 'analysis_item_id' => 'test-value', 'version_id' => 'test-value', 'additional_version_ids' => ['test-value'], 'weight' => 1 }], 'data_collection' => [{ 'source' => 'user', 'analysis_item_id' => 'test-value', 'version_id' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::AgentAnalysisItemsOutput.new(wire)
 

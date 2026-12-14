@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GetKnowledgeBaseSummaryURLResponseModelDependentAgentsItem
+    module GetKnowledgeBaseSummaryUrlResponseModelDependentAgentsItem
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type

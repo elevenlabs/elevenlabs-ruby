@@ -3,7 +3,7 @@
 module Elevenlabs
   module Webhooks
     module Types
-      class BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIDPatch < ::Elevenlabs::Internal::Types::Model
+      class BodyUpdateWorkspaceWebhookV1WorkspaceWebhooksWebhookIdPatch < ::Elevenlabs::Internal::Types::Model
         # The unique ID for the webhook
         field :webhook_id, -> { String }, optional: false, nullable: false
         # Whether to disable or enable the webhook

@@ -3,7 +3,7 @@
 module Elevenlabs
   module V1TranslationRealtime
     module Types
-      module TranslationRealtimeTtsModelID
+      module TranslationRealtimeTtsModelId
         extend ::Elevenlabs::Internal::Types::Enum
 
         ELEVEN_FLASH_V2_5 = :eleven_flash_v2_5

@@ -15,7 +15,7 @@ module Elevenlabs
           field :tags, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
           # Finetune visibility. Only 'private' and 'workspace' can be set.
           field :visibility, -> { ::Elevenlabs::Music::Finetunes::Types::BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility }, optional: true, nullable: true
-          field :model_id, -> { ::Elevenlabs::Types::MusicModelID }, optional: true, nullable: false
+          field :model_id, -> { ::Elevenlabs::Types::MusicModelId }, optional: true, nullable: false
 
           def validate!
             ::Elevenlabs::Validator.validate_string!(name, 'name', min_length: 5, max_length: 200)

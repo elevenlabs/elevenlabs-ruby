@@ -15,7 +15,7 @@ module Elevenlabs
       # Pronunciation dictionaries to apply to the text, in order of precedence. Up to 3.
       field :pronunciation_dictionary_locators, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ElevenFlashV25RequestPronunciationDictionaryLocatorsItem] }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::ElevenV3RequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::ElevenV3RequestModelId }, optional: false, nullable: false
       # ISO 639-1 language code to enforce on the output. Omit to detect the language from the text.
       field :language_code, -> { String }, optional: true, nullable: true
       # Overrides for the voice's saved settings, applied to this generation only.

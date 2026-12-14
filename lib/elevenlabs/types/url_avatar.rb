@@ -2,9 +2,9 @@
 
 module Elevenlabs
   module Types
-    class URLAvatar < ::Elevenlabs::Internal::Types::Model
+    class UrlAvatar < ::Elevenlabs::Internal::Types::Model
       # The type of the avatar
-      field :type, -> { ::Elevenlabs::Types::URLAvatarType }, optional: true, nullable: false
+      field :type, -> { ::Elevenlabs::Types::UrlAvatarType }, optional: true, nullable: false
       # The custom URL of the avatar
       field :custom_url, -> { String }, optional: true, nullable: false
 

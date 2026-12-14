@@ -7,9 +7,9 @@ module Elevenlabs
 
       discriminant :format
       member -> { ::Elevenlabs::Types::DocxExportOptions }, key: 'docx'
-      member -> { ::Elevenlabs::Types::HTMLExportOptions }, key: 'html'
+      member -> { ::Elevenlabs::Types::HtmlExportOptions }, key: 'html'
       member -> { ::Elevenlabs::Types::PdfExportOptions }, key: 'pdf'
-      member -> { ::Elevenlabs::Types::SegmentedJSONExportOptions }, key: 'segmented_json'
+      member -> { ::Elevenlabs::Types::SegmentedJsonExportOptions }, key: 'segmented_json'
       member -> { ::Elevenlabs::Types::SrtExportOptions }, key: 'srt'
       member -> { ::Elevenlabs::Types::TxtExportOptions }, key: 'txt'
 

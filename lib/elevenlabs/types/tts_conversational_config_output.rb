@@ -22,6 +22,8 @@ module Elevenlabs
       field :similarity_boost, -> { Float }, optional: true, nullable: false
       # The clone strength for generated speech
       field :clone_strength, -> { Float }, optional: true, nullable: false
+      # The gain in dB for generated speech
+      field :gain_db, -> { Float }, optional: true, nullable: false
       # Method for converting numbers to words before sending to TTS
       field :text_normalisation_type, -> { ::Elevenlabs::Types::TextNormalisationType }, optional: true, nullable: false
       # The pronunciation dictionary locators
@@ -37,6 +39,7 @@ module Elevenlabs
         Validator.validate_number!(speed, 'speed', min: 0.7, max: 1.2)
         Validator.validate_number!(similarity_boost, 'similarity_boost', min: 0, max: 1)
         Validator.validate_number!(clone_strength, 'clone_strength', min: 0, max: 1)
+        Validator.validate_number!(gain_db, 'gain_db', min: -12, max: 12)
       end
 
       def self.load(str)

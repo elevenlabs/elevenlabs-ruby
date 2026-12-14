@@ -14,7 +14,7 @@ module Elevenlabs
           # Registers a media file with an order, either by uploading it directly or by providing a URL to fetch it from. Exactly one of `media` or `media_url` must be provided. The registered media can then be referenced when adding order items.
           #
           # @param order_id [String] The ID of the order to which this media will be attached.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Productions::Orders::Media::Types::BodyRegisterMediaV1ProductionsOrdersOrderIDMediaPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Productions::Orders::Media::Types::BodyRegisterMediaV1ProductionsOrdersOrderIdMediaPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::RegisterMediaResponse]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -43,7 +43,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -74,7 +74,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

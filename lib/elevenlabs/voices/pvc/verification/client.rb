@@ -14,7 +14,7 @@ module Elevenlabs
           # Request manual verification for a PVC voice.
           #
           # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Types::BodyRequestManualVerificationV1VoicesPvcVoiceIDVerificationPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Types::BodyRequestManualVerificationV1VoicesPvcVoiceIdVerificationPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::RequestPvcManualVerificationResponseModel]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -40,7 +40,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

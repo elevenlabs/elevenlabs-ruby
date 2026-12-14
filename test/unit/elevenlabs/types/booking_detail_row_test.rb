@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class BookingDetailRowTest < Minitest::Test
   def test_round_trip
-    wire = { 'label' => [{ 'type' => 'text', 'value' => 'test-value' }], 'value' => [{ 'type' => 'text', 'value' => 'test-value' }] }
+    wire = { 'label' => [{ 'value' => 'test-value' }], 'value' => [{ 'value' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::BookingDetailRow.new(wire)
 

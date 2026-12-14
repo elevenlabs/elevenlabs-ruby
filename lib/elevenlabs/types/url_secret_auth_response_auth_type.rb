@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module URLSecretAuthResponseAuthType
+    module UrlSecretAuthResponseAuthType
       extend ::Elevenlabs::Internal::Types::Enum
 
       URL_SECRET = :url_secret

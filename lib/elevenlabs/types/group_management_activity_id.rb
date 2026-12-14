@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GroupManagementActivityID
+    module GroupManagementActivityId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

@@ -7,7 +7,7 @@ module Elevenlabs
         extend ::Elevenlabs::Internal::Types::Union
 
         member -> { ::Elevenlabs::Internal::Types::Boolean }
-        member -> { ::Elevenlabs::Types::MusicModelID }
+        member -> { ::Elevenlabs::Types::MusicModelId }
 
         def self.load(str)
           coerce(::JSON.parse(str, symbolize_names: true))

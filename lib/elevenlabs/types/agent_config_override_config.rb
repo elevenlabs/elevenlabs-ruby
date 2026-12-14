@@ -9,7 +9,7 @@ module Elevenlabs
       field :language, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Whether to allow overriding the max_conversation_duration_message field.
       field :max_conversation_duration_message, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
-      field :prompt, -> { ::Elevenlabs::Types::PromptAgentAPIModelOverrideConfig }, optional: true, nullable: false
+      field :prompt, -> { ::Elevenlabs::Types::PromptAgentApiModelOverrideConfig }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

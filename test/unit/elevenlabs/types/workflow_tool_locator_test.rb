@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowToolLocatorTest < Minitest::Test
   def test_round_trip
-    wire = { 'tool_id' => 'test-value', 'schema_overrides' => { 'key' => { 'source' => 'constant', 'constant_value' => 'test-value' } } }
+    wire = { 'tool_id' => 'test-value', 'schema_overrides' => { 'key' => { 'constant_value' => 'test-value' } } }
 
     instance = ::Elevenlabs::Types::WorkflowToolLocator.new(wire)
 

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module WebhookToolAPISchemaConfigOutputRequestHeadersValue
+    module WebhookToolApiSchemaConfigOutputRequestHeadersValue
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { String }

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module UserTypeID
+    module UserTypeId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

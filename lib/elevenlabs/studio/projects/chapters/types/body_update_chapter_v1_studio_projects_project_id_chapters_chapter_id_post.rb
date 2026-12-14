@@ -5,7 +5,7 @@ module Elevenlabs
     module Projects
       module Chapters
         module Types
-          class BodyUpdateChapterV1StudioProjectsProjectIDChaptersChapterIDPost < ::Elevenlabs::Internal::Types::Model
+          class BodyUpdateChapterV1StudioProjectsProjectIdChaptersChapterIdPost < ::Elevenlabs::Internal::Types::Model
             # The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
             field :project_id, -> { String }, optional: false, nullable: false
             # The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.

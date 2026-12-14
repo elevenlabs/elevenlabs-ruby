@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodyMoveSegmentsBetweenSpeakersV1DubbingResourceDubbingIDMigrateSegmentsPost < ::Elevenlabs::Internal::Types::Model
+    class BodyMoveSegmentsBetweenSpeakersV1DubbingResourceDubbingIdMigrateSegmentsPost < ::Elevenlabs::Internal::Types::Model
       field :segment_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
       field :speaker_id, -> { String }, optional: false, nullable: false
 

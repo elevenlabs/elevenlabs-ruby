@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SeverityID
+    module SeverityId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

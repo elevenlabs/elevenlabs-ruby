@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WhatsAppChannelConfigTest < Minitest::Test
   def test_round_trip
-    wire = { 'channel' => 'whatsapp', 'whatsapp_phone_number_id' => 'test-value', 'mode_config' => { 'mode' => 'voice', 'whatsapp_call_permission_request_template_name' => 'test-value', 'whatsapp_call_permission_request_template_language_code' => 'test-value' } }
+    wire = { 'channel' => 'whatsapp', 'whatsapp_phone_number_id' => 'test-value', 'mode_config' => { 'whatsapp_call_permission_request_template_name' => 'test-value', 'whatsapp_call_permission_request_template_language_code' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::WhatsAppChannelConfig.new(wire)
 

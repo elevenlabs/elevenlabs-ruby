@@ -528,6 +528,12 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `seed`
 - `remove_background_noise`
 - `file_format`
+- `voice_changer_mode`
+- `pitch_shift_semitones`
+- `accent_strength`
+- `melody_strength`
+- `cadence_strength`
+- `target_accent`
 
 ### `elevenlabs.speech_to_speech.stream`
 
@@ -549,6 +555,12 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `seed`
 - `remove_background_noise`
 - `file_format`
+- `voice_changer_mode`
+- `pitch_shift_semitones`
+- `accent_strength`
+- `melody_strength`
+- `cadence_strength`
+- `target_accent`
 
 ## TextToVoice
 
@@ -1441,6 +1453,7 @@ Create Dubbing Project
 - `keyterms`
 - `webhook_ids`
 - `target_language`
+- `priority`
 - `transcript`
 
 ### `elevenlabs.dubbing.project.get`
@@ -5924,6 +5937,7 @@ Update Ticket
 **Parameters:**
 
 - `ticket_id` (required)
+- `archived`
 - `subject`
 - `status`
 - `priority`
@@ -5932,16 +5946,6 @@ Update Ticket
 - `assignee`
 - `secondary_assignee`
 - `subscribers`
-
-### `elevenlabs.customer_support.tickets.delete`
-
-`DELETE /v1/support/tickets/{ticket_id}`
-
-Delete Ticket
-
-**Parameters:**
-
-- `ticket_id` (required)
 
 ## Agents Realtime
 
@@ -6074,6 +6078,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `seed`
 - `force_instrumental`
 - `finetune_id`
+- `finetune_strength`
 - `respect_sections_durations`
 - `store_for_inpainting`
 - `sign_with_c2pa`
@@ -6097,6 +6102,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `seed`
 - `force_instrumental`
 - `finetune_id`
+- `finetune_strength`
 - `respect_sections_durations`
 - `store_for_inpainting`
 - `with_timestamps`
@@ -6120,6 +6126,7 @@ Stream Composed Music With A Detailed Response
 - `seed`
 - `force_instrumental`
 - `finetune_id`
+- `finetune_strength`
 - `store_for_inpainting`
 - `with_timestamps`
 - `with_waveform_visual`
@@ -6143,6 +6150,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `seed`
 - `force_instrumental`
 - `finetune_id`
+- `finetune_strength`
 - `store_for_inpainting`
 
 ### `elevenlabs.music.upload`
@@ -6474,6 +6482,8 @@ Start Speaker Separation
 
 Get Pvc Voice Captcha
 
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
 **Parameters:**
 
 - `voice_id` (required)
@@ -6776,6 +6786,31 @@ Get Workspace Cost Usage
 - `interval_seconds` (required)
 - `group_by`
 - `filters`
+
+### `elevenlabs.workspace.usage.list`
+
+`GET /v1/reception/reseller/workspaces/usage`
+
+List Reseller Workspaces Usage
+
+**Parameters:**
+
+- `start_unix` (required)
+- `end_unix` (required)
+- `cursor`
+- `page_size`
+
+### `elevenlabs.workspace.usage.get`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/usage`
+
+Get Reseller Workspace Usage
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `start_unix` (required)
+- `end_unix` (required)
 
 ## Workspace Analytics Requests
 
@@ -7470,6 +7505,33 @@ Add Url Source
 - `url` (required)
 - `crawl_entire_site`
 
+## Reception Workspaces BillingPeriods
+
+### `elevenlabs.reception.workspaces.billing_periods.list`
+
+`GET /v1/reception/reseller/workspaces/billing-periods`
+
+List Reseller Workspaces Billing Periods
+
+**Parameters:**
+
+- `periods`
+- `ended_after_unix`
+- `cursor`
+- `page_size`
+
+### `elevenlabs.reception.workspaces.billing_periods.get`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods`
+
+Get Reseller Workspace Billing Periods
+
+**Parameters:**
+
+- `workspace_id` (required)
+- `periods`
+- `ended_after_unix`
+
 ## Reception Workspaces
 
 ### `elevenlabs.reception.workspaces.list`
@@ -7497,6 +7559,7 @@ Create Reseller Workspace
 - `vertical`
 - `business_country`
 - `language`
+- `template_id`
 - `charge_customer`
 - `subscription`
 - `phone_number`
@@ -7515,6 +7578,16 @@ Update Reseller Workspace
 
 - `workspace_id` (required)
 - `metadata`
+
+### `elevenlabs.reception.workspaces.delete`
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}`
+
+Soft Delete Reseller Workspace
+
+**Parameters:**
+
+- `workspace_id` (required)
 
 ### `elevenlabs.reception.workspaces.complete_onboarding`
 

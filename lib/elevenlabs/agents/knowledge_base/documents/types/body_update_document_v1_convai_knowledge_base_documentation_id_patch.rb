@@ -5,7 +5,7 @@ module Elevenlabs
     module KnowledgeBase
       module Documents
         module Types
-          class BodyUpdateDocumentV1ConvaiKnowledgeBaseDocumentationIDPatch < ::Elevenlabs::Internal::Types::Model
+          class BodyUpdateDocumentV1ConvaiKnowledgeBaseDocumentationIdPatch < ::Elevenlabs::Internal::Types::Model
             # The id of a document from the knowledge base. This is returned on document addition.
             field :documentation_id, -> { String }, optional: false, nullable: false
             # A custom, human-readable name for the document.

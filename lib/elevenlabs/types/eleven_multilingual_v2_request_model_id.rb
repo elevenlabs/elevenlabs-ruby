@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ElevenMultilingualV2RequestModelID
+    module ElevenMultilingualV2RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       ELEVEN_MULTILINGUAL_V2 = :eleven_multilingual_v2

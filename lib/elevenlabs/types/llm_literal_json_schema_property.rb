@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class LlmLiteralJSONSchemaProperty < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::LlmLiteralJSONSchemaPropertyType }, optional: false, nullable: false
+    class LlmLiteralJsonSchemaProperty < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::LlmLiteralJsonSchemaPropertyType }, optional: false, nullable: false
       field :description, -> { String }, optional: false, nullable: false
       # List of allowed string values for string type parameters
       field :enum, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true

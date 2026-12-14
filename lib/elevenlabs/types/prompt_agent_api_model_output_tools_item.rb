@@ -2,11 +2,11 @@
 
 module Elevenlabs
   module Types
-    module PromptAgentAPIModelOutputToolsItem
+    module PromptAgentApiModelOutputToolsItem
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type
-      member -> { ::Elevenlabs::Types::APIIntegrationWebhookToolConfigOutput }, key: 'api_integration_webhook'
+      member -> { ::Elevenlabs::Types::ApiIntegrationWebhookToolConfigOutput }, key: 'api_integration_webhook'
       member -> { ::Elevenlabs::Types::ClientToolConfigOutput }, key: 'client'
       member -> { ::Elevenlabs::Types::McpToolConfigOutput }, key: 'mcp'
       member -> { ::Elevenlabs::Types::SmbToolConfig }, key: 'smb'

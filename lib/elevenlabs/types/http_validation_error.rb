@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class HTTPValidationError < ::Elevenlabs::Internal::Types::Model
+    class HttpValidationError < ::Elevenlabs::Internal::Types::Model
       field :detail, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ValidationError] }, optional: true, nullable: false
 
       def self.load(str)

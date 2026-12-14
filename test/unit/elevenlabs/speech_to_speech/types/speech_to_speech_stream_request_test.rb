@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class SpeechToSpeechStreamRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'audio' => 'test-value', 'model_id' => 'test-value', 'voice_settings' => 'test-value', 'seed' => 1, 'remove_background_noise' => true, 'file_format' => 'pcm_s16le_16' }
+    wire = { 'audio' => 'test-value', 'model_id' => 'test-value', 'voice_settings' => 'test-value', 'seed' => 1, 'remove_background_noise' => true, 'file_format' => 'pcm_s16le_16', 'voice_changer_mode' => 'speech', 'pitch_shift_semitones' => -24, 'accent_strength' => 0, 'melody_strength' => 0, 'cadence_strength' => 0, 'target_accent' => 'american' }
 
     instance = ::Elevenlabs::SpeechToSpeech::Types::SpeechToSpeechStreamRequest.new(wire)
 

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SegmentedJSONExportOptionsFormat
+    module SegmentedJsonExportOptionsFormat
       extend ::Elevenlabs::Internal::Types::Enum
 
       SEGMENTED_JSON = :segmented_json

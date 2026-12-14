@@ -13,7 +13,7 @@ module Elevenlabs
       # OCSF User type IDs.
       #
       # Spec: https://schema.ocsf.io/1.6.0/objects/user
-      field :type_id, -> { ::Elevenlabs::Types::UserTypeID }, optional: true, nullable: false
+      field :type_id, -> { ::Elevenlabs::Types::UserTypeId }, optional: true, nullable: false
       # Account type description
       field :type, -> { String }, optional: true, nullable: true
       # User email address

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GptImage25SunburstRequestModelID
+    module GptImage25SunburstRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       GPT_IMAGE_2_5_SUNBURST = :'gpt-image-2.5-sunburst'

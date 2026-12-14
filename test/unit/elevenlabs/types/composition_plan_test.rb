@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class CompositionPlanTest < Minitest::Test
   def test_round_trip
-    wire = { 'chunks' => [{ 'text' => 'test-value', 'duration_ms' => 3000, 'positive_styles' => ['test-value'], 'negative_styles' => ['test-value'], 'context_adherence' => 'low', 'conditioning_ref' => { 'song_id' => 'test-value', 'range' => { 'start_ms' => 1, 'end_ms' => 1 } }, 'condition_strength' => 'low' }] }
+    wire = { 'chunks' => [{ 'text' => 'test-value', 'duration_ms' => 3000, 'positive_styles' => ['test-value'], 'negative_styles' => ['test-value'] }] }
 
     instance = ::Elevenlabs::Types::CompositionPlan.new(wire)
 

@@ -42,7 +42,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -72,7 +72,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -101,7 +101,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -134,7 +134,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -160,7 +160,7 @@ module Elevenlabs
         return if code.between?(200, 299)
 
         error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-        error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+        error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
         raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
       end
 
@@ -192,13 +192,14 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
 
       # Opens a WebSocket connection to the `speech_engine` channel.
       #
+      # @param eleven_labs_speech_engine_signature [String, nil]
       # @param eleven_labs_speech_engine_authorization [String, nil]
       # @param reconnect [Hash, true, nil] Reopens the connection after the server closes or drops it:
       #   `:max_retries` (default 5) and `:backoff`, the first delay in seconds (default 1.0, doubling
@@ -208,7 +209,7 @@ module Elevenlabs
       #   `:additional_headers` and `:additional_query_parameters` are added to the handshake.
       # @yieldparam socket [SpeechEngineSocket] The connected socket; it is closed when the block returns.
       # @return [SpeechEngineSocket, Object] The connected socket, or the block's value when a block is given.
-      def upstream(eleven_labs_speech_engine_authorization: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
+      def upstream(eleven_labs_speech_engine_signature: nil, eleven_labs_speech_engine_authorization: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
         SpeechEngineSocket.connect(
           url: ::Elevenlabs::Internal::WebSocket::Handshake.url(
             base_url: request_options[:base_url] || @client.websocket_base_url || @client.base_url || '',
@@ -216,7 +217,7 @@ module Elevenlabs
             client_query: @client.websocket_query,
             request_options: request_options,
           ),
-          headers: -> { ::Elevenlabs::Internal::WebSocket::Handshake.headers({ 'X-ElevenLabs-Speech-Engine-Authorization' => eleven_labs_speech_engine_authorization }, client_headers: @client.websocket_headers, credentials: -> { @client.websocket_credentials }, request_options: request_options) },
+          headers: -> { ::Elevenlabs::Internal::WebSocket::Handshake.headers({ 'X-ElevenLabs-Speech-Engine-Signature' => eleven_labs_speech_engine_signature, 'X-ElevenLabs-Speech-Engine-Authorization' => eleven_labs_speech_engine_authorization }, client_headers: @client.websocket_headers, credentials: -> { @client.websocket_credentials }, request_options: request_options) },
           reconnect: reconnect,
           connect_timeout: connect_timeout,
           &block

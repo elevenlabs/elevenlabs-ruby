@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplatePortTest < Minitest::Test
   def test_round_trip
-    wire = { 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }
+    wire = { 'id' => 'test-value', 'content_schema' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }
 
     instance = ::Elevenlabs::Types::TemplatePort.new(wire)
 

@@ -12,6 +12,8 @@ module Elevenlabs
           field :business_country, -> { String }, optional: true, nullable: true
           # The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
           field :language, -> { String }, optional: true, nullable: true
+          # The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+          field :template_id, -> { String }, optional: true, nullable: true
           # Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
           field :charge_customer, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
           # Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
@@ -29,6 +31,7 @@ module Elevenlabs
 
           def validate!
             ::Elevenlabs::Validator.validate_string!(business_name, 'business_name', min_length: 1, max_length: 100)
+            ::Elevenlabs::Validator.validate_string!(template_id, 'template_id', max_length: 100)
             ::Elevenlabs::Validator.validate_array!(members, 'members', max_items: 100)
             ::Elevenlabs::Validator.validate_string!(idempotency_key, 'idempotency_key', max_length: 255)
           end

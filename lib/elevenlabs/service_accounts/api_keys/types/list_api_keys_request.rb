@@ -4,7 +4,7 @@ module Elevenlabs
   module ServiceAccounts
     module APIKeys
       module Types
-        class ListAPIKeysRequest < ::Elevenlabs::Internal::Types::Model
+        class ListApiKeysRequest < ::Elevenlabs::Internal::Types::Model
           field :service_account_user_id, -> { String }, optional: false, nullable: false
         end
       end

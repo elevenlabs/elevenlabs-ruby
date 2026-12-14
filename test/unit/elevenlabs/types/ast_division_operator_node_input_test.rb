@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AstDivisionOperatorNodeInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'div_operator', 'left' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'right' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'type' => 'div_operator', 'left' => { 'value' => 'test-value' }, 'right' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::AstDivisionOperatorNodeInput.new(wire)
 

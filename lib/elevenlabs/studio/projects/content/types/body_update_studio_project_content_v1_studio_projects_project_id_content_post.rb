@@ -5,7 +5,7 @@ module Elevenlabs
     module Projects
       module Content
         module Types
-          class BodyUpdateStudioProjectContentV1StudioProjectsProjectIDContentPost < ::Elevenlabs::Internal::Types::Model
+          class BodyUpdateStudioProjectContentV1StudioProjectsProjectIdContentPost < ::Elevenlabs::Internal::Types::Model
             # The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
             field :project_id, -> { String }, optional: false, nullable: false
             # An optional URL from which we will extract content to initialize the Studio project. If this is set, 'from_url' and 'from_content' must be null. If neither 'from_url', 'from_document', 'from_content' are provided we will initialize the Studio project as blank.

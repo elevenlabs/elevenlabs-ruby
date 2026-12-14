@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module UnitTestWorkflowNodeTransitionEvaluationNodeIDType
+    module UnitTestWorkflowNodeTransitionEvaluationNodeIdType
       extend ::Elevenlabs::Internal::Types::Enum
 
       NODE_ID = :node_id

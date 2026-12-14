@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AstConditionalOperatorNodeInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'conditional_operator', 'condition' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'trueExpression' => { 'type' => 'string_literal', 'value' => 'test-value' }, 'falseExpression' => { 'type' => 'string_literal', 'value' => 'test-value' } }
+    wire = { 'type' => 'conditional_operator', 'condition' => { 'value' => 'test-value' }, 'trueExpression' => { 'value' => 'test-value' }, 'falseExpression' => { 'value' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::AstConditionalOperatorNodeInput.new(wire)
 

@@ -10,7 +10,7 @@ module Elevenlabs
       # Whether to verify that the tool was NOT called.
       field :verify_absence, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Configuration for testing workflow node transitions. When set, the test will verify the agent transitions to the specified workflow node.
-      field :workflow_node_transition, -> { ::Elevenlabs::Types::UnitTestWorkflowNodeTransitionEvaluationNodeID }, optional: true, nullable: false
+      field :workflow_node_transition, -> { ::Elevenlabs::Types::UnitTestWorkflowNodeTransitionEvaluationNodeId }, optional: true, nullable: false
       # Evaluate guardrails triggered by the generated agent turn.
       field :guardrail_trigger, -> { ::Elevenlabs::Types::UnitTestGuardrailTriggerEvaluationModel }, optional: true, nullable: false
 

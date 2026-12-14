@@ -3,7 +3,7 @@
 module Elevenlabs
   module TextToVoice
     module Types
-      module VoiceDesignRequestModelModelID
+      module VoiceDesignRequestModelModelId
         extend ::Elevenlabs::Internal::Types::Enum
 
         ELEVEN_MULTILINGUAL_TTV_V2 = :eleven_multilingual_ttv_v2

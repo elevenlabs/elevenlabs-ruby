@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class PaginatedResultTicketSLAPolicyResponse < ::Elevenlabs::Internal::Types::Model
-      field :results, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSLAPolicyResponse] }, optional: false, nullable: false
+    class PaginatedResultTicketSlaPolicyResponse < ::Elevenlabs::Internal::Types::Model
+      field :results, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSlaPolicyResponse] }, optional: false, nullable: false
       field :next_cursor, -> { String }, optional: false, nullable: true
       field :has_more, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 

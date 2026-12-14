@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class RealtimeConversationGroupsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'conversation_groups' => [{ 'id' => 'test-value', 'title' => 'test-value', 'description' => 'test-value', 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin', 'anonymous_access_level_override' => 'admin', 'access_source' => 'creator' }, 'sharing' => { 'people_count' => 1, 'shared_with_everyone' => true, 'everyone_role' => 'admin' }, 'created_at_unix_secs' => 1 }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'conversation_groups' => [{ 'id' => 'test-value', 'title' => 'test-value', 'description' => 'test-value', 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin' }, 'sharing' => { 'people_count' => 1, 'shared_with_everyone' => true }, 'created_at_unix_secs' => 1 }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::RealtimeConversationGroupsResponseModel.new(wire)
 

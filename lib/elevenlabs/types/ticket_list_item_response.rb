@@ -12,7 +12,7 @@ module Elevenlabs
       field :secondary_assignee, -> { ::Elevenlabs::Types::TicketListItemResponseSecondaryAssignee }, optional: false, nullable: true
       field :subscribers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSubscriberResponse] }, optional: false, nullable: false
       field :tag_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
-      field :sla, -> { ::Elevenlabs::Types::TicketSLASummaryResponse }, optional: false, nullable: true
+      field :sla, -> { ::Elevenlabs::Types::TicketSlaSummaryResponse }, optional: false, nullable: true
       field :deadline_at_unix_secs, -> { Integer }, optional: false, nullable: true
       field :created_at_unix_secs, -> { Integer }, optional: false, nullable: false
       field :updated_at_unix_secs, -> { Integer }, optional: false, nullable: false

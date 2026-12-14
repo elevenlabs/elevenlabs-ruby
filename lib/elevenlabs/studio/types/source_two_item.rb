@@ -8,7 +8,7 @@ module Elevenlabs
 
         discriminant :type
         member -> { ::Elevenlabs::Types::PodcastTextSource }, key: 'text'
-        member -> { ::Elevenlabs::Types::PodcastURLSource }, key: 'url'
+        member -> { ::Elevenlabs::Types::PodcastUrlSource }, key: 'url'
 
         def self.load(str)
           coerce(::JSON.parse(str, symbolize_names: true))

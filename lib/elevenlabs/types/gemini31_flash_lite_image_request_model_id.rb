@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module Gemini31FlashLiteImageRequestModelID
+    module Gemini31FlashLiteImageRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       GEMINI_3_1_FLASH_LITE_IMAGE = :'gemini-3.1-flash-lite-image'

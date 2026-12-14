@@ -11,7 +11,7 @@ module Elevenlabs
         # The audio file to separate into stems.
         field :file, -> { String }, optional: false, nullable: false
         # The id of the stem variation to use.
-        field :stem_variation_id, -> { ::Elevenlabs::Music::Types::BodyStemSeparationV1MusicStemSeparationPostStemVariationID }, optional: true, nullable: false
+        field :stem_variation_id, -> { ::Elevenlabs::Music::Types::BodyStemSeparationV1MusicStemSeparationPostStemVariationId }, optional: true, nullable: false
         # Whether to sign the generated song with C2PA. Applicable only for mp3 files.
         field :sign_with_c2pa, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 

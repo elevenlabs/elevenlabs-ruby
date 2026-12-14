@@ -5,7 +5,7 @@ module Elevenlabs
     module Widget
       module Avatar
         module Types
-          class BodyPostAgentAvatarV1ConvaiAgentsAgentIDAvatarPost < ::Elevenlabs::Internal::Types::Model
+          class BodyPostAgentAvatarV1ConvaiAgentsAgentIdAvatarPost < ::Elevenlabs::Internal::Types::Model
             # The id of an agent. This is returned on agent creation.
             field :agent_id, -> { String }, optional: false, nullable: false
             # An image file to be used as the agent's avatar.

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GptImage26FlareRequestModelID
+    module GptImage26FlareRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       GPT_IMAGE_2_6_FLARE = :'gpt-image-2.6-flare'

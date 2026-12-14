@@ -3,7 +3,7 @@
 module Elevenlabs
   module Music
     module Types
-      module BodyStemSeparationV1MusicStemSeparationPostStemVariationID
+      module BodyStemSeparationV1MusicStemSeparationPostStemVariationId
         extend ::Elevenlabs::Internal::Types::Enum
 
         TWO_STEMS_V1 = :two_stems_v1

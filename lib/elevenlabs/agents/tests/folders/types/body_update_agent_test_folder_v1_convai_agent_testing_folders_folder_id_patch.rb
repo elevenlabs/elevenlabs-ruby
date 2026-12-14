@@ -5,7 +5,7 @@ module Elevenlabs
     module Tests
       module Folders
         module Types
-          class BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIDPatch < ::Elevenlabs::Internal::Types::Model
+          class BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch < ::Elevenlabs::Internal::Types::Model
             # The folder ID.
             field :folder_id, -> { String }, optional: false, nullable: false
             # The new name for the folder

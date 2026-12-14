@@ -4,10 +4,10 @@ module Elevenlabs
   module Dubbing
     module Project
       module Types
-        module BodyCreateDubbingProjectV1DubbingProjectPostModelID
+        module BodyCreateDubbingProjectV1DubbingProjectPostModelId
           extend ::Elevenlabs::Internal::Types::Union
 
-          member -> { ::Elevenlabs::Dubbing::Project::Types::ModelIDZero }
+          member -> { ::Elevenlabs::Dubbing::Project::Types::ModelIdZero }
           member -> { String }
 
           def self.load(str)

@@ -4,10 +4,10 @@ module Elevenlabs
   module CustomerSupport
     module SLAPolicies
       module Types
-        class CreateTicketSLAPolicyRequest < ::Elevenlabs::Internal::Types::Model
+        class CreateTicketSlaPolicyRequest < ::Elevenlabs::Internal::Types::Model
           field :name, -> { String }, optional: false, nullable: false
           field :description, -> { String }, optional: true, nullable: true
-          field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSLAPolicyTargetInput] }, optional: false, nullable: false
+          field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSlaPolicyTargetInput] }, optional: false, nullable: false
 
           def validate!
             ::Elevenlabs::Validator.validate_string!(name, 'name', min_length: 1, max_length: 120)

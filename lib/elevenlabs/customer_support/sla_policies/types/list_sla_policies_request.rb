@@ -4,7 +4,7 @@ module Elevenlabs
   module CustomerSupport
     module SLAPolicies
       module Types
-        class ListSLAPoliciesRequest < ::Elevenlabs::Internal::Types::Model
+        class ListSlaPoliciesRequest < ::Elevenlabs::Internal::Types::Model
           # Whether to include archived SLA policies.
           field :include_archived, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
 

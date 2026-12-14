@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class GetSecretDependenciesResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'dependencies' => [{ 'id' => 'test-value', 'name' => 'test-value', 'type' => 'available', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'next_cursor' => 'test-value' }
+    wire = { 'dependencies' => [{ 'id' => 'test-value', 'name' => 'test-value', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'next_cursor' => 'test-value' }
 
     instance = ::Elevenlabs::Types::GetSecretDependenciesResponseModel.new(wire)
 

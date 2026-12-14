@@ -9,7 +9,7 @@ module Elevenlabs
             extend ::Elevenlabs::Internal::Types::Union
 
             discriminant :type
-            member -> { ::Elevenlabs::Types::GetKnowledgeBaseURLResponseModel }, key: 'url'
+            member -> { ::Elevenlabs::Types::GetKnowledgeBaseUrlResponseModel }, key: 'url'
             member -> { ::Elevenlabs::Types::GetKnowledgeBaseFileResponseModel }, key: 'file'
             member -> { ::Elevenlabs::Types::GetKnowledgeBaseTextResponseModel }, key: 'text'
             member -> { ::Elevenlabs::Types::GetKnowledgeBaseFolderResponseModel }, key: 'folder'

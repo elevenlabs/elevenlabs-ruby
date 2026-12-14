@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class WorkspaceAPIKeyResponseModel < ::Elevenlabs::Internal::Types::Model
+    class WorkspaceApiKeyResponseModel < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
       field :hint, -> { String }, optional: false, nullable: false
       field :key_id, -> { String }, optional: false, nullable: false

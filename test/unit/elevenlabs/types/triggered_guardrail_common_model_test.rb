@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TriggeredGuardrailCommonModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'guardrail_type' => 'custom', 'guardrail_name' => 'test-value', 'execution_mode' => 'streaming', 'guardrail_details' => { 'type' => 'llm', 'rationale' => 'test-value' } }
+    wire = { 'guardrail_type' => 'custom', 'guardrail_name' => 'test-value', 'execution_mode' => 'streaming', 'guardrail_details' => { 'rationale' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::TriggeredGuardrailCommonModel.new(wire)
 

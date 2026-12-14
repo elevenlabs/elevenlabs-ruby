@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AddChapterResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'chapter' => { 'chapter_id' => 'test-value', 'name' => 'test-value', 'last_conversion_date_unix' => 1, 'conversion_progress' => 1, 'can_be_downloaded' => true, 'state' => 'default', 'has_video' => true, 'has_visual_content' => true, 'voice_ids' => ['test-value'], 'statistics' => { 'characters_unconverted' => 1, 'characters_converted' => 1, 'paragraphs_converted' => 1, 'paragraphs_unconverted' => 1, 'credits_needed_to_convert' => 1, 'voice_statistics' => [{ 'project_voice_ref_id' => 'test-value', 'characters_unconverted' => 1, 'characters_converted' => 1, 'credits_needed_to_convert' => 1, 'voice_id' => 'test-value' }] }, 'last_conversion_error' => 'test-value', 'content' => { 'blocks' => [{ 'block_id' => 'test-value', 'nodes' => [{ 'type' => 'tts_node', 'project_voice_ref_id' => 'test-value', 'text' => 'test-value', 'voice_id' => 'test-value' }] }] } } }
+    wire = { 'chapter' => { 'chapter_id' => 'test-value', 'name' => 'test-value', 'last_conversion_date_unix' => 1, 'conversion_progress' => 1, 'can_be_downloaded' => true, 'state' => 'default', 'has_video' => true, 'has_visual_content' => true, 'voice_ids' => ['test-value'], 'statistics' => { 'characters_unconverted' => 1, 'characters_converted' => 1, 'paragraphs_converted' => 1, 'paragraphs_unconverted' => 1, 'credits_needed_to_convert' => 1 }, 'last_conversion_error' => 'test-value', 'content' => { 'blocks' => [{ 'block_id' => 'test-value', 'nodes' => [{ 'type' => 'tts_node', 'project_voice_ref_id' => 'test-value', 'text' => 'test-value', 'voice_id' => 'test-value' }] }] } } }
 
     instance = ::Elevenlabs::Types::AddChapterResponseModel.new(wire)
 

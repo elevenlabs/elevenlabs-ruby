@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class SCIMGroupResponseModel < ::Elevenlabs::Internal::Types::Model
+    class ScimGroupResponseModel < ::Elevenlabs::Internal::Types::Model
       field :scim_external_id, -> { String }, optional: false, nullable: true
       field :display_name, -> { String }, optional: false, nullable: false
       field :created_at_unix, -> { Integer }, optional: true, nullable: true

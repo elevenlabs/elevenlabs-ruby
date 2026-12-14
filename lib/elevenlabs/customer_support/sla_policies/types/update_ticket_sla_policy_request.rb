@@ -4,11 +4,11 @@ module Elevenlabs
   module CustomerSupport
     module SLAPolicies
       module Types
-        class UpdateTicketSLAPolicyRequest < ::Elevenlabs::Internal::Types::Model
+        class UpdateTicketSlaPolicyRequest < ::Elevenlabs::Internal::Types::Model
           field :policy_id, -> { String }, optional: false, nullable: false
           field :name, -> { String }, optional: true, nullable: true
           field :description, -> { String }, optional: true, nullable: true
-          field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSLAPolicyTargetInput] }, optional: true, nullable: true
+          field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSlaPolicyTargetInput] }, optional: true, nullable: true
           field :archived, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
 
           def validate!

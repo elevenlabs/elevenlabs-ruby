@@ -21,7 +21,7 @@ module Elevenlabs
       # @param inactivity_timeout [Integer, nil]
       # @param sync_alignment [Elevenlabs::Internal::Types::Boolean, nil]
       # @param auto_mode [Elevenlabs::Internal::Types::Boolean, nil]
-      # @param apply_text_normalization [Elevenlabs::V1TextToSpeechVoiceIDMultiStreamInput::Types::TextToSpeechMultiContextRealtimeApplyTextNormalization, nil]
+      # @param apply_text_normalization [Elevenlabs::V1TextToSpeechVoiceIdMultiStreamInput::Types::TextToSpeechMultiContextRealtimeApplyTextNormalization, nil]
       # @param seed [Integer, nil]
       # @param enable_ssml_parsing [Elevenlabs::Internal::Types::Boolean, nil]
       # @param reconnect [Hash, true, nil] Reopens the connection after the server closes or drops it:

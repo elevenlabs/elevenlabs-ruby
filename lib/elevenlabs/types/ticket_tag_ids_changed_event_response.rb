@@ -2,12 +2,12 @@
 
 module Elevenlabs
   module Types
-    class TicketTagIDsChangedEventResponse < ::Elevenlabs::Internal::Types::Model
+    class TicketTagIdsChangedEventResponse < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :visibility, -> { ::Elevenlabs::Types::TicketEventVisibility }, optional: false, nullable: false
-      field :author, -> { ::Elevenlabs::Types::TicketTagIDsChangedEventResponseAuthor }, optional: false, nullable: false
+      field :author, -> { ::Elevenlabs::Types::TicketTagIdsChangedEventResponseAuthor }, optional: false, nullable: false
       field :created_at_unix_secs, -> { Integer }, optional: false, nullable: false
-      field :type, -> { ::Elevenlabs::Types::TicketTagIDsChangedEventResponseType }, optional: false, nullable: false
+      field :type, -> { ::Elevenlabs::Types::TicketTagIdsChangedEventResponseType }, optional: false, nullable: false
       field :before, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
       field :after, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 

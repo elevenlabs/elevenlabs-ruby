@@ -4,7 +4,7 @@ module Elevenlabs
   module Voices
     module Collections
       module Types
-        class BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIDPatch < ::Elevenlabs::Internal::Types::Model
+        class BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIdPatch < ::Elevenlabs::Internal::Types::Model
           # Collection ID.
           field :collection_id, -> { String }, optional: false, nullable: false
           # Title of the collection to create/update.

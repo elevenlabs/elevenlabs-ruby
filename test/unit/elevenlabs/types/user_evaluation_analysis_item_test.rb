@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class UserEvaluationAnalysisItemTest < Minitest::Test
   def test_round_trip
-    wire = { 'name' => 'test-value', 'source' => 'user', 'llm' => 'gpt-4o-mini', 'kind' => 'evaluation', 'conversation_goal_prompt' => 'test-value', 'use_knowledge_base' => true, 'scoring' => { 'mode' => 'binary' } }
+    wire = { 'name' => 'test-value', 'source' => 'user', 'llm' => 'gpt-4o-mini', 'kind' => 'evaluation', 'conversation_goal_prompt' => 'test-value', 'use_knowledge_base' => true, 'scoring' => {} }
 
     instance = ::Elevenlabs::Types::UserEvaluationAnalysisItem.new(wire)
 

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ArraySchemaTest < Minitest::Test
   def test_round_trip
-    wire = { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'array', 'items' => { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'string', 'enum' => ['test-value'] } }
+    wire = { 'title' => 'test-value', 'description' => 'test-value', 'type' => 'array', 'items' => { 'title' => 'test-value', 'description' => 'test-value', 'enum' => ['test-value'] } }
 
     instance = ::Elevenlabs::Types::ArraySchema.new(wire)
 

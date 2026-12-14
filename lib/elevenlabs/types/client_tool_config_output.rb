@@ -26,7 +26,7 @@ module Elevenlabs
       # Controls how tool errors are processed before being shared with the agent.
       field :tool_error_handling_mode, -> { ::Elevenlabs::Types::ToolErrorHandlingMode }, optional: true, nullable: false
       # Schema for any parameters to pass to the client
-      field :parameters, -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyOutput }, optional: true, nullable: false
+      field :parameters, -> { ::Elevenlabs::Types::ObjectJsonSchemaPropertyOutput }, optional: true, nullable: false
       # If true, calling this tool should block the conversation until the client responds with some response which is passed to the llm. If false then we will continue the conversation without waiting for the client to respond, this is useful to show content to a user but not block the conversation
       field :expects_response, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :dynamic_variables, -> { ::Elevenlabs::Types::DynamicVariablesConfig }, optional: true, nullable: false

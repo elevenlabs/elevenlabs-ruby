@@ -21,6 +21,8 @@ module Elevenlabs
       PROFANITY = :profanity
       RELIGION_OR_POLITICS = :religion_or_politics
       MEDICAL_AND_LEGAL = :medical_and_legal
+      SYNTHETIC_VOICE = :synthetic_voice
+      HUMAN_VOICE = :human_voice
       GUARDRAIL = :guardrail
 
       def self.load(str)

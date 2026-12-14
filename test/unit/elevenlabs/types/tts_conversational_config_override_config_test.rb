@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TtsConversationalConfigOverrideConfigTest < Minitest::Test
   def test_round_trip
-    wire = { 'model_id' => true, 'voice_id' => true, 'supported_voices' => true, 'stability' => true, 'speed' => true, 'similarity_boost' => true, 'clone_strength' => true, 'pronunciation_dictionary_locators' => true }
+    wire = { 'model_id' => true, 'voice_id' => true, 'supported_voices' => true, 'stability' => true, 'speed' => true, 'similarity_boost' => true, 'clone_strength' => true, 'gain_db' => true, 'pronunciation_dictionary_locators' => true }
 
     instance = ::Elevenlabs::Types::TtsConversationalConfigOverrideConfig.new(wire)
 

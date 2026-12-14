@@ -3,7 +3,7 @@
 module Elevenlabs
   module Voices
     module Types
-      class BodyAddSharedVoiceV1VoicesAddPublicUserIDVoiceIDPost < ::Elevenlabs::Internal::Types::Model
+      class BodyAddSharedVoiceV1VoicesAddPublicUserIdVoiceIdPost < ::Elevenlabs::Internal::Types::Model
         # Public user ID used to publicly identify ElevenLabs users.
         field :public_user_id, -> { String }, optional: false, nullable: false
         # ID of the voice to be used. You can use the [Get voices](/docs/api-reference/voices/search) endpoint list all the available voices.

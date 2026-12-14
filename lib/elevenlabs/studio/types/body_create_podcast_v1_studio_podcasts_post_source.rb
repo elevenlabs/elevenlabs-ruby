@@ -7,7 +7,7 @@ module Elevenlabs
         extend ::Elevenlabs::Internal::Types::Union
 
         member -> { ::Elevenlabs::Types::PodcastTextSource }
-        member -> { ::Elevenlabs::Types::PodcastURLSource }
+        member -> { ::Elevenlabs::Types::PodcastUrlSource }
         member -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Studio::Types::SourceTwoItem] }
 
         def self.load(str)

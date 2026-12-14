@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class ConversationHistoryTranscriptToolCallAPIIntegrationWebhookDetailsInput < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallAPIIntegrationWebhookDetailsInputType }, optional: true, nullable: false
+    class ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInput < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInputType }, optional: true, nullable: false
       field :integration_id, -> { String }, optional: true, nullable: false
       field :credential_id, -> { String }, optional: true, nullable: false
       field :integration_connection_id, -> { String }, optional: true, nullable: false

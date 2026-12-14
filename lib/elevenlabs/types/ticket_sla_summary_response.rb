@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class TicketSLASummaryResponse < ::Elevenlabs::Internal::Types::Model
-      field :metric, -> { ::Elevenlabs::Types::SLAMetric }, optional: false, nullable: false
+    class TicketSlaSummaryResponse < ::Elevenlabs::Internal::Types::Model
+      field :metric, -> { ::Elevenlabs::Types::SlaMetric }, optional: false, nullable: false
       field :duration_secs, -> { Integer }, optional: false, nullable: false
       field :started_at_unix_secs, -> { Integer }, optional: false, nullable: false
       field :due_at_unix_secs, -> { Integer }, optional: false, nullable: false

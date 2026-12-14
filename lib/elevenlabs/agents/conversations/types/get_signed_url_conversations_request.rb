@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module Conversations
       module Types
-        class GetSignedURLConversationsRequest < ::Elevenlabs::Internal::Types::Model
+        class GetSignedUrlConversationsRequest < ::Elevenlabs::Internal::Types::Model
           # Agent id (agent_…) or speech engine external id (seng_), resolved to the same underlying resource.
           field :agent_id, -> { String }, optional: false, nullable: false
 

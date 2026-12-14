@@ -4,7 +4,7 @@ module Elevenlabs
   module Studio
     module Projects
       module Types
-        class BodyUpdateStudioProjectV1StudioProjectsProjectIDPost < ::Elevenlabs::Internal::Types::Model
+        class BodyUpdateStudioProjectV1StudioProjectsProjectIdPost < ::Elevenlabs::Internal::Types::Model
           # The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
           field :project_id, -> { String }, optional: false, nullable: false
           # The name of the Studio project, used for identification only.

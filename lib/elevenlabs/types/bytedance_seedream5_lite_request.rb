@@ -18,7 +18,7 @@ module Elevenlabs
       # A seed for reproducible generation: the same seed and inputs give similar output across generations. Omit for random.
       field :seed, -> { Integer }, optional: true, nullable: true
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedream5LiteRequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedream5LiteRequestModelId }, optional: false, nullable: false
       # The resolution of the output image.
       field :resolution, -> { ::Elevenlabs::Types::BytedanceSeedream5LiteRequestResolution }, optional: true, nullable: false
 

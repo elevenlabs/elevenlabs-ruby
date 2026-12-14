@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class SubtitlingPartialTranscriptTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'partial_transcript', 'text' => 'test-value' }
+    wire = { 'message_type' => 'partial_transcript', 'text' => 'test-value', 'language_code' => 'test-value' }
 
     instance = ::Elevenlabs::Types::SubtitlingPartialTranscript.new(wire)
 

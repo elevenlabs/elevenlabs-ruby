@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class DataCollectionResultCommonModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'data_collection_id' => 'test-value', 'name' => 'test-value', 'value' => {}, 'json_schema' => { 'type' => 'boolean', 'description' => 'test-value', 'enum' => ['test-value'], 'is_system_provided' => true, 'dynamic_variable' => 'test-value', 'allowed_values' => { 'dynamic_variable' => 'test-value' }, 'allowed_values_dynamic_variable' => 'test-value', 'constant_value' => 'test-value', 'is_omitted' => true }, 'rationale' => 'test-value' }
+    wire = { 'data_collection_id' => 'test-value', 'name' => 'test-value', 'value' => {}, 'json_schema' => { 'type' => 'boolean', 'description' => 'test-value', 'enum' => ['test-value'], 'is_system_provided' => true, 'dynamic_variable' => 'test-value', 'allowed_values' => { 'dynamic_variable' => 'test-value', 'skip_if_missing' => true }, 'allowed_values_dynamic_variable' => 'test-value', 'constant_value' => 'test-value', 'is_omitted' => true }, 'rationale' => 'test-value' }
 
     instance = ::Elevenlabs::Types::DataCollectionResultCommonModel.new(wire)
 

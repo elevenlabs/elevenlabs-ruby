@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ExotelAPISubdomain
+    module ExotelApiSubdomain
       extend ::Elevenlabs::Internal::Types::Enum
 
       API_IN_EXOTEL_COM = :'api.in.exotel.com'

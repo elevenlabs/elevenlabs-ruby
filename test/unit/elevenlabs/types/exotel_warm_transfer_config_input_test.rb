@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ExotelWarmTransferConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'type' => 'exotel_warm_transfer' }
+    wire = { 'transfer_destination' => { 'destination' => 'test-value' }, 'type' => 'exotel_warm_transfer' }
 
     instance = ::Elevenlabs::Types::ExotelWarmTransferConfigInput.new(wire)
 

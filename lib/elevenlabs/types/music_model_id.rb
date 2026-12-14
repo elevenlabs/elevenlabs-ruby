@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module MusicModelID
+    module MusicModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       MUSIC_V1 = :music_v1

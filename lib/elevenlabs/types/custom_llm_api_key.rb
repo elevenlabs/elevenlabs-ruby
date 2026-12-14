@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module CustomLlmAPIKey
+    module CustomLlmApiKey
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { ::Elevenlabs::Types::ConvAiSecretLocator }

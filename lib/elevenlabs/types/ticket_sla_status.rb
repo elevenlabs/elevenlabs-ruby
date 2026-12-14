@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module TicketSLAStatus
+    module TicketSlaStatus
       extend ::Elevenlabs::Internal::Types::Enum
 
       OVERDUE = :overdue

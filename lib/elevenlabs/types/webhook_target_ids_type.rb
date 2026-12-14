@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module WebhookTargetIDsType
+    module WebhookTargetIdsType
       extend ::Elevenlabs::Internal::Types::Enum
 
       IDS = :ids

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItemTest < Minitest::Test
   def test_round_trip
-    wire = { 'label' => 'test-value', 'voice_id' => 'test-value', 'description' => 'test-value', 'language' => 'test-value', 'model_family' => 'turbo', 'optimize_streaming_latency' => 0, 'stability' => 0, 'speed' => 0.7, 'similarity_boost' => 0, 'clone_strength' => 0 }
+    wire = { 'label' => 'test-value', 'voice_id' => 'test-value', 'description' => 'test-value', 'language' => 'test-value', 'model_family' => 'turbo', 'optimize_streaming_latency' => 0, 'stability' => 0, 'speed' => 0.7, 'similarity_boost' => 0, 'clone_strength' => 0, 'gain_db' => -12 }
 
     instance = ::Elevenlabs::Types::ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem.new(wire)
 

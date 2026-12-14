@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class PromptAgentAPIModelWorkflowOverrideInput < ::Elevenlabs::Internal::Types::Model
+    class PromptAgentApiModelWorkflowOverrideInput < ::Elevenlabs::Internal::Types::Model
       # The prompt for the agent
       field :prompt, -> { String }, optional: true, nullable: true
       # The LLM to query with the prompt and the chat history. If using data residency, the LLM must be supported in the data residency environment
@@ -42,11 +42,11 @@ module Elevenlabs
       # Timezone for displaying current time in system prompt. If set, the current time will be included in the system prompt using this timezone. Must be a valid timezone name (e.g., 'America/New_York', 'Europe/London', 'UTC'). Recommended for accurate time-aware responses; without this, the agent has no knowledge of the current date/time unless you provide it via dynamic variables or tools, which can lead to incorrect or hallucinated time references.
       field :timezone, -> { String }, optional: true, nullable: true
       # Configuration for backup LLM cascading. Can be disabled, use system defaults, or specify custom order.
-      field :backup_llm_config, -> { ::Elevenlabs::Types::PromptAgentAPIModelWorkflowOverrideInputBackupLlmConfig }, optional: true, nullable: true
+      field :backup_llm_config, -> { ::Elevenlabs::Types::PromptAgentApiModelWorkflowOverrideInputBackupLlmConfig }, optional: true, nullable: true
       # Time in seconds before cascading to backup LLM. Must be between 2 and 15 seconds.
       field :cascade_timeout_seconds, -> { Float }, optional: true, nullable: true
       # A list of tools that the agent can use over the course of the conversation, use tool_ids instead
-      field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PromptAgentAPIModelWorkflowOverrideInputToolsItem] }, optional: true, nullable: true
+      field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PromptAgentApiModelWorkflowOverrideInputToolsItem] }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

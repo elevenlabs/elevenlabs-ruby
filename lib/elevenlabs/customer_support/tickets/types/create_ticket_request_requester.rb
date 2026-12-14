@@ -10,7 +10,7 @@ module Elevenlabs
           discriminant :type
           member -> { ::Elevenlabs::Types::TicketRequesterByEmailRequest }, key: 'email'
           member -> { ::Elevenlabs::Types::TicketRequesterBySlackRequest }, key: 'slack'
-          member -> { ::Elevenlabs::Types::TicketRequesterByUserIDRequest }, key: 'user_id'
+          member -> { ::Elevenlabs::Types::TicketRequesterByUserIdRequest }, key: 'user_id'
 
           def self.load(str)
             coerce(::JSON.parse(str, symbolize_names: true))

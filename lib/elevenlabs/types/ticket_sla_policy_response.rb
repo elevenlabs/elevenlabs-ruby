@@ -2,11 +2,11 @@
 
 module Elevenlabs
   module Types
-    class TicketSLAPolicyResponse < ::Elevenlabs::Internal::Types::Model
+    class TicketSlaPolicyResponse < ::Elevenlabs::Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false
       field :description, -> { String }, optional: false, nullable: true
-      field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSLAPolicyTargetOutput] }, optional: false, nullable: false
+      field :targets, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::TicketSlaPolicyTargetOutput] }, optional: false, nullable: false
       field :archived, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: false, nullable: false
       field :created_at_unix_secs, -> { Integer }, optional: false, nullable: false
       field :updated_at_unix_secs, -> { Integer }, optional: false, nullable: false

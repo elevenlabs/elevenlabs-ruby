@@ -14,9 +14,15 @@ module Elevenlabs
 
             # Get captcha for PVC voice verification.
             #
+            # Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent
+            # on the first iteration and each chunk is yielded as it arrives, so playback or a file write can
+            # start before the server has finished. `read` on the Enumerator returns the whole body as one
+            # binary String. A non-2xx response raises its typed error from the first iteration or `read`, not
+            # from this call.
+            #
+            # @return [Enumerator]
             # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
             # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
-            # @return [nil]
             # @raise [ArgumentError] A required path parameter is missing or empty.
             # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
             def get(request_options: {}, **params)
@@ -26,21 +32,21 @@ module Elevenlabs
                 base_url: request_options[:base_url],
                 method: 'GET',
                 path: "v1/voices/pvc/#{URI.encode_uri_component(params[:voice_id].to_s)}/captcha",
+                accept: 'image/png',
                 request_options: request_options,
               )
-              response = @client.send(request)
-              code = response.code.to_i
-              return if code.between?(200, 299)
-
-              error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
-              raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+              ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
+                code = response.code.to_i
+                error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
+                error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
+                raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+              end
             end
 
             # Submit captcha verification for PVC voice.
             #
             # @param voice_id [String] Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-            # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Captcha::Types::BodyVerifyPvcVoiceCaptchaV1VoicesPvcVoiceIDCaptchaPost}.
+            # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Pvc::Verification::Captcha::Types::BodyVerifyPvcVoiceCaptchaV1VoicesPvcVoiceIdCaptchaPost}.
             # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
             # @return [::Elevenlabs::Types::VerifyPvcVoiceCaptchaResponseModel]
             # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -65,7 +71,7 @@ module Elevenlabs
                 result
               else
                 error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-                error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+                error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
                 raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
               end
             end
