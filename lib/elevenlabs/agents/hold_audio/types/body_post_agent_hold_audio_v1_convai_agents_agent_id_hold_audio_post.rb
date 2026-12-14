@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module HoldAudio
       module Types
-        class BodyPostAgentHoldAudioV1ConvaiAgentsAgentIDHoldAudioPost < ::Elevenlabs::Internal::Types::Model
+        class BodyPostAgentHoldAudioV1ConvaiAgentsAgentIdHoldAudioPost < ::Elevenlabs::Internal::Types::Model
           # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
           # An MP3 or WAV file played on loop to callers waiting in the agent's concurrency wait queue. Maximum size 40 MB, maximum duration 180 seconds.

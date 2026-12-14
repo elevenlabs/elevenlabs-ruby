@@ -5,7 +5,7 @@ module Elevenlabs
     module Projects
       module Chapters
         module Types
-          class BodyCreateChapterV1StudioProjectsProjectIDChaptersPost < ::Elevenlabs::Internal::Types::Model
+          class BodyCreateChapterV1StudioProjectsProjectIdChaptersPost < ::Elevenlabs::Internal::Types::Model
             # The ID of the Studio project.
             field :project_id, -> { String }, optional: false, nullable: false
             # The name of the chapter, used for identification only.

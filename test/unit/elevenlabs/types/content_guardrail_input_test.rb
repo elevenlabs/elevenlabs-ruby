@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ContentGuardrailInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'execution_mode' => 'streaming', 'config' => { 'sexual' => { 'is_enabled' => true, 'threshold' => 1 }, 'violence' => { 'is_enabled' => true, 'threshold' => 1 }, 'harassment' => { 'is_enabled' => true, 'threshold' => 1 }, 'self_harm' => { 'is_enabled' => true, 'threshold' => 1 }, 'profanity' => { 'is_enabled' => true, 'threshold' => 1 }, 'religion_or_politics' => { 'is_enabled' => true, 'threshold' => 1 }, 'medical_and_legal_information' => { 'is_enabled' => true, 'threshold' => 1 } }, 'trigger_action' => { 'type' => 'end_call' } }
+    wire = { 'execution_mode' => 'streaming', 'config' => { 'sexual' => { 'is_enabled' => true }, 'violence' => { 'is_enabled' => true }, 'harassment' => { 'is_enabled' => true }, 'self_harm' => { 'is_enabled' => true }, 'profanity' => { 'is_enabled' => true }, 'religion_or_politics' => { 'is_enabled' => true }, 'medical_and_legal_information' => { 'is_enabled' => true } }, 'trigger_action' => {} }
 
     instance = ::Elevenlabs::Types::ContentGuardrailInput.new(wire)
 

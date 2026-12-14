@@ -2,13 +2,13 @@
 
 module Elevenlabs
   module Types
-    module ObjectJSONSchemaPropertyOutputAdditionalProperties
+    module ObjectJsonSchemaPropertyOutputAdditionalProperties
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::LiteralJSONSchemaProperty }
-      member -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyOutput }
-      member -> { ::Elevenlabs::Types::ArrayJSONSchemaPropertyOutput }
-      member -> { ::Elevenlabs::Types::AnyOfJSONSchemaPropertyOutput }
+      member -> { ::Elevenlabs::Types::LiteralJsonSchemaProperty }
+      member -> { ::Elevenlabs::Types::ObjectJsonSchemaPropertyOutput }
+      member -> { ::Elevenlabs::Types::ArrayJsonSchemaPropertyOutput }
+      member -> { ::Elevenlabs::Types::AnyOfJsonSchemaPropertyOutput }
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

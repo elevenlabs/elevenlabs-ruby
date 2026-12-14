@@ -14,7 +14,7 @@ module Elevenlabs
           # Updates Studio project content.
           #
           # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Content::Types::BodyUpdateStudioProjectContentV1StudioProjectsProjectIDContentPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Content::Types::BodyUpdateStudioProjectContentV1StudioProjectsProjectIdContentPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::EditProjectResponseModel]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -42,7 +42,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

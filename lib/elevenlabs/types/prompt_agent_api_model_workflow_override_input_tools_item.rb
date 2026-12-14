@@ -2,11 +2,11 @@
 
 module Elevenlabs
   module Types
-    module PromptAgentAPIModelWorkflowOverrideInputToolsItem
+    module PromptAgentApiModelWorkflowOverrideInputToolsItem
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type
-      member -> { ::Elevenlabs::Types::APIIntegrationWebhookToolConfigInput }, key: 'api_integration_webhook'
+      member -> { ::Elevenlabs::Types::ApiIntegrationWebhookToolConfigInput }, key: 'api_integration_webhook'
       member -> { ::Elevenlabs::Types::ClientToolConfigInput }, key: 'client'
       member -> { ::Elevenlabs::Types::SmbToolConfig }, key: 'smb'
       member -> { ::Elevenlabs::Types::SystemToolConfigInput }, key: 'system'

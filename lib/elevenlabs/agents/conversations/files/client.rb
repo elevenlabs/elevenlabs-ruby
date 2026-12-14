@@ -39,7 +39,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
               code = response.code.to_i
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -70,7 +70,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -78,7 +78,7 @@ module Elevenlabs
           # Upload an image, PDF, or text file for a conversation. Returns a unique file ID that can be used to reference the file in the conversation.
           #
           # @param conversation_id [String]
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Files::Types::BodyUploadFileV1ConvaiConversationsConversationIDFilesPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Conversations::Files::Types::BodyUploadFileV1ConvaiConversationsConversationIdFilesPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::ConvAiFileUploadResponseModel]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -103,7 +103,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

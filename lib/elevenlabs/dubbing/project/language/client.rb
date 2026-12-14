@@ -43,7 +43,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -55,7 +55,7 @@ module Elevenlabs
           # A project created with `webhook_ids` sends a `dubbing_language_completed` event carrying the output download URLs, so we recommend subscribing rather than polling this target to completion.
           #
           # @param project_id [String] Identifier of the parent dubbing project.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIDLanguagePost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @return [::Elevenlabs::Types::DubbingLanguageResponse]
           # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -63,7 +63,7 @@ module Elevenlabs
           def create(request_options: {}, **params)
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
-            request_body = ::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIDLanguagePost.new(params.except(:project_id))
+            request_body = ::Elevenlabs::Dubbing::Project::Language::Types::BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost.new(params.except(:project_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
@@ -80,7 +80,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -111,7 +111,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -139,7 +139,7 @@ module Elevenlabs
             return if code.between?(200, 299)
 
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
 

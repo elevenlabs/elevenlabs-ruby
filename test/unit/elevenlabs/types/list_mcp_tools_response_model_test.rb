@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ListMcpToolsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'success' => true, 'tools' => [{ 'name' => 'test-value', 'title' => 'test-value', 'description' => 'test-value', 'inputSchema' => {}, 'execution' => { 'taskSupport' => 'forbidden' }, 'outputSchema' => {}, 'icons' => [{ 'src' => 'test-value', 'mimeType' => 'test-value', 'sizes' => ['test-value'], 'theme' => 'light' }], 'annotations' => { 'title' => 'test-value', 'readOnlyHint' => true, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => true }, '_meta' => {} }], 'tool_approval_statuses' => [{ 'tool_id' => 'test-value', 'state' => 'up_to_date', 'approval_policy' => 'auto_approved', 'approved_definition' => { 'description' => 'test-value', 'input_schema' => {} } }], 'error_message' => 'test-value' }
+    wire = { 'success' => true, 'tools' => [{ 'name' => 'test-value', 'title' => 'test-value', 'description' => 'test-value', 'inputSchema' => {}, 'execution' => {}, 'outputSchema' => {}, 'icons' => [{ 'src' => 'test-value', 'mimeType' => 'test-value', 'sizes' => ['test-value'] }], 'annotations' => { 'title' => 'test-value', 'readOnlyHint' => true, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => true }, '_meta' => {} }], 'tool_approval_statuses' => [{ 'tool_id' => 'test-value', 'state' => 'up_to_date', 'approval_policy' => 'auto_approved', 'approved_definition' => { 'description' => 'test-value', 'input_schema' => {} } }], 'error_message' => 'test-value' }
 
     instance = ::Elevenlabs::Types::ListMcpToolsResponseModel.new(wire)
 

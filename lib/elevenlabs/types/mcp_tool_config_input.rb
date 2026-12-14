@@ -26,7 +26,7 @@ module Elevenlabs
       field :tool_error_handling_mode, -> { ::Elevenlabs::Types::ToolErrorHandlingMode }, optional: true, nullable: false
       field :integration_type, -> { ::Elevenlabs::Types::IntegrationType }, optional: false, nullable: false
       # Schema for any parameters the LLM needs to provide to the MCP tool.
-      field :parameters, -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyInput }, optional: true, nullable: false
+      field :parameters, -> { ::Elevenlabs::Types::ObjectJsonSchemaPropertyInput }, optional: true, nullable: false
       # Defines the MCP server-level approval policy for tool execution.
       field :approval_policy, -> { ::Elevenlabs::Types::McpApprovalPolicy }, optional: true, nullable: false
       # The name of the MCP tool to call

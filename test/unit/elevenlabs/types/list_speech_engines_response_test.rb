@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ListSpeechEnginesResponseTest < Minitest::Test
   def test_round_trip
-    wire = { 'speech_engines' => [{ 'speech_engine_id' => 'test-value', 'name' => 'test-value', 'voice_id' => 'test-value', 'created_at_unix_secs' => 1, 'updated_at_unix_secs' => 1, 'tags' => ['test-value'], 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin', 'anonymous_access_level_override' => 'admin', 'access_source' => 'creator' } }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'speech_engines' => [{ 'speech_engine_id' => 'test-value', 'name' => 'test-value', 'voice_id' => 'test-value', 'created_at_unix_secs' => 1, 'updated_at_unix_secs' => 1, 'tags' => ['test-value'], 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin' } }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::ListSpeechEnginesResponse.new(wire)
 

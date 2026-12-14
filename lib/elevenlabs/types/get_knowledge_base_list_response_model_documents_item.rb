@@ -9,7 +9,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryFileResponseModel }, key: 'file'
       member -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryFolderResponseModel }, key: 'folder'
       member -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryTextResponseModel }, key: 'text'
-      member -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryURLResponseModel }, key: 'url'
+      member -> { ::Elevenlabs::Types::GetKnowledgeBaseSummaryUrlResponseModel }, key: 'url'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

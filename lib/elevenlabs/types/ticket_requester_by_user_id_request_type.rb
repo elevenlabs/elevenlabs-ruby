@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module TicketRequesterByUserIDRequestType
+    module TicketRequesterByUserIdRequestType
       extend ::Elevenlabs::Internal::Types::Enum
 
       USER_ID = :user_id

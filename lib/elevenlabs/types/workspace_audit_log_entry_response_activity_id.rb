@@ -2,14 +2,14 @@
 
 module Elevenlabs
   module Types
-    module WorkspaceAuditLogEntryResponseActivityID
+    module WorkspaceAuditLogEntryResponseActivityId
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::AccountChangeActivityID }
-      member -> { ::Elevenlabs::Types::AuthenticationActivityID }
-      member -> { ::Elevenlabs::Types::EntityManagementActivityID }
-      member -> { ::Elevenlabs::Types::UserAccessManagementActivityID }
-      member -> { ::Elevenlabs::Types::GroupManagementActivityID }
+      member -> { ::Elevenlabs::Types::AccountChangeActivityId }
+      member -> { ::Elevenlabs::Types::AuthenticationActivityId }
+      member -> { ::Elevenlabs::Types::EntityManagementActivityId }
+      member -> { ::Elevenlabs::Types::UserAccessManagementActivityId }
+      member -> { ::Elevenlabs::Types::GroupManagementActivityId }
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

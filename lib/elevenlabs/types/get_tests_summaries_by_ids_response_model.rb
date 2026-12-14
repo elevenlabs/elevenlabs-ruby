@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class GetTestsSummariesByIDsResponseModel < ::Elevenlabs::Internal::Types::Model
+    class GetTestsSummariesByIdsResponseModel < ::Elevenlabs::Internal::Types::Model
       # Dictionary mapping test IDs to their summary information
       field :tests, -> { ::Elevenlabs::Internal::Types::Hash[String, ::Elevenlabs::Types::UnitTestSummaryResponseModel] }, optional: false, nullable: false
 

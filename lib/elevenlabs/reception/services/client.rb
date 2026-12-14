@@ -45,7 +45,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -79,7 +79,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -112,7 +112,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -149,7 +149,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -180,7 +180,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Internal::Types::Hash[String, String].coerce(::JSON.parse(body, symbolize_names: false)) }
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -221,7 +221,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module TicketTagIDsChangedEventResponseAuthor
+    module TicketTagIdsChangedEventResponseAuthor
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type

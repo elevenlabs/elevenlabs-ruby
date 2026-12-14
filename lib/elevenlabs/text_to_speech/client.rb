@@ -54,7 +54,7 @@ module Elevenlabs
         ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
           code = response.code.to_i
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -102,7 +102,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -152,7 +152,7 @@ module Elevenlabs
         ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
           code = response.code.to_i
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -195,7 +195,7 @@ module Elevenlabs
         chunks = ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
           code = response.code.to_i
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
         ::Elevenlabs::Internal::Http::JsonStream.decode(chunks) do |message|
@@ -217,7 +217,7 @@ module Elevenlabs
       # @param inactivity_timeout [Integer, nil]
       # @param sync_alignment [Elevenlabs::Internal::Types::Boolean, nil]
       # @param auto_mode [Elevenlabs::Internal::Types::Boolean, nil]
-      # @param apply_text_normalization [Elevenlabs::V1TextToSpeechVoiceIDStreamInput::Types::TextToSpeechRealtimeApplyTextNormalization, nil]
+      # @param apply_text_normalization [Elevenlabs::V1TextToSpeechVoiceIdStreamInput::Types::TextToSpeechRealtimeApplyTextNormalization, nil]
       # @param seed [Integer, nil]
       # @param enable_ssml_parsing [Elevenlabs::Internal::Types::Boolean, nil]
       # @param reconnect [Hash, true, nil] Reopens the connection after the server closes or drops it:

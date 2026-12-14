@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class UpdateKeytermsTest < Minitest::Test
   def test_round_trip
-    wire = { 'message_type' => 'test-value', 'keyterms' => ['test-value'] }
+    wire = { 'message_type' => 'update_keyterms', 'keyterms' => ['test-value'] }
 
     instance = ::Elevenlabs::Types::UpdateKeyterms.new(wire)
 

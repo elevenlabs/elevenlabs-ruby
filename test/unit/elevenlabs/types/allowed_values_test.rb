@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AllowedValuesTest < Minitest::Test
   def test_round_trip
-    wire = { 'dynamic_variable' => 'test-value' }
+    wire = { 'dynamic_variable' => 'test-value', 'skip_if_missing' => true }
 
     instance = ::Elevenlabs::Types::AllowedValues.new(wire)
 

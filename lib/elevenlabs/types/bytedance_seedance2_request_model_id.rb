@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module BytedanceSeedance2RequestModelID
+    module BytedanceSeedance2RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       BYTEDANCE_SEEDANCE_V2 = :'bytedance-seedance-v2'

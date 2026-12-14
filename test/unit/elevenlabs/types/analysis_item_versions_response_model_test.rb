@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AnalysisItemVersionsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'versions' => [{ 'id' => 'test-value', 'version_number' => 1, 'created_at_unix_secs' => 1, 'definition' => { 'name' => 'test-value', 'source' => 'user', 'llm' => 'gpt-4o-mini', 'kind' => 'evaluation', 'conversation_goal_prompt' => 'test-value', 'use_knowledge_base' => true, 'scoring' => { 'mode' => 'binary' } } }], 'current_version_id' => 'test-value', 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'versions' => [{ 'id' => 'test-value', 'version_number' => 1, 'created_at_unix_secs' => 1, 'definition' => { 'name' => 'test-value', 'conversation_goal_prompt' => 'test-value', 'use_knowledge_base' => true } }], 'current_version_id' => 'test-value', 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::AnalysisItemVersionsResponseModel.new(wire)
 

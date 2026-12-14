@@ -5,7 +5,7 @@ module Elevenlabs
     module KnowledgeBase
       module Documents
         module Types
-          class BodyCreateURLDocumentV1ConvaiKnowledgeBaseURLPost < ::Elevenlabs::Internal::Types::Model
+          class BodyCreateUrlDocumentV1ConvaiKnowledgeBaseUrlPost < ::Elevenlabs::Internal::Types::Model
             # URL to a page of documentation that the agent will have access to in order to interact with users.
             field :url, -> { String }, optional: false, nullable: false
             # A custom, human-readable name for the document.

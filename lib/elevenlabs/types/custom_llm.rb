@@ -8,7 +8,7 @@ module Elevenlabs
       # The model ID to be used if URL serves multiple models
       field :model_id, -> { String }, optional: true, nullable: true
       # The API key for authentication. Either a workspace secret reference {'secret_id': '...'} or an environment variable reference {'env_var_label': '...'}.
-      field :api_key, -> { ::Elevenlabs::Types::CustomLlmAPIKey }, optional: true, nullable: true
+      field :api_key, -> { ::Elevenlabs::Types::CustomLlmApiKey }, optional: true, nullable: true
       # Optional workspace auth connection for authentication. Only auth connections that produce an Authorization Bearer token are supported; Basic auth, mTLS, custom header, and URL secret auth connections are not supported.
       field :auth_connection, -> { ::Elevenlabs::Types::CustomLlmAuthConnection }, optional: true, nullable: true
       # Optional mTLS auth connection. When set, its client certificate is used for the TLS handshake with the LLM endpoint and, when auth_connection is OAuth2 client credentials or OAuth2 JWT, with its token endpoint too. Application auth stays on auth_connection or api_key. auth_connection must then be OAuth2 client credentials, OAuth2 JWT or bearer.

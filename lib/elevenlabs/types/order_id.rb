@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    module OrderID
-      # OrderID is an alias for String
+    module OrderId
+      # OrderId is an alias for String
 
       # @option str [String]
       #

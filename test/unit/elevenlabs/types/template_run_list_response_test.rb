@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplateRunListResponseTest < Minitest::Test
   def test_round_trip
-    wire = { 'runs' => [{ 'id' => 'test-value', 'template_id' => 'test-value', 'version_id' => 'test-value', 'status' => 'pending', 'outputs' => { 'key' => { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' } } }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'runs' => [{ 'id' => 'test-value', 'template_id' => 'test-value', 'version_id' => 'test-value', 'status' => 'pending', 'outputs' => { 'key' => { 'id' => 'test-value', 'status' => 'pending', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' } } }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::TemplateRunListResponse.new(wire)
 

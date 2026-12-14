@@ -2,10 +2,10 @@
 
 module Elevenlabs
   module Types
-    class SipURIDestinationInput < ::Elevenlabs::Internal::Types::Model
+    class SipUriDestinationInput < ::Elevenlabs::Internal::Types::Model
       # Phone number, SIP URI, or the dynamic variable name that resolves to one.
       field :destination, -> { String }, optional: false, nullable: false
-      field :type, -> { ::Elevenlabs::Types::SipURIDestinationInputType }, optional: true, nullable: false
+      field :type, -> { ::Elevenlabs::Types::SipUriDestinationInputType }, optional: true, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_string!(destination, 'destination', min_length: 1)

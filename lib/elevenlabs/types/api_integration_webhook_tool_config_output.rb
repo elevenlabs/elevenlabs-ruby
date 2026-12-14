@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class APIIntegrationWebhookToolConfigOutput < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::APIIntegrationWebhookToolConfigOutputType }, optional: false, nullable: false
+    class ApiIntegrationWebhookToolConfigOutput < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::ApiIntegrationWebhookToolConfigOutputType }, optional: false, nullable: false
       field :name, -> { String }, optional: false, nullable: false
       # Description of when the tool should be used and what it does.
       field :description, -> { String }, optional: false, nullable: false
@@ -30,7 +30,7 @@ module Elevenlabs
       field :api_integration_id, -> { String }, optional: false, nullable: false
       field :api_integration_connection_id, -> { String }, optional: false, nullable: false
       # User overrides applied on top of the base api_schema
-      field :api_schema_overrides, -> { ::Elevenlabs::Types::APIIntegrationWebhookOverrides }, optional: false, nullable: false
+      field :api_schema_overrides, -> { ::Elevenlabs::Types::ApiIntegrationWebhookOverrides }, optional: false, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_string!(name, 'name', pattern: /^[a-zA-Z0-9_-]{1,64}$/)

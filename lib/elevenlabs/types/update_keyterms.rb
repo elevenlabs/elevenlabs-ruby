@@ -3,7 +3,7 @@
 module Elevenlabs
   module Types
     class UpdateKeyterms < ::Elevenlabs::Internal::Types::Model
-      field :message_type, -> { String }, optional: true, nullable: false
+      field :message_type, -> { ::Elevenlabs::Types::UpdateKeytermsMessageType }, optional: false, nullable: false
       field :keyterms, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 
       def self.load(str)

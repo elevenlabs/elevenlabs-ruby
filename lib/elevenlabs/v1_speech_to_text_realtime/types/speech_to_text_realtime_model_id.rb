@@ -3,7 +3,7 @@
 module Elevenlabs
   module V1SpeechToTextRealtime
     module Types
-      module SpeechToTextRealtimeModelID
+      module SpeechToTextRealtimeModelId
         extend ::Elevenlabs::Internal::Types::Enum
 
         SCRIBE_V2_REALTIME = :scribe_v2_realtime

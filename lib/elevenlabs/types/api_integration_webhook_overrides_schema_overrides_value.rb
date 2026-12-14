@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationWebhookOverridesSchemaOverridesValue
+    module ApiIntegrationWebhookOverridesSchemaOverridesValue
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :source

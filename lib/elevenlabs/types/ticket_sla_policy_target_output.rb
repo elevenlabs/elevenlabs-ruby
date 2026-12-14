@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class TicketSLAPolicyTargetOutput < ::Elevenlabs::Internal::Types::Model
-      field :metric, -> { ::Elevenlabs::Types::SLAMetric }, optional: false, nullable: false
+    class TicketSlaPolicyTargetOutput < ::Elevenlabs::Internal::Types::Model
+      field :metric, -> { ::Elevenlabs::Types::SlaMetric }, optional: false, nullable: false
       field :priority, -> { ::Elevenlabs::Types::TicketPriority }, optional: false, nullable: true
       field :duration_secs, -> { Integer }, optional: false, nullable: false
 

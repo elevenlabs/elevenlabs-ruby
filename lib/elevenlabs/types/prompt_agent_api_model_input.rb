@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class PromptAgentAPIModelInput < ::Elevenlabs::Internal::Types::Model
+    class PromptAgentApiModelInput < ::Elevenlabs::Internal::Types::Model
       # The prompt for the agent
       field :prompt, -> { String }, optional: true, nullable: false
       field :llm, -> { ::Elevenlabs::Types::Llm }, optional: true, nullable: false
@@ -48,11 +48,11 @@ module Elevenlabs
       # Timezone for displaying current time in system prompt. If set, the current time will be included in the system prompt using this timezone. Must be a valid timezone name (e.g., 'America/New_York', 'Europe/London', 'UTC'). Recommended for accurate time-aware responses; without this, the agent has no knowledge of the current date/time unless you provide it via dynamic variables or tools, which can lead to incorrect or hallucinated time references.
       field :timezone, -> { String }, optional: true, nullable: true
       # Configuration for backup LLM cascading. Can be disabled, use system defaults, or specify custom order.
-      field :backup_llm_config, -> { ::Elevenlabs::Types::PromptAgentAPIModelInputBackupLlmConfig }, optional: true, nullable: false
+      field :backup_llm_config, -> { ::Elevenlabs::Types::PromptAgentApiModelInputBackupLlmConfig }, optional: true, nullable: false
       # Time in seconds before cascading to backup LLM. Must be between 2 and 15 seconds.
       field :cascade_timeout_seconds, -> { Float }, optional: true, nullable: false
       # A list of tools that the agent can use over the course of the conversation, use tool_ids instead
-      field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PromptAgentAPIModelInputToolsItem] }, optional: true, nullable: false
+      field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PromptAgentApiModelInputToolsItem] }, optional: true, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(mcp_server_ids, 'mcp_server_ids', max_items: 10)

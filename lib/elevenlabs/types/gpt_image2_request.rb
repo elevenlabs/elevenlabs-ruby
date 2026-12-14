@@ -15,7 +15,7 @@ module Elevenlabs
       # The quality of the output image.
       field :quality, -> { ::Elevenlabs::Types::GptImage2RequestQuality }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::GptImage2RequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::GptImage2RequestModelId }, optional: false, nullable: false
       # The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
       field :aspect_ratio, -> { ::Elevenlabs::Types::GptImage2RequestAspectRatio }, optional: true, nullable: false
       # The resolution of the output image.

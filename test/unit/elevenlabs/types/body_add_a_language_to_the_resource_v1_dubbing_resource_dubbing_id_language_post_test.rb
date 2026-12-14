@@ -6,11 +6,11 @@ require 'minitest/autorun'
 # Round-trip test generated for FSDK-1716. Proves the model's deserialize/serialize pair is
 # actually wire-shaped -- not just that it runs -- by asserting the exact wire hash it started
 # from comes back out unchanged.
-class BodyAddALanguageToTheResourceV1DubbingResourceDubbingIDLanguagePostTest < Minitest::Test
+class BodyAddALanguageToTheResourceV1DubbingResourceDubbingIdLanguagePostTest < Minitest::Test
   def test_round_trip
     wire = { 'language' => 'test-value' }
 
-    instance = ::Elevenlabs::Types::BodyAddALanguageToTheResourceV1DubbingResourceDubbingIDLanguagePost.new(wire)
+    instance = ::Elevenlabs::Types::BodyAddALanguageToTheResourceV1DubbingResourceDubbingIdLanguagePost.new(wire)
 
     assert_equal(wire, instance.to_h)
   end

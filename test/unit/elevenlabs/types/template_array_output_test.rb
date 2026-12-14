@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TemplateArrayOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'type' => 'array', 'content' => [{ 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'id' => 'test-value', 'status' => 'pending', 'failure_reason' => 'timeout', 'error_message' => 'test-value', 'type' => 'array', 'content' => [{ 'id' => 'test-value', 'status' => 'pending', 'error_message' => 'test-value', 'content_url' => 'test-value', 'content_mime_type' => 'test-value', 'type' => 'image' }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::TemplateArrayOutput.new(wire)
 

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class WorkflowEdgeModelInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'backward_condition' => { 'label' => 'test-value', 'type' => 'unconditional' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] }
+    wire = { 'source' => 'test-value', 'target' => 'test-value', 'forward_condition' => { 'label' => 'test-value' }, 'backward_condition' => { 'label' => 'test-value' }, 'reroutes' => [{ 'x' => 1, 'y' => 1 }] }
 
     instance = ::Elevenlabs::Types::WorkflowEdgeModelInput.new(wire)
 

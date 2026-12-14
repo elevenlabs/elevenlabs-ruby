@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TwilioColdBlindTransferConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'post_dial_digits' => { 'type' => 'static', 'value' => 'test-value' }, 'type' => 'twilio_cold_blind_transfer' }
+    wire = { 'transfer_destination' => { 'destination' => 'test-value' }, 'post_dial_digits' => { 'value' => 'test-value' }, 'type' => 'twilio_cold_blind_transfer' }
 
     instance = ::Elevenlabs::Types::TwilioColdBlindTransferConfigInput.new(wire)
 

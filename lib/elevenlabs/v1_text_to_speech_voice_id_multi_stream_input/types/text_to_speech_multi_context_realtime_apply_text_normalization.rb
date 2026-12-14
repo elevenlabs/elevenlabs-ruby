@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Elevenlabs
-  module V1TextToSpeechVoiceIDMultiStreamInput
+  module V1TextToSpeechVoiceIdMultiStreamInput
     module Types
       module TextToSpeechMultiContextRealtimeApplyTextNormalization
         extend ::Elevenlabs::Internal::Types::Enum

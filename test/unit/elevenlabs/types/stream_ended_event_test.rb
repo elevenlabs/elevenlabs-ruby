@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class StreamEndedEventTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'stream_ended', 'stream_ended_event' => { 'status' => 'in_progress', 'error' => { 'type' => 'test-value', 'code' => 'test-value', 'message' => 'test-value' }, 'required_actions' => [{ 'type' => 'client_tool_call', 'tool_call_id' => 'test-value', 'tool_name' => 'test-value', 'parameters' => {} }] } }
+    wire = { 'type' => 'stream_ended', 'stream_ended_event' => { 'status' => 'in_progress', 'error' => { 'type' => 'test-value', 'code' => 'test-value', 'message' => 'test-value' }, 'required_actions' => [{ 'tool_call_id' => 'test-value', 'tool_name' => 'test-value', 'parameters' => {} }] } }
 
     instance = ::Elevenlabs::Types::StreamEndedEvent.new(wire)
 

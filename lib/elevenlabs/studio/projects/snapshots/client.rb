@@ -35,7 +35,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -66,7 +66,7 @@ module Elevenlabs
               result
             else
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -82,7 +82,7 @@ module Elevenlabs
           # @return [Enumerator]
           # @param project_id [String] The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
           # @param project_snapshot_id [String] The ID of the Studio project snapshot.
-          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIDSnapshotsProjectSnapshotIDStreamPost}.
+          # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost}.
           # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
           # @raise [ArgumentError] A required path parameter is missing or empty.
           # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
@@ -90,7 +90,7 @@ module Elevenlabs
             params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
             raise ArgumentError, 'missing keyword: :project_id' if params[:project_id].to_s.empty?
             raise ArgumentError, 'missing keyword: :project_snapshot_id' if params[:project_snapshot_id].to_s.empty?
-            request_body = ::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIDSnapshotsProjectSnapshotIDStreamPost.new(params.except(:project_id, :project_snapshot_id))
+            request_body = ::Elevenlabs::Studio::Projects::Snapshots::Types::BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost.new(params.except(:project_id, :project_snapshot_id))
             request_body.validate! if request_body.respond_to?(:validate!)
             request = ::Elevenlabs::Internal::JSON::Request.new(
               base_url: request_options[:base_url],
@@ -103,7 +103,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
               code = response.code.to_i
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end
@@ -136,7 +136,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
               code = response.code.to_i
               error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+              error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
               raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
             end
           end

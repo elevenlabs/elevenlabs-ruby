@@ -6,7 +6,7 @@ module Elevenlabs
       # The type of background sound source.
       field :source_type, -> { ::Elevenlabs::Types::BackgroundSoundSourceType }, optional: true, nullable: true
       # Identifier for the sound source.
-      field :source_id, -> { ::Elevenlabs::Types::BackgroundSoundPresetID }, optional: true, nullable: true
+      field :source_id, -> { ::Elevenlabs::Types::BackgroundSoundPresetId }, optional: true, nullable: true
       # Volume level for background sound (0.01 to 1.0).
       field :volume, -> { Float }, optional: true, nullable: false
       # Apply a crossfade at the loop boundary to avoid audible pops when the sound loops.

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class TwilioWarmConferenceTransferConfigOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'post_dial_digits' => { 'type' => 'static', 'value' => 'test-value' }, 'type' => 'twilio_warm_conference_transfer' }
+    wire = { 'transfer_destination' => { 'destination' => 'test-value', 'type' => 'phone' }, 'post_dial_digits' => { 'value' => 'test-value' }, 'type' => 'twilio_warm_conference_transfer' }
 
     instance = ::Elevenlabs::Types::TwilioWarmConferenceTransferConfigOutput.new(wire)
 

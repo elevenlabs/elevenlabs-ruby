@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module BytedanceSeedance2FastRequestModelID
+    module BytedanceSeedance2FastRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       BYTEDANCE_SEEDANCE_V2_FAST = :'bytedance-seedance-v2-fast'

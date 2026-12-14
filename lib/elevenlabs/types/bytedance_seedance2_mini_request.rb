@@ -30,7 +30,7 @@ module Elevenlabs
       # Up to 3 reference audios, e.g. for lipsync. Requires at least one of `images` or `videos`, and cannot be combined with `start_frame`/`end_frame`.
       field :audios, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AudioReference] }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedance2MiniRequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedance2MiniRequestModelId }, optional: false, nullable: false
       # The resolution of the output video.
       field :resolution, -> { ::Elevenlabs::Types::BytedanceSeedance2MiniRequestResolution }, optional: true, nullable: false
 

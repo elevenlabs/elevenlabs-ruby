@@ -6,6 +6,7 @@ module Elevenlabs
       module Types
         class UpdateTicketRequest < ::Elevenlabs::Internal::Types::Model
           field :ticket_id, -> { String }, optional: false, nullable: false
+          field :archived, -> { ::Elevenlabs::CustomerSupport::Tickets::Types::UpdateTicketRequestArchived }, optional: true, nullable: true
           field :subject, -> { String }, optional: true, nullable: true
           field :status, -> { ::Elevenlabs::Types::TicketStatus }, optional: true, nullable: false
           field :priority, -> { ::Elevenlabs::Types::TicketPriority }, optional: true, nullable: false

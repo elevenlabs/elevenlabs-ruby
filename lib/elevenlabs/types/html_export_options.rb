@@ -2,10 +2,10 @@
 
 module Elevenlabs
   module Types
-    class HTMLExportOptions < ::Elevenlabs::Internal::Types::Model
+    class HtmlExportOptions < ::Elevenlabs::Internal::Types::Model
       field :include_speakers, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :include_timestamps, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
-      field :format, -> { ::Elevenlabs::Types::HTMLExportOptionsFormat }, optional: false, nullable: false
+      field :format, -> { ::Elevenlabs::Types::HtmlExportOptionsFormat }, optional: false, nullable: false
       field :segment_on_silence_longer_than_s, -> { Float }, optional: true, nullable: true
       field :max_segment_duration_s, -> { Float }, optional: true, nullable: true
       field :max_segment_chars, -> { Integer }, optional: true, nullable: true

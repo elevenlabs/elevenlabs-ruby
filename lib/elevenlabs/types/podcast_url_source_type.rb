@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module PodcastURLSourceType
+    module PodcastUrlSourceType
       extend ::Elevenlabs::Internal::Types::Enum
 
       URL = :url

@@ -4,7 +4,7 @@ module Elevenlabs
   module Types
     class AttachedSystemEvaluationRef < ::Elevenlabs::Internal::Types::Model
       field :source, -> { ::Elevenlabs::Types::AttachedSystemEvaluationRefSource }, optional: false, nullable: false
-      field :analysis_item_id, -> { ::Elevenlabs::Types::SystemEvaluationID }, optional: false, nullable: false
+      field :analysis_item_id, -> { ::Elevenlabs::Types::SystemEvaluationId }, optional: false, nullable: false
       field :scope, -> { ::Elevenlabs::Types::AnalysisScope }, optional: true, nullable: false
       # Optional relative weight for aggregate scoring.
       field :weight, -> { Float }, optional: true, nullable: true

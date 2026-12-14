@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module StatusID
+    module StatusId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

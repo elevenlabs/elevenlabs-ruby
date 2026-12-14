@@ -4,13 +4,13 @@ module Elevenlabs
   module PronunciationDictionaries
     module Rules
       module Types
-        class BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDSetRulesPost < ::Elevenlabs::Internal::Types::Model
+        class BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRulesPost < ::Elevenlabs::Internal::Types::Model
           # The id of the pronunciation dictionary
           field :pronunciation_dictionary_id, -> { String }, optional: false, nullable: false
           # List of pronunciation rules. Rule can be either:
           #     an alias rule: {'string_to_replace': 'a', 'type': 'alias', 'alias': 'b', }
           #     or a phoneme rule: {'string_to_replace': 'a', 'type': 'phoneme', 'phoneme': 'b', 'alphabet': 'ipa' }
-          field :rules, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::PronunciationDictionaries::Rules::Types::BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDSetRulesPostRulesItem] }, optional: false, nullable: false
+          field :rules, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::PronunciationDictionaries::Rules::Types::BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRulesPostRulesItem] }, optional: false, nullable: false
 
           def self.load(str)
             coerce(::JSON.parse(str, symbolize_names: true))

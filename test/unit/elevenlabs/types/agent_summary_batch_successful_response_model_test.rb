@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AgentSummaryBatchSuccessfulResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'status' => 'success', 'data' => { 'agent_id' => 'test-value', 'name' => 'test-value', 'voice_id' => 'test-value', 'tags' => ['test-value'], 'created_at_unix_secs' => 1, 'updated_at_unix_secs' => 1, 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin', 'anonymous_access_level_override' => 'admin', 'access_source' => 'creator' }, 'last_call_time_unix_secs' => 1, 'archived' => true } }
+    wire = { 'status' => 'success', 'data' => { 'agent_id' => 'test-value', 'name' => 'test-value', 'voice_id' => 'test-value', 'tags' => ['test-value'], 'created_at_unix_secs' => 1, 'updated_at_unix_secs' => 1, 'access_info' => { 'is_creator' => true, 'creator_name' => 'test-value', 'creator_email' => 'test-value', 'role' => 'admin' }, 'last_call_time_unix_secs' => 1, 'archived' => true } }
 
     instance = ::Elevenlabs::Types::AgentSummaryBatchSuccessfulResponseModel.new(wire)
 

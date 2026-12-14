@@ -5,6 +5,7 @@ module Elevenlabs
     class SessionStartedConfig < ::Elevenlabs::Internal::Types::Model
       field :sample_rate, -> { Integer }, optional: false, nullable: false
       field :num_channels, -> { Integer }, optional: true, nullable: false
+      field :use_multi_channel, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :audio_format, -> { ::Elevenlabs::Types::SessionStartedConfigAudioFormat }, optional: false, nullable: false
       field :language_code, -> { String }, optional: false, nullable: true
       field :secondary_languages, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
@@ -15,7 +16,7 @@ module Elevenlabs
       field :min_speech_duration_ms, -> { Integer }, optional: true, nullable: false
       field :min_silence_duration_ms, -> { Integer }, optional: true, nullable: false
       field :max_tokens_to_recompute, -> { Integer }, optional: true, nullable: false
-      field :model_id, -> { ::Elevenlabs::Types::SessionStartedConfigModelID }, optional: true, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::SessionStartedConfigModelId }, optional: true, nullable: false
       field :disable_logging, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :include_timestamps, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :include_language_detection, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

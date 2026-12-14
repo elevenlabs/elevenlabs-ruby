@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module Branches
       module Types
-        class BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIDBranchesBranchIDRebasePost < ::Elevenlabs::Internal::Types::Model
+        class BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost < ::Elevenlabs::Internal::Types::Model
           # The id of an agent. This is returned on agent creation.
           field :agent_id, -> { String }, optional: false, nullable: false
           # Unique identifier for the source branch to merge from.

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class ConversationalConfigAPIModelWorkflowOverrideInput < ::Elevenlabs::Internal::Types::Model
+    class ConversationalConfigApiModelWorkflowOverrideInput < ::Elevenlabs::Internal::Types::Model
       # Configuration for conversational transcription
       field :asr, -> { ::Elevenlabs::Types::AsrConversationalConfigWorkflowOverride }, optional: true, nullable: true
       # Configuration for turn detection
@@ -16,7 +16,7 @@ module Elevenlabs
       # Configuration for voice activity detection
       field :vad, -> { ::Elevenlabs::Types::VadConfigWorkflowOverride }, optional: true, nullable: true
       # Agent specific configuration
-      field :agent, -> { ::Elevenlabs::Types::AgentConfigAPIModelWorkflowOverrideInput }, optional: true, nullable: true
+      field :agent, -> { ::Elevenlabs::Types::AgentConfigApiModelWorkflowOverrideInput }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module BytedanceSeedream5ProRequestModelID
+    module BytedanceSeedream5ProRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       BYTEDANCE_SEEDREAM_5_PRO = :'bytedance-seedream-5-pro'

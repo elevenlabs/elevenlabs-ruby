@@ -35,7 +35,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -69,7 +69,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -102,7 +102,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -133,7 +133,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Internal::Types::Hash[String, String].coerce(::JSON.parse(body, symbolize_names: false)) }
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -141,7 +141,7 @@ module Elevenlabs
         # Add a URL as a knowledge source
         #
         # @param xi_workspace_id [String] The customer workspace a reseller's API key acts on.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::KnowledgeSources::Types::AddURLRequest}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Reception::KnowledgeSources::Types::AddUrlRequest}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::ReceptionKnowledgeSource]
         # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
@@ -149,7 +149,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           headers = {}
           headers['xi-workspace-id'] = ::Elevenlabs::Internal::Types::Utils.simple_param(params[:xi_workspace_id]) if params.key?(:xi_workspace_id)
-          request_body = ::Elevenlabs::Reception::KnowledgeSources::Types::AddURLRequest.new(params.except(:xi_workspace_id))
+          request_body = ::Elevenlabs::Reception::KnowledgeSources::Types::AddUrlRequest.new(params.except(:xi_workspace_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -167,7 +167,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module LiteralJSONSchemaPropertyConstantValue
+    module LiteralJsonSchemaPropertyConstantValue
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { String }

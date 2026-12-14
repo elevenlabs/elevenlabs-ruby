@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class GetAnalysisItemDependentAgentsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'agents' => [{ 'referenced_resource_ids' => ['test-value'], 'id' => 'test-value', 'name' => 'test-value', 'type' => 'available', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'branches' => [{ 'agent_id' => 'test-value', 'agent_name' => 'test-value', 'branch_id' => 'test-value', 'branch_name' => 'test-value', 'is_main' => true }], 'next_cursor' => 'test-value', 'has_more' => true }
+    wire = { 'agents' => [{ 'referenced_resource_ids' => ['test-value'], 'id' => 'test-value', 'name' => 'test-value', 'created_at_unix_secs' => 1, 'access_level' => 'admin' }], 'branches' => [{ 'agent_id' => 'test-value', 'agent_name' => 'test-value', 'branch_id' => 'test-value', 'branch_name' => 'test-value', 'is_main' => true }], 'next_cursor' => 'test-value', 'has_more' => true }
 
     instance = ::Elevenlabs::Types::GetAnalysisItemDependentAgentsResponseModel.new(wire)
 

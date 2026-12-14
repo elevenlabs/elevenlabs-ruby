@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module Tests
       module Types
-        class ListTestsByIDsRequestModel < ::Elevenlabs::Internal::Types::Model
+        class ListTestsByIdsRequestModel < ::Elevenlabs::Internal::Types::Model
           # List of test IDs to fetch. No duplicates allowed. Prefer at most 1000 IDs per request.
           field :test_ids, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 

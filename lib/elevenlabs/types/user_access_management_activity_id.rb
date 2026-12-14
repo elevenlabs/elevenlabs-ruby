@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module UserAccessManagementActivityID
+    module UserAccessManagementActivityId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V0 = 0

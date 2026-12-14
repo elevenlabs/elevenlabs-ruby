@@ -44,7 +44,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -52,7 +52,7 @@ module Elevenlabs
         # Create a new branch from a given version of any branch
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyCreateANewBranchV1ConvaiAgentsAgentIDBranchesPost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::CreateAgentBranchResponseModel]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -60,7 +60,7 @@ module Elevenlabs
         def create(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::Branches::Types::BodyCreateANewBranchV1ConvaiAgentsAgentIDBranchesPost.new(params.except(:agent_id))
+          request_body = ::Elevenlabs::Agents::Branches::Types::BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost.new(params.except(:agent_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -77,7 +77,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -108,7 +108,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -117,7 +117,7 @@ module Elevenlabs
         #
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param branch_id [String] Unique identifier for the branch.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyUpdateAgentBranchV1ConvaiAgentsAgentIDBranchesBranchIDPatch}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::AgentBranchResponse]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -126,7 +126,7 @@ module Elevenlabs
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :agent_id' if params[:agent_id].to_s.empty?
           raise ArgumentError, 'missing keyword: :branch_id' if params[:branch_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::Branches::Types::BodyUpdateAgentBranchV1ConvaiAgentsAgentIDBranchesBranchIDPatch.new(params.except(:agent_id, :branch_id))
+          request_body = ::Elevenlabs::Agents::Branches::Types::BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch.new(params.except(:agent_id, :branch_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -143,7 +143,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -182,7 +182,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -192,7 +192,7 @@ module Elevenlabs
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param source_branch_id [String] Unique identifier for the source branch to merge from.
         # @param target_branch_id [String] The ID of the target branch to merge into.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIDBranchesSourceBranchIDMergePost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [Object]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -203,7 +203,7 @@ module Elevenlabs
           raise ArgumentError, 'missing keyword: :source_branch_id' if params[:source_branch_id].to_s.empty?
           query_params = {}
           query_params['target_branch_id'] = params[:target_branch_id] if params.key?(:target_branch_id)
-          request_body = ::Elevenlabs::Agents::Branches::Types::BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIDBranchesSourceBranchIDMergePost.new(params.except(:agent_id, :source_branch_id, :target_branch_id))
+          request_body = ::Elevenlabs::Agents::Branches::Types::BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost.new(params.except(:agent_id, :source_branch_id, :target_branch_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -219,7 +219,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::JSON.parse(body) }
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -256,7 +256,7 @@ module Elevenlabs
             result
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end
@@ -266,7 +266,7 @@ module Elevenlabs
         # @param agent_id [String] The id of an agent. This is returned on agent creation.
         # @param branch_id [String] Unique identifier for the source branch to merge from.
         # @param source_branch_id [String, nil] The ID of the branch to pull changes from. Defaults to the agent's main branch.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIDBranchesBranchIDRebasePost}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Branches::Types::BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [Object]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -277,7 +277,7 @@ module Elevenlabs
           raise ArgumentError, 'missing keyword: :branch_id' if params[:branch_id].to_s.empty?
           query_params = {}
           query_params['source_branch_id'] = params[:source_branch_id] if params.key?(:source_branch_id)
-          request_body = ::Elevenlabs::Agents::Branches::Types::BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIDBranchesBranchIDRebasePost.new(params.except(:agent_id, :branch_id, :source_branch_id))
+          request_body = ::Elevenlabs::Agents::Branches::Types::BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost.new(params.except(:agent_id, :branch_id, :source_branch_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -293,7 +293,7 @@ module Elevenlabs
             ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::JSON.parse(body) }
           else
             error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+            error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
             raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
           end
         end

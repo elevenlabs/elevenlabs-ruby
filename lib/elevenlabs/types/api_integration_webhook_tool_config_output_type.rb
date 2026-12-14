@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationWebhookToolConfigOutputType
+    module ApiIntegrationWebhookToolConfigOutputType
       extend ::Elevenlabs::Internal::Types::Enum
 
       API_INTEGRATION_WEBHOOK = :api_integration_webhook

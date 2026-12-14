@@ -30,6 +30,10 @@ module Elevenlabs
       field :conversation_initiation_source, -> { ::Elevenlabs::Types::ConversationInitiationSource }, optional: true, nullable: false
       field :tool_names, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
       field :direction, -> { ::Elevenlabs::Types::TelephonyDirection }, optional: true, nullable: false
+      # The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+      field :user_phone_number, -> { String }, optional: true, nullable: true
+      # The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+      field :agent_phone_number, -> { String }, optional: true, nullable: true
       field :rating, -> { Float }, optional: true, nullable: true
       field :sentiment_analysis, -> { ::Elevenlabs::Types::ConversationSentimentAnalysis }, optional: true, nullable: true
       field :data_collection_results, -> { Object }, optional: true, nullable: true

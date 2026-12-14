@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GetKnowledgeBaseURLResponseModelType
+    module GetKnowledgeBaseUrlResponseModelType
       extend ::Elevenlabs::Internal::Types::Enum
 
       URL = :url

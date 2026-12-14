@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationWebhookOverridesRequestHeadersValue
+    module ApiIntegrationWebhookOverridesRequestHeadersValue
       extend ::Elevenlabs::Internal::Types::Union
 
       member -> { String }

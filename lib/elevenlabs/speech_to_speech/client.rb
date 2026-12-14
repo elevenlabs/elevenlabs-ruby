@@ -47,6 +47,12 @@ module Elevenlabs
         body.add(name: 'seed', value: params[:seed]) if params.key?(:seed)
         body.add(name: 'remove_background_noise', value: params[:remove_background_noise]) if params.key?(:remove_background_noise)
         body.add(name: 'file_format', value: params[:file_format]) if params.key?(:file_format)
+        body.add(name: 'voice_changer_mode', value: params[:voice_changer_mode]) if params.key?(:voice_changer_mode)
+        body.add(name: 'pitch_shift_semitones', value: params[:pitch_shift_semitones]) if params.key?(:pitch_shift_semitones)
+        body.add(name: 'accent_strength', value: params[:accent_strength]) if params.key?(:accent_strength)
+        body.add(name: 'melody_strength', value: params[:melody_strength]) if params.key?(:melody_strength)
+        body.add(name: 'cadence_strength', value: params[:cadence_strength]) if params.key?(:cadence_strength)
+        body.add(name: 'target_accent', value: params[:target_accent]) if params.key?(:target_accent)
         request = ::Elevenlabs::Internal::Multipart::Request.new(
           base_url: request_options[:base_url],
           method: 'POST',
@@ -58,7 +64,7 @@ module Elevenlabs
         ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
           code = response.code.to_i
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -101,6 +107,12 @@ module Elevenlabs
         body.add(name: 'seed', value: params[:seed]) if params.key?(:seed)
         body.add(name: 'remove_background_noise', value: params[:remove_background_noise]) if params.key?(:remove_background_noise)
         body.add(name: 'file_format', value: params[:file_format]) if params.key?(:file_format)
+        body.add(name: 'voice_changer_mode', value: params[:voice_changer_mode]) if params.key?(:voice_changer_mode)
+        body.add(name: 'pitch_shift_semitones', value: params[:pitch_shift_semitones]) if params.key?(:pitch_shift_semitones)
+        body.add(name: 'accent_strength', value: params[:accent_strength]) if params.key?(:accent_strength)
+        body.add(name: 'melody_strength', value: params[:melody_strength]) if params.key?(:melody_strength)
+        body.add(name: 'cadence_strength', value: params[:cadence_strength]) if params.key?(:cadence_strength)
+        body.add(name: 'target_accent', value: params[:target_accent]) if params.key?(:target_accent)
         request = ::Elevenlabs::Internal::Multipart::Request.new(
           base_url: request_options[:base_url],
           method: 'POST',
@@ -112,7 +124,7 @@ module Elevenlabs
         ::Elevenlabs::Internal::Http::ByteStream.decode(@client, request) do |response|
           code = response.code.to_i
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end

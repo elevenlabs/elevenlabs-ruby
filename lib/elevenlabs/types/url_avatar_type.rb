@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module URLAvatarType
+    module UrlAvatarType
       extend ::Elevenlabs::Internal::Types::Enum
 
       URL = :url

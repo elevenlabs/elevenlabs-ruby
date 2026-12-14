@@ -37,7 +37,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -66,7 +66,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -104,7 +104,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -172,7 +172,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -205,7 +205,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -214,7 +214,7 @@ module Elevenlabs
       #
       # @param public_user_id [String] Public user ID used to publicly identify ElevenLabs users.
       # @param voice_id [String] ID of the voice to be used. You can use the [Get voices](/docs/api-reference/voices/search) endpoint list all the available voices.
-      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Types::BodyAddSharedVoiceV1VoicesAddPublicUserIDVoiceIDPost}.
+      # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Voices::Types::BodyAddSharedVoiceV1VoicesAddPublicUserIdVoiceIdPost}.
       # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
       # @return [::Elevenlabs::Types::AddVoiceResponseModel]
       # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -223,7 +223,7 @@ module Elevenlabs
         params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
         raise ArgumentError, 'missing keyword: :public_user_id' if params[:public_user_id].to_s.empty?
         raise ArgumentError, 'missing keyword: :voice_id' if params[:voice_id].to_s.empty?
-        request_body = ::Elevenlabs::Voices::Types::BodyAddSharedVoiceV1VoicesAddPublicUserIDVoiceIDPost.new(params.except(:public_user_id, :voice_id))
+        request_body = ::Elevenlabs::Voices::Types::BodyAddSharedVoiceV1VoicesAddPublicUserIdVoiceIdPost.new(params.except(:public_user_id, :voice_id))
         request_body.validate! if request_body.respond_to?(:validate!)
         request = ::Elevenlabs::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
@@ -240,7 +240,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -290,7 +290,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end
@@ -354,7 +354,7 @@ module Elevenlabs
           result
         else
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
       end

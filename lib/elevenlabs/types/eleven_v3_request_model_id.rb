@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module ElevenV3RequestModelID
+    module ElevenV3RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       ELEVEN_V3 = :eleven_v3

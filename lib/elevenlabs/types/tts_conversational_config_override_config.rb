@@ -17,6 +17,8 @@ module Elevenlabs
       field :similarity_boost, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Whether to allow overriding the clone_strength field.
       field :clone_strength, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+      # Whether to allow overriding the gain_db field.
+      field :gain_db, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Whether to allow overriding the pronunciation_dictionary_locators field.
       field :pronunciation_dictionary_locators, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 

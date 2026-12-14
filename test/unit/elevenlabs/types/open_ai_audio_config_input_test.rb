@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class OpenAiAudioConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'input' => { 'format' => { 'type' => 'audio/pcm', 'rate' => 1 }, 'transcription' => { 'language' => 'test-value' }, 'turn_detection' => { 'type' => 'semantic_vad', 'eagerness' => 'low', 'create_response' => true, 'interrupt_response' => true, 'threshold' => 1, 'prefix_padding_ms' => 1, 'silence_duration_ms' => 1, 'turn_timeout' => 1 }, 'pacing' => 'realtime' }, 'output' => { 'format' => { 'type' => 'audio/pcm' }, 'voice' => 'test-value' } }
+    wire = { 'input' => { 'format' => { 'rate' => 1 }, 'transcription' => { 'language' => 'test-value' }, 'turn_detection' => { 'create_response' => true, 'interrupt_response' => true, 'threshold' => 1, 'prefix_padding_ms' => 1, 'silence_duration_ms' => 1, 'turn_timeout' => 1 }, 'pacing' => 'realtime' }, 'output' => { 'format' => {}, 'voice' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::OpenAiAudioConfigInput.new(wire)
 

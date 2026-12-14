@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module Veo31RequestModelID
+    module Veo31RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       VEO_3_1_GENERATE_001 = :'veo-3.1-generate-001'

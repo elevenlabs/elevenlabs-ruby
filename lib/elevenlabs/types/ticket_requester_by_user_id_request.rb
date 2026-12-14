@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class TicketRequesterByUserIDRequest < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::TicketRequesterByUserIDRequestType }, optional: true, nullable: false
+    class TicketRequesterByUserIdRequest < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::TicketRequesterByUserIdRequestType }, optional: true, nullable: false
       field :value, -> { String }, optional: false, nullable: false
 
       def validate!

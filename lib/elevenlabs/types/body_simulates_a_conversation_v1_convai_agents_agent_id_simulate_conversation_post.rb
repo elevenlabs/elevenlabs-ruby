@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodySimulatesAConversationV1ConvaiAgentsAgentIDSimulateConversationPost < ::Elevenlabs::Internal::Types::Model
+    class BodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost < ::Elevenlabs::Internal::Types::Model
       # A specification that will be used to simulate a conversation between an agent and an AI user.
       field :simulation_specification, -> { ::Elevenlabs::Types::ConversationSimulationSpecification }, optional: false, nullable: false
       # A list of evaluation criteria to test

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module GptImage1RequestModelID
+    module GptImage1RequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       GPT_IMAGE_1 = :'gpt-image-1'

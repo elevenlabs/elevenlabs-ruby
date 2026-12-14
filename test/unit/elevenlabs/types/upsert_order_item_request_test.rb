@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class UpsertOrderItemRequestTest < Minitest::Test
   def test_round_trip
-    wire = { 'item' => { 'kind' => 'dub', 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'item_id' => 'test-value' }
+    wire = { 'item' => { 'media_id' => 'test-value', 'source_language' => 'test-value', 'destination_languages' => ['test-value'], 'include_captions' => true, 'include_source_captions' => true, 'instructions' => 'test-value', 'captions_sdh' => true }, 'item_id' => 'test-value' }
 
     instance = ::Elevenlabs::Types::UpsertOrderItemRequest.new(wire)
 

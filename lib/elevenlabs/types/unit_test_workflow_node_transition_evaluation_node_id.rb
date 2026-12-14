@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class UnitTestWorkflowNodeTransitionEvaluationNodeID < ::Elevenlabs::Internal::Types::Model
-      field :type, -> { ::Elevenlabs::Types::UnitTestWorkflowNodeTransitionEvaluationNodeIDType }, optional: true, nullable: false
+    class UnitTestWorkflowNodeTransitionEvaluationNodeId < ::Elevenlabs::Internal::Types::Model
+      field :type, -> { ::Elevenlabs::Types::UnitTestWorkflowNodeTransitionEvaluationNodeIdType }, optional: true, nullable: false
       # The ID of the agent whose workflow contains the target node.
       field :agent_id, -> { String }, optional: false, nullable: false
       # The ID of the workflow node that the agent should transition to.

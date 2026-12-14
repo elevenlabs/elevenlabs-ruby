@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module Veo31FastRequestModelID
+    module Veo31FastRequestModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       VEO_3_1_FAST_GENERATE_001 = :'veo-3.1-fast-generate-001'

@@ -4,7 +4,7 @@ module Elevenlabs
   module ServiceAccounts
     module APIKeys
       module Types
-        class DisableAPIKeysRequest < ::Elevenlabs::Internal::Types::Model
+        class DisableApiKeysRequest < ::Elevenlabs::Internal::Types::Model
           field :service_account_user_id, -> { String }, optional: false, nullable: false
 
           field :api_key_id, -> { String }, optional: false, nullable: false

@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class PhoneChannelConfigInputTest < Minitest::Test
   def test_round_trip
-    wire = { 'channel' => 'phone', 'agent_phone_number_id' => 'test-value', 'mode_config' => { 'ringing_timeout_secs' => 1, 'twilio_call_recording_enabled' => true, 'twilio_machine_detection' => { 'mode' => 'enable', 'actions' => [{ 'action' => 'hang_up', 'answered_by' => ['human'] }] }, 'mode' => 'voice' } }
+    wire = { 'channel' => 'phone', 'agent_phone_number_id' => 'test-value', 'mode_config' => { 'ringing_timeout_secs' => 1, 'twilio_call_recording_enabled' => true, 'twilio_machine_detection' => {}, 'mode' => 'voice' } }
 
     instance = ::Elevenlabs::Types::PhoneChannelConfigInput.new(wire)
 

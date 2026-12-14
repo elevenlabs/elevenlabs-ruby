@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class PromptAgentAPIModelOverrideInput < ::Elevenlabs::Internal::Types::Model
+    class PromptAgentApiModelOverrideInput < ::Elevenlabs::Internal::Types::Model
       # The prompt for the agent
       field :prompt, -> { String }, optional: true, nullable: true
       # The LLM to query with the prompt and the chat history. If using data residency, the LLM must be supported in the data residency environment

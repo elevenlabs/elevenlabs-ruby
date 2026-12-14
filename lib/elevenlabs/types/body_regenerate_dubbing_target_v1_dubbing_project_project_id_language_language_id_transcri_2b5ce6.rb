@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    module BodyRegenerateDubbingTargetV1DubbingProjectProjectIDLanguageLanguageIDTranscriptRegeneratePost
-      # BodyRegenerateDubbingTargetV1DubbingProjectProjectIDLanguageLanguageIDTranscriptRegeneratePost is an alias for Object
+    module BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+      # BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost is an alias for Object
 
       # @option str [String]
       #

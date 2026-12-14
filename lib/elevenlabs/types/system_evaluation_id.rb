@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SystemEvaluationID
+    module SystemEvaluationId
       extend ::Elevenlabs::Internal::Types::Enum
 
       V_SYSTEM_EVAL_CRITERIA_SENTIMENT = :__system_eval_criteria_sentiment

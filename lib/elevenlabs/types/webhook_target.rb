@@ -7,7 +7,7 @@ module Elevenlabs
 
       discriminant :type
       member -> { ::Elevenlabs::Types::WebhookTargetAll }, key: 'all'
-      member -> { ::Elevenlabs::Types::WebhookTargetIDs }, key: 'ids'
+      member -> { ::Elevenlabs::Types::WebhookTargetIds }, key: 'ids'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

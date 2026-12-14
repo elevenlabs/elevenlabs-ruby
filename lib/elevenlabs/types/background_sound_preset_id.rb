@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module BackgroundSoundPresetID
+    module BackgroundSoundPresetId
       extend ::Elevenlabs::Internal::Types::Enum
 
       OFFICE2 = :office2

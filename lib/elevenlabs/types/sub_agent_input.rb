@@ -14,7 +14,7 @@ module Elevenlabs
       # What the agent is for. Shown to the LLM when it picks an agent.
       field :description, -> { String }, optional: false, nullable: false
       # Values passed to the agent as dynamic variables.
-      field :parameters, -> { ::Elevenlabs::Types::ObjectJSONSchemaPropertyInput }, optional: true, nullable: true
+      field :parameters, -> { ::Elevenlabs::Types::ObjectJsonSchemaPropertyInput }, optional: true, nullable: true
 
       def validate!
         ::Elevenlabs::Validator.validate_integer!(timeout_secs, 'timeout_secs', min: 10, max: 3600)

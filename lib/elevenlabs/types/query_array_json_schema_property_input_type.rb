@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module QueryArrayJSONSchemaPropertyInputType
+    module QueryArrayJsonSchemaPropertyInputType
       extend ::Elevenlabs::Internal::Types::Enum
 
       ARRAY = :array

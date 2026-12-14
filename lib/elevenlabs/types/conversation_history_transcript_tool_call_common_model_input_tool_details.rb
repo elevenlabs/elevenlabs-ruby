@@ -6,7 +6,7 @@ module Elevenlabs
       extend ::Elevenlabs::Internal::Types::Union
 
       discriminant :type
-      member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallAPIIntegrationWebhookDetailsInput }, key: 'api_integration_webhook'
+      member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInput }, key: 'api_integration_webhook'
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallClientDetails }, key: 'client'
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallMcpDetails }, key: 'mcp'
       member -> { ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallWebhookDetails }, key: 'webhook'

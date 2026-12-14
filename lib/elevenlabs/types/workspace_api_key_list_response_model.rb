@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class WorkspaceAPIKeyListResponseModel < ::Elevenlabs::Internal::Types::Model
-      field :api_keys, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkspaceAPIKeyResponseModel] }, optional: false, nullable: false, api_name: 'api-keys'
+    class WorkspaceApiKeyListResponseModel < ::Elevenlabs::Internal::Types::Model
+      field :api_keys, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::WorkspaceApiKeyResponseModel] }, optional: false, nullable: false, api_name: 'api-keys'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

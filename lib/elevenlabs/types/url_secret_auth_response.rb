@@ -2,9 +2,9 @@
 
 module Elevenlabs
   module Types
-    class URLSecretAuthResponse < ::Elevenlabs::Internal::Types::Model
+    class UrlSecretAuthResponse < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
-      field :auth_type, -> { ::Elevenlabs::Types::URLSecretAuthResponseAuthType }, optional: true, nullable: false
+      field :auth_type, -> { ::Elevenlabs::Types::UrlSecretAuthResponseAuthType }, optional: true, nullable: false
       field :provider, -> { String }, optional: false, nullable: false
       field :id, -> { String }, optional: false, nullable: false
       field :used_by, -> { ::Elevenlabs::Types::AuthConnectionDependencies }, optional: true, nullable: false

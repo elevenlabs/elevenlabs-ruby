@@ -17,6 +17,28 @@ module Elevenlabs
       )
     end
 
+    # @param ticket_id [String]
+    # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+    # @return [nil]
+    # @raise [ArgumentError] A required path parameter is missing or empty.
+    # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
+    def delete_v1_support_tickets_ticket_id(request_options: {}, **params)
+      params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
+      raise ArgumentError, 'missing keyword: :ticket_id' if params[:ticket_id].to_s.empty?
+      request = ::Elevenlabs::Internal::JSON::Request.new(
+        base_url: request_options[:base_url],
+        method: 'DELETE',
+        path: "v1/support/tickets/#{URI.encode_uri_component(params[:ticket_id].to_s)}",
+        request_options: request_options,
+      )
+      response = @raw_client.send(request)
+      code = response.code.to_i
+      return if code.between?(200, 299)
+
+      error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
+      raise error_class.new(response.body, code: code, headers: response.to_hash)
+    end
+
     def history
       @history ||= History::Client.new(client: @raw_client)
     end

@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module WebhookToolAPISchemaConfigInputContentType
+    module WebhookToolApiSchemaConfigInputContentType
       extend ::Elevenlabs::Internal::Types::Enum
 
       APPLICATION_JSON = :'application/json'

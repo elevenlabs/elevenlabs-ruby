@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class DubbingTranscriptsResponseModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'transcript_format' => 'srt', 'srt' => 'test-value', 'webvtt' => 'test-value', 'json' => { 'language' => 'test-value', 'utterances' => [{ 'text' => 'test-value', 'speaker_id' => 'test-value', 'start_s' => 1, 'end_s' => 1, 'words' => [{ 'text' => 'test-value', 'word_type' => 'test-value', 'start_s' => 1, 'end_s' => 1, 'characters' => [{ 'text' => 'test-value', 'start_s' => 1, 'end_s' => 1 }] }] }] } }
+    wire = { 'transcript_format' => 'srt', 'srt' => 'test-value', 'webvtt' => 'test-value', 'json' => { 'language' => 'test-value', 'utterances' => [{ 'text' => 'test-value', 'speaker_id' => 'test-value', 'start_s' => 1, 'end_s' => 1 }] } }
 
     instance = ::Elevenlabs::Types::DubbingTranscriptsResponseModel.new(wire)
 

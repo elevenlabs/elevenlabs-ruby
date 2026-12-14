@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module HTMLExportOptionsFormat
+    module HtmlExportOptionsFormat
       extend ::Elevenlabs::Internal::Types::Enum
 
       HTML = :html

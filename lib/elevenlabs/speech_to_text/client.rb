@@ -62,7 +62,7 @@ module Elevenlabs
         code = response.code.to_i
         unless code.between?(200, 299)
           error_class = ::Elevenlabs::Errors::ResponseError.subclass_for_code(code)
-          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HTTPValidationError }[code])
+          error_body = ::Elevenlabs::Errors::ResponseError.load_body(response.body, { 422 => ::Elevenlabs::Types::HttpValidationError }[code])
           raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
         end
         case code
@@ -77,10 +77,11 @@ module Elevenlabs
 
       # Opens a WebSocket connection to the `speech_to_text` channel.
       #
-      # @param model_id [Elevenlabs::V1SpeechToTextRealtime::Types::SpeechToTextRealtimeModelID]
+      # @param model_id [Elevenlabs::V1SpeechToTextRealtime::Types::SpeechToTextRealtimeModelId]
       # @param token [String, nil]
       # @param audio_format [String, nil]
       # @param num_channels [Integer, nil]
+      # @param use_multi_channel [Elevenlabs::Internal::Types::Boolean, nil]
       # @param language_code [String, nil]
       # @param secondary_languages [Elevenlabs::Internal::Types::Array[String], nil]
       # @param commit_strategy [Elevenlabs::V1SpeechToTextRealtime::Types::SpeechToTextRealtimeCommitStrategy, nil]
@@ -110,12 +111,12 @@ module Elevenlabs
       #   `:additional_headers` and `:additional_query_parameters` are added to the handshake.
       # @yieldparam socket [SpeechToTextSocket] The connected socket; it is closed when the block returns.
       # @return [SpeechToTextSocket, Object] The connected socket, or the block's value when a block is given.
-      def realtime(model_id:, token: nil, audio_format: nil, num_channels: nil, language_code: nil, secondary_languages: nil, commit_strategy: nil, vad_threshold: nil, vad_silence_threshold_secs: nil, min_speech_duration_ms: nil, min_silence_duration_ms: nil, include_timestamps: nil, include_language_detection: nil, keyterms: nil, no_verbatim: nil, multilang_mode: nil, diarize: nil, infer_speaker_names: nil, entity_detection: nil, entity_redaction: nil, entity_redaction_mode: nil, transcript_edit: nil, filter_background_audio: nil, keepalive_interval_ms: nil, enable_logging: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
+      def realtime(model_id:, token: nil, audio_format: nil, num_channels: nil, use_multi_channel: nil, language_code: nil, secondary_languages: nil, commit_strategy: nil, vad_threshold: nil, vad_silence_threshold_secs: nil, min_speech_duration_ms: nil, min_silence_duration_ms: nil, include_timestamps: nil, include_language_detection: nil, keyterms: nil, no_verbatim: nil, multilang_mode: nil, diarize: nil, infer_speaker_names: nil, entity_detection: nil, entity_redaction: nil, entity_redaction_mode: nil, transcript_edit: nil, filter_background_audio: nil, keepalive_interval_ms: nil, enable_logging: nil, reconnect: nil, connect_timeout: nil, request_options: {}, &block)
         SpeechToTextSocket.connect(
           url: ::Elevenlabs::Internal::WebSocket::Handshake.url(
             base_url: request_options[:base_url] || @client.websocket_base_url || @client.base_url || '',
             path: '/v1/speech-to-text/realtime',
-            query: { 'model_id' => model_id, 'token' => token, 'audio_format' => audio_format, 'num_channels' => num_channels, 'language_code' => language_code, 'secondary_languages' => secondary_languages, 'commit_strategy' => commit_strategy, 'vad_threshold' => vad_threshold, 'vad_silence_threshold_secs' => vad_silence_threshold_secs, 'min_speech_duration_ms' => min_speech_duration_ms, 'min_silence_duration_ms' => min_silence_duration_ms, 'include_timestamps' => include_timestamps, 'include_language_detection' => include_language_detection, 'keyterms' => keyterms, 'no_verbatim' => no_verbatim, 'multilang_mode' => multilang_mode, 'diarize' => diarize, 'infer_speaker_names' => infer_speaker_names, 'entity_detection' => entity_detection, 'entity_redaction' => entity_redaction, 'entity_redaction_mode' => entity_redaction_mode, 'transcript_edit' => transcript_edit, 'filter_background_audio' => filter_background_audio, 'keepalive_interval_ms' => keepalive_interval_ms, 'enable_logging' => enable_logging },
+            query: { 'model_id' => model_id, 'token' => token, 'audio_format' => audio_format, 'num_channels' => num_channels, 'use_multi_channel' => use_multi_channel, 'language_code' => language_code, 'secondary_languages' => secondary_languages, 'commit_strategy' => commit_strategy, 'vad_threshold' => vad_threshold, 'vad_silence_threshold_secs' => vad_silence_threshold_secs, 'min_speech_duration_ms' => min_speech_duration_ms, 'min_silence_duration_ms' => min_silence_duration_ms, 'include_timestamps' => include_timestamps, 'include_language_detection' => include_language_detection, 'keyterms' => keyterms, 'no_verbatim' => no_verbatim, 'multilang_mode' => multilang_mode, 'diarize' => diarize, 'infer_speaker_names' => infer_speaker_names, 'entity_detection' => entity_detection, 'entity_redaction' => entity_redaction, 'entity_redaction_mode' => entity_redaction_mode, 'transcript_edit' => transcript_edit, 'filter_background_audio' => filter_background_audio, 'keepalive_interval_ms' => keepalive_interval_ms, 'enable_logging' => enable_logging },
             client_query: @client.websocket_query,
             request_options: request_options,
           ),

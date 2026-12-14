@@ -21,7 +21,7 @@ module Elevenlabs
       # The aspect ratio of the output image.
       field :aspect_ratio, -> { ::Elevenlabs::Types::GptImage15RequestAspectRatio }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::GptImage15RequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::GptImage15RequestModelId }, optional: false, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(images, 'images', max_items: 5)

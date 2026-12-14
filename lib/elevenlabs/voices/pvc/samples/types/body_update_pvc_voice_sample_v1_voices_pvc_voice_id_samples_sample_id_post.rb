@@ -5,7 +5,7 @@ module Elevenlabs
     module Pvc
       module Samples
         module Types
-          class BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIDSamplesSampleIDPost < ::Elevenlabs::Internal::Types::Model
+          class BodyUpdatePvcVoiceSampleV1VoicesPvcVoiceIdSamplesSampleIdPost < ::Elevenlabs::Internal::Types::Model
             # Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
             field :voice_id, -> { String }, optional: false, nullable: false
             # Sample ID to be used

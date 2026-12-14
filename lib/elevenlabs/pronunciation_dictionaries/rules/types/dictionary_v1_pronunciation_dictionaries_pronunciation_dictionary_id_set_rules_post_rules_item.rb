@@ -4,7 +4,7 @@ module Elevenlabs
   module PronunciationDictionaries
     module Rules
       module Types
-        module BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDSetRulesPostRulesItem
+        module BodySetRulesOnThePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdSetRulesPostRulesItem
           extend ::Elevenlabs::Internal::Types::Union
 
           discriminant :type

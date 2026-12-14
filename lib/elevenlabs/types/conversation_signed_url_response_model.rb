@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class ConversationSignedURLResponseModel < ::Elevenlabs::Internal::Types::Model
+    class ConversationSignedUrlResponseModel < ::Elevenlabs::Internal::Types::Model
       field :signed_url, -> { String }, optional: false, nullable: false
 
       def self.load(str)

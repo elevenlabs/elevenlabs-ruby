@@ -16,6 +16,8 @@ module Elevenlabs
       field :privacy, -> { ::Elevenlabs::Types::PrivacyConfigOutput }, optional: false, nullable: false
       field :call_limits, -> { ::Elevenlabs::Types::AgentCallLimits }, optional: false, nullable: false
       field :auth, -> { ::Elevenlabs::Types::SpeechEngineAuthConfig }, optional: false, nullable: false
+      # Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs.
+      field :upstream_auth, -> { ::Elevenlabs::Types::SpeechEngineUpstreamAuthConfig }, optional: true, nullable: false
       # ISO language code used by the speech engine (e.g. 'en')
       field :language, -> { String }, optional: false, nullable: false
       # Time in seconds to wait for the upstream speech engine endpoint to respond before the attempt is abandoned and retried. Must be between 2 and 15 seconds.

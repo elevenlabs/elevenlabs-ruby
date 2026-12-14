@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class BodyTranscribesSegmentsV1DubbingResourceDubbingIDTranscribePost < ::Elevenlabs::Internal::Types::Model
+    class BodyTranscribesSegmentsV1DubbingResourceDubbingIdTranscribePost < ::Elevenlabs::Internal::Types::Model
       # Transcribe this specific list of segments.
       field :segments, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: false, nullable: false
 

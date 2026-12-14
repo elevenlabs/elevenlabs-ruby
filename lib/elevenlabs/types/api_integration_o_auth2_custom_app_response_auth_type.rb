@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationOAuth2CustomAppResponseAuthType
+    module ApiIntegrationOAuth2CustomAppResponseAuthType
       extend ::Elevenlabs::Internal::Types::Enum
 
       API_INTEGRATION_OAUTH2_CUSTOM_APP = :api_integration_oauth2_custom_app

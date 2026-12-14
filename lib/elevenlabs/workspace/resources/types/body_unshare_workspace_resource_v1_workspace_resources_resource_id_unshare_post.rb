@@ -4,7 +4,7 @@ module Elevenlabs
   module Workspace
     module Resources
       module Types
-        class BodyUnshareWorkspaceResourceV1WorkspaceResourcesResourceIDUnsharePost < ::Elevenlabs::Internal::Types::Model
+        class BodyUnshareWorkspaceResourceV1WorkspaceResourcesResourceIdUnsharePost < ::Elevenlabs::Internal::Types::Model
           # The ID of the target resource.
           field :resource_id, -> { String }, optional: false, nullable: false
           # Resource types that can be shared in the workspace. The name always need to match the collection names

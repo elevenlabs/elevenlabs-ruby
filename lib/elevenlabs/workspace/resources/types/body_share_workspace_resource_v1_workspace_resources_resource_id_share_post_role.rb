@@ -4,7 +4,7 @@ module Elevenlabs
   module Workspace
     module Resources
       module Types
-        module BodyShareWorkspaceResourceV1WorkspaceResourcesResourceIDSharePostRole
+        module BodyShareWorkspaceResourceV1WorkspaceResourcesResourceIdSharePostRole
           extend ::Elevenlabs::Internal::Types::Enum
 
           ADMIN = :admin

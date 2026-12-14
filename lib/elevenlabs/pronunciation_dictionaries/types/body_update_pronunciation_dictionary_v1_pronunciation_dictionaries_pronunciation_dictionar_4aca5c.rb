@@ -3,7 +3,7 @@
 module Elevenlabs
   module PronunciationDictionaries
     module Types
-      class BodyUpdatePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIDPatch < ::Elevenlabs::Internal::Types::Model
+      class BodyUpdatePronunciationDictionaryV1PronunciationDictionariesPronunciationDictionaryIdPatch < ::Elevenlabs::Internal::Types::Model
         # The id of the pronunciation dictionary
         field :pronunciation_dictionary_id, -> { String }, optional: false, nullable: false
         # Whether to archive the pronunciation dictionary.

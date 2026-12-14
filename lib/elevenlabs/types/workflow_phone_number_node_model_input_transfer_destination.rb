@@ -8,8 +8,8 @@ module Elevenlabs
       discriminant :type
       member -> { ::Elevenlabs::Types::PhoneNumberTransferDestination }, key: 'phone'
       member -> { ::Elevenlabs::Types::PhoneNumberDynamicVariableTransferDestination }, key: 'phone_dynamic_variable'
-      member -> { ::Elevenlabs::Types::SipURITransferDestination }, key: 'sip_uri'
-      member -> { ::Elevenlabs::Types::SipURIDynamicVariableTransferDestination }, key: 'sip_uri_dynamic_variable'
+      member -> { ::Elevenlabs::Types::SipUriTransferDestination }, key: 'sip_uri'
+      member -> { ::Elevenlabs::Types::SipUriDynamicVariableTransferDestination }, key: 'sip_uri_dynamic_variable'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

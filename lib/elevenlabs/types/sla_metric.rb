@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SLAMetric
+    module SlaMetric
       extend ::Elevenlabs::Internal::Types::Enum
 
       FIRST_RESPONSE = :first_response

@@ -7,6 +7,8 @@ module Elevenlabs
       field :agents, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::SubAgentInput] }, optional: true, nullable: false
       # Lets this agent hand a single turn to a fresh copy of itself.
       field :self_subagent, -> { ::Elevenlabs::Types::SelfSubagent }, optional: true, nullable: true
+      # Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+      field :pre_tool_speech, -> { ::Elevenlabs::Types::SubagentConfigInputPreToolSpeech }, optional: true, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(agents, 'agents', max_items: 10)

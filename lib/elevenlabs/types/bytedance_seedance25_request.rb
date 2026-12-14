@@ -14,7 +14,7 @@ module Elevenlabs
       # Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
       field :webhook, -> { ::Elevenlabs::Types::WebhookTarget }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedance25RequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::BytedanceSeedance25RequestModelId }, optional: false, nullable: false
       # A text description of the video to generate.
       field :prompt, -> { String }, optional: false, nullable: false
       # The aspect ratio of the output video. With `auto`, the model picks an aspect ratio based on the inputs. First-frame / first-and-last-frame tasks always use `auto`.

@@ -7,7 +7,7 @@ module Elevenlabs
       # Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
       field :webhook, -> { ::Elevenlabs::Types::WebhookTarget }, optional: true, nullable: true
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::CreatifyAuroraRequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::CreatifyAuroraRequestModelId }, optional: false, nullable: false
       field :image, -> { ::Elevenlabs::Types::ImageReference }, optional: false, nullable: false
       field :audio, -> { ::Elevenlabs::Types::AudioReference }, optional: false, nullable: false
       # The resolution of the output video.

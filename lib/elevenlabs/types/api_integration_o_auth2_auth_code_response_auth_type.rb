@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module APIIntegrationOAuth2AuthCodeResponseAuthType
+    module ApiIntegrationOAuth2AuthCodeResponseAuthType
       extend ::Elevenlabs::Internal::Types::Enum
 
       API_INTEGRATION_OAUTH2_AUTH_CODE = :api_integration_oauth2_auth_code

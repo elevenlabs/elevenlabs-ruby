@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module WebhookToolAPISchemaConfigInputMethod
+    module WebhookToolApiSchemaConfigInputMethod
       extend ::Elevenlabs::Internal::Types::Enum
 
       GET = :GET

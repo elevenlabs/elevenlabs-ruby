@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class AlertingSettingsTest < Minitest::Test
   def test_round_trip
-    wire = { 'monitor_configs' => { 'key' => { 'enabled' => true, 'threshold' => 0, 'relative_increase_threshold' => 0, 'min_failure_count' => 1, 'min_history_bucket_count' => 1, 'min_sample_count' => 1, 'suspect_trigger_threshold' => 1, 'auto_resolve_after_inactive_minutes' => 1 } }, 'auto_resolve_after_inactive_minutes' => 1, 'environments' => ['test-value'], 'notifiers' => [{ 'type' => 'webhook', 'webhook_id' => 'test-value' }] }
+    wire = { 'monitor_configs' => { 'key' => { 'enabled' => true, 'threshold' => 0, 'relative_increase_threshold' => 0, 'min_failure_count' => 1, 'min_history_bucket_count' => 1, 'min_sample_count' => 1, 'suspect_trigger_threshold' => 1, 'auto_resolve_after_inactive_minutes' => 1 } }, 'auto_resolve_after_inactive_minutes' => 1, 'environments' => ['test-value'], 'notifiers' => [{ 'webhook_id' => 'test-value' }] }
 
     instance = ::Elevenlabs::Types::AlertingSettings.new(wire)
 

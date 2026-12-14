@@ -21,7 +21,7 @@ module Elevenlabs
       # The background of the output image. With `auto`, the model picks the background that suits the image.
       field :background, -> { ::Elevenlabs::Types::GptImage26FlareRequestBackground }, optional: true, nullable: false
       # The model to use for the generation.
-      field :model_id, -> { ::Elevenlabs::Types::GptImage26FlareRequestModelID }, optional: false, nullable: false
+      field :model_id, -> { ::Elevenlabs::Types::GptImage26FlareRequestModelId }, optional: false, nullable: false
 
       def validate!
         ::Elevenlabs::Validator.validate_array!(images, 'images', max_items: 10)

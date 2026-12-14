@@ -8,6 +8,8 @@ module Elevenlabs
       field :convai_tts_model, -> { String }, optional: true, nullable: true
       field :convai_tts_cascade, -> { String }, optional: true, nullable: true
       field :voice_id, -> { String }, optional: true, nullable: true
+      # Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+      field :language, -> { String }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

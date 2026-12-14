@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    module SessionStartedConfigModelID
+    module SessionStartedConfigModelId
       extend ::Elevenlabs::Internal::Types::Enum
 
       SCRIBE_V2_REALTIME = :scribe_v2_realtime

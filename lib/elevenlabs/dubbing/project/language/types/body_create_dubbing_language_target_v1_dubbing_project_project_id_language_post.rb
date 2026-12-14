@@ -5,7 +5,7 @@ module Elevenlabs
     module Project
       module Language
         module Types
-          class BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIDLanguagePost < ::Elevenlabs::Internal::Types::Model
+          class BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost < ::Elevenlabs::Internal::Types::Model
             # Identifier of the parent dubbing project.
             field :project_id, -> { String }, optional: false, nullable: false
             # BCP-47 language tag to dub the project into (for example, `fr` or `es-MX`). Must be one of the [languages the project's dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects.

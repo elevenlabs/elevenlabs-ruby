@@ -3,14 +3,14 @@
 module Elevenlabs
   module Types
     # Response model for integration-managed OAuth2 Auth Code auth connections
-    class APIIntegrationOAuth2AuthCodeResponse < ::Elevenlabs::Internal::Types::Model
+    class ApiIntegrationOAuth2AuthCodeResponse < ::Elevenlabs::Internal::Types::Model
       field :name, -> { String }, optional: false, nullable: false
-      field :auth_type, -> { ::Elevenlabs::Types::APIIntegrationOAuth2AuthCodeResponseAuthType }, optional: true, nullable: false
+      field :auth_type, -> { ::Elevenlabs::Types::ApiIntegrationOAuth2AuthCodeResponseAuthType }, optional: true, nullable: false
       field :provider, -> { String }, optional: false, nullable: false
       field :token_url, -> { String }, optional: false, nullable: false
       field :scopes, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false
       # Separator for scopes
-      field :scope_separator, -> { ::Elevenlabs::Types::APIIntegrationOAuth2AuthCodeResponseScopeSeparator }, optional: true, nullable: false
+      field :scope_separator, -> { ::Elevenlabs::Types::ApiIntegrationOAuth2AuthCodeResponseScopeSeparator }, optional: true, nullable: false
       # ISO 8601 timestamp of when the access token expires
       field :expires_at, -> { String }, optional: false, nullable: false
       field :integration_id, -> { String }, optional: false, nullable: false

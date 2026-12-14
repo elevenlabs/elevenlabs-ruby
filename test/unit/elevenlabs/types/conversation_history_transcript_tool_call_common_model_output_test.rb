@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConversationHistoryTranscriptToolCallCommonModelOutputTest < Minitest::Test
   def test_round_trip
-    wire = { 'type' => 'system', 'request_id' => 'test-value', 'tool_name' => 'test-value', 'tool_id' => 'test-value', 'params_as_json' => 'test-value', 'tool_has_been_called' => true, 'tool_details' => { 'type' => 'webhook', 'method' => 'test-value', 'url' => 'test-value', 'headers' => { 'key' => 'test-value' }, 'path_params' => { 'key' => 'test-value' }, 'query_params' => { 'key' => 'test-value' }, 'body' => 'test-value' } }
+    wire = { 'type' => 'system', 'request_id' => 'test-value', 'tool_name' => 'test-value', 'tool_id' => 'test-value', 'params_as_json' => 'test-value', 'tool_has_been_called' => true, 'tool_details' => { 'method' => 'test-value', 'url' => 'test-value', 'headers' => { 'key' => 'test-value' }, 'path_params' => { 'key' => 'test-value' }, 'query_params' => { 'key' => 'test-value' }, 'body' => 'test-value' } }
 
     instance = ::Elevenlabs::Types::ConversationHistoryTranscriptToolCallCommonModelOutput.new(wire)
 

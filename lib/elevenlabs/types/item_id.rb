@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    module ItemID
-      # ItemID is an alias for String
+    module ItemId
+      # ItemId is an alias for String
 
       # @option str [String]
       #

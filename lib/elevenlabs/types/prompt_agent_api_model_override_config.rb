@@ -2,7 +2,7 @@
 
 module Elevenlabs
   module Types
-    class PromptAgentAPIModelOverrideConfig < ::Elevenlabs::Internal::Types::Model
+    class PromptAgentApiModelOverrideConfig < ::Elevenlabs::Internal::Types::Model
       # Whether to allow overriding the prompt field.
       field :prompt, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       # Whether to allow overriding the llm field.

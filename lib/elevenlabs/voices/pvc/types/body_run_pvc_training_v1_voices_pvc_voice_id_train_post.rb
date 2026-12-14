@@ -4,7 +4,7 @@ module Elevenlabs
   module Voices
     module Pvc
       module Types
-        class BodyRunPvcTrainingV1VoicesPvcVoiceIDTrainPost < ::Elevenlabs::Internal::Types::Model
+        class BodyRunPvcTrainingV1VoicesPvcVoiceIdTrainPost < ::Elevenlabs::Internal::Types::Model
           # Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
           field :voice_id, -> { String }, optional: false, nullable: false
           # The model ID to use for the conversion.

@@ -16,7 +16,7 @@ module Elevenlabs
         field :duration_seconds, -> { Float }, optional: true, nullable: true
         # A higher prompt influence makes your generation follow the prompt more closely while also making generations less variable. Must be a value between 0 and 1. Defaults to 0.3.
         field :prompt_influence, -> { Float }, optional: true, nullable: true
-        field :model_id, -> { ::Elevenlabs::Types::SfxModelID }, optional: true, nullable: false
+        field :model_id, -> { ::Elevenlabs::Types::SfxModelId }, optional: true, nullable: false
 
         def self.load(str)
           coerce(::JSON.parse(str, symbolize_names: true))

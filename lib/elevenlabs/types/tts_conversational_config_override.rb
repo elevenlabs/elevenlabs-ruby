@@ -17,6 +17,8 @@ module Elevenlabs
       field :similarity_boost, -> { Float }, optional: true, nullable: true
       # The clone strength for generated speech
       field :clone_strength, -> { Float }, optional: true, nullable: true
+      # The gain in dB for generated speech
+      field :gain_db, -> { Float }, optional: true, nullable: true
       # The pronunciation dictionary locators
       field :pronunciation_dictionary_locators, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::PydanticPronunciationDictionaryVersionLocator] }, optional: true, nullable: true
 

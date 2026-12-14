@@ -5,7 +5,7 @@ module Elevenlabs
     module Orders
       module Items
         module Types
-          class BodyUpsertOrderItemV1ProductionsOrdersOrderIDItemsPost < ::Elevenlabs::Internal::Types::Model
+          class BodyUpsertOrderItemV1ProductionsOrdersOrderIdItemsPost < ::Elevenlabs::Internal::Types::Model
             # The ID of the order.
             field :order_id, -> { String }, optional: false, nullable: false
             field :request, -> { ::Elevenlabs::Types::UpsertOrderItemRequest }, optional: false, nullable: false
