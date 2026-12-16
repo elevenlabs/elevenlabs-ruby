@@ -13,6 +13,9 @@ module Elevenlabs
 
           # How many documents to return at maximum. Can not exceed 100, defaults to 30.
           field :page_size, -> { Integer }, optional: true, nullable: true
+
+          # Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
+          field :include_branches, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
         end
       end
     end

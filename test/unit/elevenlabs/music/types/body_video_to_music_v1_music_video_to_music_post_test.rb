@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class BodyVideoToMusicV1MusicVideoToMusicPostTest < Minitest::Test
   def test_round_trip
-    wire = { 'videos' => ['test-value'], 'description' => 'test-value', 'tags' => ['test-value'], 'model_id' => 'music_v1', 'add_sfx' => true, 'separate_tracks' => true, 'use_audio_as_reference' => true, 'sign_with_c2pa' => true }
+    wire = { 'videos' => ['test-value'], 'description' => 'test-value', 'tags' => ['test-value'], 'model_id' => 'music_v1', 'add_sfx' => true, 'separate_tracks' => true, 'use_audio_as_reference' => true, 'finetune_id' => 'test-value', 'finetune_strength' => 1, 'sign_with_c2pa' => true }
 
     instance = ::Elevenlabs::Music::Types::BodyVideoToMusicV1MusicVideoToMusicPost.new(wire)
 

@@ -188,6 +188,7 @@ module Elevenlabs
         # @param tool_id [String] ID of the requested tool.
         # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
         # @param page_size [Integer, nil] How many documents to return at maximum. Can not exceed 100, defaults to 30.
+        # @param include_branches [Boolean, nil] Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
         # @return [::Elevenlabs::Types::GetToolDependentAgentsResponseModel]
         # @raise [ArgumentError] A required path parameter is missing or empty.
@@ -198,6 +199,7 @@ module Elevenlabs
           query_params = {}
           query_params['cursor'] = params[:cursor] if params.key?(:cursor)
           query_params['page_size'] = params[:page_size] if params.key?(:page_size)
+          query_params['include_branches'] = params[:include_branches] if params.key?(:include_branches)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: 'GET',

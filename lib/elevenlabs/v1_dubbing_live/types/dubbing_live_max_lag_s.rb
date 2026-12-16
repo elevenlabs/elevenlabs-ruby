@@ -6,6 +6,9 @@ module Elevenlabs
       module DubbingLiveMaxLagS
         extend ::Elevenlabs::Internal::Types::Enum
 
+        V7 = 7
+        V8 = 8
+        V9 = 9
         V10 = 10
         V12 = 12
         V15 = 15

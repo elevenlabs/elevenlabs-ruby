@@ -135,13 +135,13 @@ class TextToVoiceWireTest < Minitest::Test
     end
 
     client = ::Elevenlabs::Client.new(base_url: BASE_URL)
-    result = client.text_to_voice.remix(voice_id: 'test-value', output_format: 'mp3_22050_32', voice_description: 'test-value', text: 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', auto_generate_text: true, loudness: -1, seed: 0, guidance_scale: 0, stream_previews: true, remixing_session_id: 'test-value', remixing_session_iteration_id: 'test-value', prompt_strength: 0)
+    result = client.text_to_voice.remix(voice_id: 'test-value', output_format: 'mp3_22050_32', voice_description: 'test-value', text: 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', auto_generate_text: true, loudness: -1, seed: 0, guidance_scale: 0, stream_previews: true, remixing_session_id: 'test-value', remixing_session_iteration_id: 'test-value', prompt_strength: 0, model_id: 'eleven_ttv_v3')
 
     refute_nil(captured)
     assert_equal('POST', captured.method.to_s.upcase)
     assert_equal('/v1/text-to-voice/test-value/remix', captured.uri.path)
     assert_equal(['mp3_22050_32'], wire_test_query(captured.uri)['output_format'])
-    assert_equal({ 'voice_description' => 'test-value', 'text' => 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', 'auto_generate_text' => true, 'loudness' => -1, 'seed' => 0, 'guidance_scale' => 0, 'stream_previews' => true, 'remixing_session_id' => 'test-value', 'remixing_session_iteration_id' => 'test-value', 'prompt_strength' => 0 }, JSON.parse(captured.body))
+    assert_equal({ 'voice_description' => 'test-value', 'text' => 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', 'auto_generate_text' => true, 'loudness' => -1, 'seed' => 0, 'guidance_scale' => 0, 'stream_previews' => true, 'remixing_session_id' => 'test-value', 'remixing_session_iteration_id' => 'test-value', 'prompt_strength' => 0, 'model_id' => 'eleven_ttv_v3' }, JSON.parse(captured.body))
     refute_nil(result)
   end
 
@@ -157,7 +157,7 @@ class TextToVoiceWireTest < Minitest::Test
     end
 
     client = ::Elevenlabs::Client.new(base_url: BASE_URL)
-    assert_raises(::Elevenlabs::Errors::ConflictError) { client.text_to_voice.remix(voice_id: 'test-value', output_format: 'mp3_22050_32', voice_description: 'test-value', text: 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', auto_generate_text: true, loudness: -1, seed: 0, guidance_scale: 0, stream_previews: true, remixing_session_id: 'test-value', remixing_session_iteration_id: 'test-value', prompt_strength: 0) }
+    assert_raises(::Elevenlabs::Errors::ConflictError) { client.text_to_voice.remix(voice_id: 'test-value', output_format: 'mp3_22050_32', voice_description: 'test-value', text: 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', auto_generate_text: true, loudness: -1, seed: 0, guidance_scale: 0, stream_previews: true, remixing_session_id: 'test-value', remixing_session_iteration_id: 'test-value', prompt_strength: 0, model_id: 'eleven_ttv_v3') }
     # `assert_raises` only proves the right CLASS was raised, not that the mocked endpoint was
     # ever hit -- a bug that raises before the HTTP call (e.g. argument validation) would satisfy
     # it just as well. This is the same proof every other test in this file already requires.

@@ -17,7 +17,7 @@ module Elevenlabs
       field :skip_turn, -> { ::Elevenlabs::Types::SystemToolConfigOutput }, optional: true, nullable: false
       # The play DTMF tool
       field :play_keypad_touch_tone, -> { ::Elevenlabs::Types::SystemToolConfigOutput }, optional: true, nullable: false
-      # The voicemail detection tool
+      # The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
       field :voicemail_detection, -> { ::Elevenlabs::Types::SystemToolConfigOutput }, optional: true, nullable: false
 
       def self.load(str)

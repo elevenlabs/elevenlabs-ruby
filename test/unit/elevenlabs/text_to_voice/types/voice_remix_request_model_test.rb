@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class VoiceRemixRequestModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'voice_description' => 'test-value', 'text' => 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', 'auto_generate_text' => true, 'loudness' => -1, 'seed' => 0, 'guidance_scale' => 0, 'stream_previews' => true, 'remixing_session_id' => 'test-value', 'remixing_session_iteration_id' => 'test-value', 'prompt_strength' => 0 }
+    wire = { 'voice_description' => 'test-value', 'text' => 'test-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-valuetest-value', 'auto_generate_text' => true, 'loudness' => -1, 'seed' => 0, 'guidance_scale' => 0, 'stream_previews' => true, 'remixing_session_id' => 'test-value', 'remixing_session_iteration_id' => 'test-value', 'prompt_strength' => 0, 'model_id' => 'eleven_ttv_v3' }
 
     instance = ::Elevenlabs::TextToVoice::Types::VoiceRemixRequestModel.new(wire)
 

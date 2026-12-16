@@ -7,6 +7,8 @@ module Elevenlabs
 
       member -> { ::Elevenlabs::Types::SessionStarted }
       member -> { ::Elevenlabs::Types::PartialTranscript }
+      member -> { ::Elevenlabs::Types::EagerEndOfTurn }
+      member -> { ::Elevenlabs::Types::TurnResumed }
       member -> { ::Elevenlabs::Types::CommittedTranscript }
       member -> { ::Elevenlabs::Types::DiarizedTranscript }
       member -> { ::Elevenlabs::Types::SpeakersMerged }

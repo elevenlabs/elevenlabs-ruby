@@ -3,7 +3,7 @@
 module Elevenlabs
   module Types
     class TicketEventRequesterAuthorResponse < ::Elevenlabs::Internal::Types::Model
-      field :id, -> { String }, optional: false, nullable: false
+      field :id, -> { String }, optional: false, nullable: true
       field :first_name, -> { String }, optional: false, nullable: true
       field :last_name, -> { String }, optional: false, nullable: true
       field :full_name, -> { String }, optional: false, nullable: true

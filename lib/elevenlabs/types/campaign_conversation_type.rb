@@ -9,6 +9,7 @@ module Elevenlabs
       RETRY_ = :retry
       CALLBACK = :callback
       REDIRECT = :redirect
+      INBOUND = :inbound
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

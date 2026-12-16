@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ResellerReceptionistUsageTest < Minitest::Test
   def test_round_trip
-    wire = { 'channels' => [{ 'channel' => 'phone', 'quantity' => 1 }], 'llm_tokens' => [{ 'charge_type' => 'llm_input_tokens', 'quantity' => 1 }], 'agent_id' => 'test-value' }
+    wire = { 'channels' => [{ 'channel' => 'phone', 'quantity' => 1 }], 'llm_tokens' => [{ 'charge_type' => 'llm_input_tokens', 'model' => 'gpt-4o-mini', 'quantity' => 1 }], 'agent_id' => 'test-value' }
 
     instance = ::Elevenlabs::Types::ResellerReceptionistUsage.new(wire)
 

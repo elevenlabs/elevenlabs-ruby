@@ -34,6 +34,8 @@ module Elevenlabs
         body.add(name: 'add_sfx', value: params[:add_sfx]) if params.key?(:add_sfx)
         body.add(name: 'separate_tracks', value: params[:separate_tracks]) if params.key?(:separate_tracks)
         body.add(name: 'use_audio_as_reference', value: params[:use_audio_as_reference]) if params.key?(:use_audio_as_reference)
+        body.add(name: 'finetune_id', value: params[:finetune_id]) if params.key?(:finetune_id)
+        body.add(name: 'finetune_strength', value: params[:finetune_strength]) if params.key?(:finetune_strength)
         body.add(name: 'sign_with_c2pa', value: params[:sign_with_c2pa]) if params.key?(:sign_with_c2pa)
         request = ::Elevenlabs::Internal::Multipart::Request.new(
           base_url: request_options[:base_url],

@@ -9,6 +9,7 @@ module Elevenlabs
 
           DUBBING_V1 = :dubbing_v1
           DUBBING_V2 = :dubbing_v2
+          DUBBING_V2_5 = :'dubbing_v2.5'
 
           def self.load(str)
             coerce(::JSON.parse(str, symbolize_names: true))

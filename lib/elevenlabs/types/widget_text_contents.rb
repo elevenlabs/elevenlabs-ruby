@@ -9,7 +9,7 @@ module Elevenlabs
       field :start_call, -> { String }, optional: true, nullable: true
       # Text and ARIA label for the start chat button (text only)
       field :start_chat, -> { String }, optional: true, nullable: true
-      # Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
+      # Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.
       field :new_call, -> { String }, optional: true, nullable: true
       # Text and ARIA label for the button that resumes the conversation.
       field :resume_call, -> { String }, optional: true, nullable: true

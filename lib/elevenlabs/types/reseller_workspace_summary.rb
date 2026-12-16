@@ -5,6 +5,8 @@ module Elevenlabs
     class ResellerWorkspaceSummary < ::Elevenlabs::Internal::Types::Model
       field :workspace_id, -> { String }, optional: false, nullable: false
       field :business_name, -> { String }, optional: false, nullable: false
+      # Your own key-value pairs for the workspace.
+      field :metadata, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: false
       field :billing_tier, -> { String }, optional: false, nullable: true
       field :receptionist_count, -> { Integer }, optional: false, nullable: false
       field :calls_last30days, -> { Integer }, optional: false, nullable: false, api_name: 'calls_last_30_days'
@@ -21,8 +23,6 @@ module Elevenlabs
       field :owner_email, -> { String }, optional: true, nullable: true
       # When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
       field :onboarding_completed_at_unix, -> { Integer }, optional: true, nullable: true
-      # Your own key-value pairs for the workspace.
-      field :metadata, -> { ::Elevenlabs::Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

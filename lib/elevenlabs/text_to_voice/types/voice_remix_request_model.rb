@@ -28,6 +28,8 @@ module Elevenlabs
         field :remixing_session_iteration_id, -> { String }, optional: true, nullable: true
         # Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
         field :prompt_strength, -> { Float }, optional: true, nullable: true
+        # Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+        field :model_id, -> { ::Elevenlabs::TextToVoice::Types::VoiceRemixRequestModelModelId }, optional: true, nullable: false
 
         def validate!
           ::Elevenlabs::Validator.validate_string!(voice_description, 'voice_description', min_length: 5, max_length: 1000)
