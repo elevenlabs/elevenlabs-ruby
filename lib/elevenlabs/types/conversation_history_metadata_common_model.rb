@@ -15,6 +15,7 @@ module Elevenlabs
       field :charging, -> { ::Elevenlabs::Types::ConversationChargingCommonModel }, optional: true, nullable: false
       field :phone_call, -> { ::Elevenlabs::Types::ConversationHistoryMetadataCommonModelPhoneCall }, optional: true, nullable: true
       field :batch_call, -> { ::Elevenlabs::Types::ConversationHistoryBatchCallModel }, optional: true, nullable: true
+      field :campaign, -> { ::Elevenlabs::Types::BatchCallingCampaignInformation }, optional: true, nullable: false
       field :termination_reason, -> { String }, optional: true, nullable: false
       field :error, -> { ::Elevenlabs::Types::ConversationHistoryErrorCommonModel }, optional: true, nullable: true
       field :warnings, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false

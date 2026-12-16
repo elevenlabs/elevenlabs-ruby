@@ -12,10 +12,12 @@ module Elevenlabs
       RECEIVE_TYPES = [
         [::Elevenlabs::Types::DiarizedTranscript, { 'message_type' => 'diarized_transcript' }, %w[segment_index text words]],
         [::Elevenlabs::Types::SessionStarted, { 'message_type' => 'session_started' }, %w[session_id config]],
+        [::Elevenlabs::Types::EagerEndOfTurn, { 'message_type' => 'eager_end_of_turn' }, %w[text turn_probability]],
         [::Elevenlabs::Types::SpeakersMerged, { 'message_type' => 'speakers_merged' }, %w[from_speaker_id to_speaker_id]],
         [::Elevenlabs::Types::RedactedTranscript, { 'message_type' => 'redacted_transcript' }, %w[text redacted_text]],
         [::Elevenlabs::Types::KeytermsUpdateRejected, { 'message_type' => 'keyterms_update_rejected' }, %w[reason detail]],
         [::Elevenlabs::Types::PartialTranscript, { 'message_type' => 'partial_transcript' }, ['text']],
+        [::Elevenlabs::Types::TurnResumed, { 'message_type' => 'turn_resumed' }, ['text']],
         [::Elevenlabs::Types::CommittedTranscript, { 'message_type' => 'committed_transcript' }, ['text']],
         [::Elevenlabs::Types::SpeakerNames, { 'message_type' => 'speaker_names' }, ['speaker_names']],
         [::Elevenlabs::Types::CommittedTranscriptWithTimestamps, { 'message_type' => 'committed_transcript_with_timestamps' }, ['text']],

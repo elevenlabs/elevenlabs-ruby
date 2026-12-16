@@ -8,7 +8,7 @@ module Elevenlabs
         field :output_format, -> { ::Elevenlabs::Types::AllowedOutputFormats }, optional: true, nullable: true
         # Description to use for the created voice.
         field :voice_description, -> { String }, optional: false, nullable: false
-        # Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+        # Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
         field :model_id, -> { ::Elevenlabs::TextToVoice::Types::VoiceDesignRequestModelModelId }, optional: true, nullable: false
         # Text to generate, text length has to be between 100 and 1000.
         field :text, -> { String }, optional: true, nullable: true

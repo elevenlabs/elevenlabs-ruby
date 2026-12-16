@@ -254,12 +254,12 @@ module Elevenlabs
           @content ||= Content::Client.new(client: @client)
         end
 
-        def snapshots
-          @snapshots ||= Snapshots::Client.new(client: @client)
-        end
-
         def chapters
           @chapters ||= Chapters::Client.new(client: @client)
+        end
+
+        def snapshots
+          @snapshots ||= Snapshots::Client.new(client: @client)
         end
       end
     end

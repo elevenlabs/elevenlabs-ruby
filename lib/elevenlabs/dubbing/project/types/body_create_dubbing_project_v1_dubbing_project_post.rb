@@ -13,7 +13,7 @@ module Elevenlabs
           field :reference, -> { String }, optional: true, nullable: true
           # BCP-47 language tag of the source media; must be a language the transcription model supports. Any region or script subtag is ignored, since transcription is per-language. Omit to auto-detect.
           field :source_language, -> { String }, optional: true, nullable: true
-          # Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+          # Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
           field :model_id, -> { ::Elevenlabs::Dubbing::Project::Types::BodyCreateDubbingProjectV1DubbingProjectPostModelId }, optional: true, nullable: true
           # Key terms to bias transcription and translation toward (for example, product or brand names). At most 1,000 terms; each term at most 50 characters and 5 words; the characters `<>{}[]\` are not allowed. Terms are trimmed and deduplicated. Repeat the field once per term, or pass a single JSON array.
           field :keyterms, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: false

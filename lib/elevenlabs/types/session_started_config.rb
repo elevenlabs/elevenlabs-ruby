@@ -12,6 +12,8 @@ module Elevenlabs
       field :timestamps_granularity, -> { ::Elevenlabs::Types::SessionStartedConfigTimestampsGranularity }, optional: true, nullable: false
       field :vad_commit_strategy, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
       field :vad_silence_threshold_secs, -> { Float }, optional: true, nullable: false
+      field :end_of_turn_threshold, -> { Float }, optional: true, nullable: true
+      field :eager_end_of_turn_threshold, -> { Float }, optional: true, nullable: true
       field :vad_threshold, -> { Float }, optional: true, nullable: false
       field :min_speech_duration_ms, -> { Integer }, optional: true, nullable: false
       field :min_silence_duration_ms, -> { Integer }, optional: true, nullable: false

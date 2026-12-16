@@ -622,6 +622,7 @@ Remix A Voice.
 - `remixing_session_id`
 - `remixing_session_iteration_id`
 - `prompt_strength`
+- `model_id`
 
 ## TextToVoice Preview
 
@@ -1204,6 +1205,76 @@ Update Studio Project Content
 - `from_content_json`
 - `auto_convert`
 
+## Studio Projects Chapters
+
+### `elevenlabs.studio.projects.chapters.convert`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
+
+Convert Chapter
+
+**Parameters:**
+
+- `project_id` (required)
+- `chapter_id` (required)
+
+### `elevenlabs.studio.projects.chapters.list`
+
+`GET /v1/studio/projects/{project_id}/chapters`
+
+List Chapters
+
+**Parameters:**
+
+- `project_id` (required)
+
+### `elevenlabs.studio.projects.chapters.create`
+
+`POST /v1/studio/projects/{project_id}/chapters`
+
+Create Chapter
+
+**Parameters:**
+
+- `project_id` (required)
+- `name` (required)
+- `from_url`
+
+### `elevenlabs.studio.projects.chapters.get`
+
+`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Get Chapter
+
+**Parameters:**
+
+- `project_id` (required)
+- `chapter_id` (required)
+
+### `elevenlabs.studio.projects.chapters.update`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Update Chapter
+
+**Parameters:**
+
+- `project_id` (required)
+- `chapter_id` (required)
+- `name`
+- `content`
+
+### `elevenlabs.studio.projects.chapters.delete`
+
+`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Delete Chapter
+
+**Parameters:**
+
+- `project_id` (required)
+- `chapter_id` (required)
+
 ## Studio Projects Snapshots
 
 ### `elevenlabs.studio.projects.snapshots.list`
@@ -1291,76 +1362,6 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `chapter_id` (required)
 - `chapter_snapshot_id` (required)
 - `convert_to_mpeg`
-
-## Studio Projects Chapters
-
-### `elevenlabs.studio.projects.chapters.list`
-
-`GET /v1/studio/projects/{project_id}/chapters`
-
-List Chapters
-
-**Parameters:**
-
-- `project_id` (required)
-
-### `elevenlabs.studio.projects.chapters.create`
-
-`POST /v1/studio/projects/{project_id}/chapters`
-
-Create Chapter
-
-**Parameters:**
-
-- `project_id` (required)
-- `name` (required)
-- `from_url`
-
-### `elevenlabs.studio.projects.chapters.get`
-
-`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Get Chapter
-
-**Parameters:**
-
-- `project_id` (required)
-- `chapter_id` (required)
-
-### `elevenlabs.studio.projects.chapters.update`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Update Chapter
-
-**Parameters:**
-
-- `project_id` (required)
-- `chapter_id` (required)
-- `name`
-- `content`
-
-### `elevenlabs.studio.projects.chapters.delete`
-
-`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Delete Chapter
-
-**Parameters:**
-
-- `project_id` (required)
-- `chapter_id` (required)
-
-### `elevenlabs.studio.projects.chapters.convert`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
-
-Convert Chapter
-
-**Parameters:**
-
-- `project_id` (required)
-- `chapter_id` (required)
 
 ## AudioNative
 
@@ -4298,6 +4299,7 @@ Get Dependent Agents List
 - `tool_id` (required)
 - `cursor`
 - `page_size`
+- `include_branches`
 
 ### `elevenlabs.agents.tools.list`
 
@@ -6057,6 +6059,8 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `add_sfx`
 - `separate_tracks`
 - `use_audio_as_reference`
+- `finetune_id`
+- `finetune_strength`
 - `sign_with_c2pa`
 
 ### `elevenlabs.music.compose`

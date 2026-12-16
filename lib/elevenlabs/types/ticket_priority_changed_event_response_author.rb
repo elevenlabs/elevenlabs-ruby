@@ -9,6 +9,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::TicketEventAiAgentAuthorResponse }, key: 'ai_agent'
       member -> { ::Elevenlabs::Types::TicketEventHumanAgentAuthorResponse }, key: 'human_agent'
       member -> { ::Elevenlabs::Types::TicketEventRequesterAuthorResponse }, key: 'requester'
+      member -> { ::Elevenlabs::Types::TicketEventThirdPartyAuthorResponse }, key: 'third_party'
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

@@ -5,7 +5,7 @@ module Elevenlabs
     module Tickets
       module Types
         class CreateTicketRequest < ::Elevenlabs::Internal::Types::Model
-          field :requester, -> { ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequestRequester }, optional: false, nullable: false
+          field :requester, -> { ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequestRequester }, optional: false, nullable: true
           field :author, -> { ::Elevenlabs::CustomerSupport::Tickets::Types::CreateTicketRequestAuthor }, optional: false, nullable: false
           field :subject, -> { String }, optional: false, nullable: false
           field :description, -> { String }, optional: true, nullable: true

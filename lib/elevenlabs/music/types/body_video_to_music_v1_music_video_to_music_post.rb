@@ -23,6 +23,10 @@ module Elevenlabs
         field :separate_tracks, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
         # When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
         field :use_audio_as_reference, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
+        # The ID of the finetune to use for the generation
+        field :finetune_id, -> { String }, optional: true, nullable: true
+        # How strongly the finetune influences the generation, where 1 is the strongest..
+        field :finetune_strength, -> { Float }, optional: true, nullable: false
         # Whether to sign the generated song with C2PA. Applicable only for mp3 files.
         field :sign_with_c2pa, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -30,6 +34,8 @@ module Elevenlabs
           ::Elevenlabs::Validator.validate_array!(videos, 'videos', min_items: 1, max_items: 10)
           ::Elevenlabs::Validator.validate_string!(description, 'description', min_length: 1, max_length: 4100)
           ::Elevenlabs::Validator.validate_array!(tags, 'tags', min_items: 0, max_items: 10)
+          ::Elevenlabs::Validator.validate_string!(finetune_id, 'finetune_id', max_length: 100)
+          Validator.validate_number!(finetune_strength, 'finetune_strength', max: 1)
         end
 
         def self.load(str)

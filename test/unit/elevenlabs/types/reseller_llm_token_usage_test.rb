@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ResellerLlmTokenUsageTest < Minitest::Test
   def test_round_trip
-    wire = { 'charge_type' => 'llm_input_tokens', 'quantity' => 1 }
+    wire = { 'charge_type' => 'llm_input_tokens', 'model' => 'gpt-4o-mini', 'quantity' => 1 }
 
     instance = ::Elevenlabs::Types::ResellerLlmTokenUsage.new(wire)
 
