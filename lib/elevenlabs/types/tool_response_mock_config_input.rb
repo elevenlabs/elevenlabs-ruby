@@ -2,6 +2,9 @@
 
 module Elevenlabs
   module Types
+    # For the escalate system tool in a simulation, `is_error` picks the outcome
+    # (false: handed over, true: failed) and `mock_result` is ignored. An exact
+    # condition on `escalation_rule` limits the mock to that rule.
     class ToolResponseMockConfigInput < ::Elevenlabs::Internal::Types::Model
       # If the list is empty, the mock will always activate.
       field :parameter_conditions, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::UnitTestToolCallParameter] }, optional: true, nullable: false

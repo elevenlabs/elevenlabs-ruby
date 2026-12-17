@@ -79,6 +79,7 @@ module Elevenlabs
       GLM_52 = :'glm-52'
       DEEPSEEK_V41_FLASH = :'deepseek-v41-flash'
       DEEPSEEK_V41_FLASH_1214 = :'deepseek-v41-flash-1214'
+      QWEN4_35B_A3B = :'qwen4-35b-a3b'
       NEMOTRON_35_SUPER_VL_NVFP4 = :'nemotron-35-super-vl-nvfp4'
       GEMINI_2_5_FLASH_PREVIEW_09_2025 = :'gemini-2.5-flash-preview-09-2025'
       GEMINI_2_5_FLASH_LITE_PREVIEW_09_2025 = :'gemini-2.5-flash-lite-preview-09-2025'

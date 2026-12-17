@@ -7,6 +7,7 @@ module Elevenlabs
       field :status, -> { ::Elevenlabs::Types::EndProcedureToolResultSuccessModelStatus }, optional: true, nullable: false
       field :procedure_id, -> { String }, optional: false, nullable: false
       field :procedure_name, -> { String }, optional: false, nullable: false
+      field :completion_behavior, -> { ::Elevenlabs::Types::EndProcedureCompletionBehavior }, optional: true, nullable: false
       field :message, -> { String }, optional: true, nullable: false
 
       def self.load(str)

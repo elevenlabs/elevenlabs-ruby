@@ -61,7 +61,6 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::ListClientInteractionsParams }, key: 'list_client_interactions'
       member -> { ::Elevenlabs::Types::ListClientsParams }, key: 'list_clients'
       member -> { ::Elevenlabs::Types::ListCustomerFacingAgentsParams }, key: 'list_customer_facing_agents'
-      member -> { ::Elevenlabs::Types::ListGroupSessionsParams }, key: 'list_group_sessions'
       member -> { ::Elevenlabs::Types::ListHolidaysParams }, key: 'list_holidays'
       member -> { ::Elevenlabs::Types::ListKnowledgeGapsParams }, key: 'list_knowledge_gaps'
       member -> { ::Elevenlabs::Types::ListLocationsParams }, key: 'list_locations'

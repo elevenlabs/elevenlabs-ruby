@@ -24,6 +24,8 @@ module Elevenlabs
           field :tool_call_sound_behavior, -> { ::Elevenlabs::Types::ToolCallSoundBehavior }, optional: true, nullable: false
           # If set, overrides the server's execution_mode setting for this tool
           field :execution_mode, -> { ::Elevenlabs::Types::ToolExecutionMode }, optional: true, nullable: false
+          # If set, changes how the agent receives large results from the tools of this MCP server.
+          field :large_result_handling, -> { ::Elevenlabs::Types::LargeResultHandling }, optional: true, nullable: false
           # The maximum time in seconds to wait for each MCP tool call to complete.
           field :response_timeout_secs, -> { Integer }, optional: true, nullable: true
           # The headers to include in requests to the MCP server

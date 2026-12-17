@@ -1636,6 +1636,44 @@ Regenerate Dubbing Target
 
 - `project_id` (required)
 - `language_id` (required)
+- `segment_ids`
+
+## Lipsync
+
+### `elevenlabs.lipsync.create`
+
+`POST /v1/lipsync`
+
+Create Lipsync Job
+
+**Parameters:**
+
+- `video_file`
+- `video_url`
+- `audio_file`
+- `audio_url`
+- `model_id`
+- `reference`
+
+### `elevenlabs.lipsync.get`
+
+`GET /v1/lipsync/{lipsync_id}`
+
+Get Lipsync Job
+
+**Parameters:**
+
+- `lipsync_id` (required)
+
+### `elevenlabs.lipsync.delete`
+
+`DELETE /v1/lipsync/{lipsync_id}`
+
+Delete Lipsync Job
+
+**Parameters:**
+
+- `lipsync_id` (required)
 
 ## Dubbing
 
@@ -4658,6 +4696,7 @@ Update Mcp Server Configuration
 - `tool_call_sound`
 - `tool_call_sound_behavior`
 - `execution_mode`
+- `large_result_handling`
 - `response_timeout_secs`
 - `request_headers`
 - `request_meta`
@@ -4721,6 +4760,7 @@ Create Mcp Tool Configuration Override
 - `tool_call_sound`
 - `tool_call_sound_behavior`
 - `execution_mode`
+- `large_result_handling`
 - `response_timeout_secs`
 - `assignments`
 - `input_overrides`
@@ -4756,6 +4796,7 @@ Update Mcp Tool Configuration Override
 - `tool_call_sound`
 - `tool_call_sound_behavior`
 - `execution_mode`
+- `large_result_handling`
 - `response_timeout_secs`
 - `assignments`
 - `input_overrides`

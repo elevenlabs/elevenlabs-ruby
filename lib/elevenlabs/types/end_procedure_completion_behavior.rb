@@ -2,10 +2,11 @@
 
 module Elevenlabs
   module Types
-    module ListGroupSessionsParamsSmbToolType
+    module EndProcedureCompletionBehavior
       extend ::Elevenlabs::Internal::Types::Enum
 
-      LIST_GROUP_SESSIONS = :list_group_sessions
+      CONTINUE = :continue
+      END_TURN = :end_turn
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

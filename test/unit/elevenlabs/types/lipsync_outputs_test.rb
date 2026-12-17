@@ -6,11 +6,11 @@ require 'minitest/autorun'
 # Round-trip test generated for FSDK-1716. Proves the model's deserialize/serialize pair is
 # actually wire-shaped -- not just that it runs -- by asserting the exact wire hash it started
 # from comes back out unchanged.
-class ListGroupSessionsParamsTest < Minitest::Test
+class LipsyncOutputsTest < Minitest::Test
   def test_round_trip
-    wire = { 'smb_tool_type' => 'list_group_sessions' }
+    wire = { 'synced_video' => 'test-value' }
 
-    instance = ::Elevenlabs::Types::ListGroupSessionsParams.new(wire)
+    instance = ::Elevenlabs::Types::LipsyncOutputs.new(wire)
 
     assert_equal(wire, instance.to_h)
   end

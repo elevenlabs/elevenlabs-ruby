@@ -9,13 +9,13 @@ module Elevenlabs
       field :text, -> { String }, optional: true, nullable: true
       # Whether to automatically generate a text suitable for the voice description.
       field :auto_generate_text, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false
-      # Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+      # Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
       field :loudness, -> { Float }, optional: true, nullable: false
       # Higher quality results in better voice output but less variety.
       field :quality, -> { Float }, optional: true, nullable: false
       # Random number that controls the voice generation. Same seed with same inputs produces same voice.
       field :seed, -> { Integer }, optional: true, nullable: true
-      # Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+      # Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
       field :guidance_scale, -> { Float }, optional: true, nullable: false
       # Whether to enhance the voice description using AI to add more detail and improve voice generation quality. When enabled, the system will automatically expand simple prompts into more detailed voice descriptions. Defaults to False
       field :should_enhance, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: false

@@ -40,6 +40,7 @@ module Elevenlabs
       GROUP_MEMBERS_MANAGE = :group_members_manage
       WORKSPACE_MEMBERS_INVITE = :workspace_members_invite
       WORKSPACE_MEMBERS_REMOVE = :workspace_members_remove
+      WORKSPACE_MEMBERS_UPDATE = :workspace_members_update
       TERMS_OF_SERVICE_ACCEPT = :terms_of_service_accept
       AUDIT_LOG_READ = :audit_log_read
       CONVERSATION_PRIVACY_MANAGE = :conversation_privacy_manage

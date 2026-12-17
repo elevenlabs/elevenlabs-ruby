@@ -14,6 +14,7 @@ module Elevenlabs
       member -> { ::Elevenlabs::Types::MtlsAuthResponse }, key: 'mtls'
       member -> { ::Elevenlabs::Types::OAuth2ClientCredsResponse }, key: 'oauth2_client_credentials'
       member -> { ::Elevenlabs::Types::OAuth2JwtResponse }, key: 'oauth2_jwt'
+      member -> { ::Elevenlabs::Types::OAuth2PasswordGrantResponse }, key: 'oauth2_password_grant'
       member -> { ::Elevenlabs::Types::PrivateKeyJwtResponse }, key: 'private_key_jwt'
       member -> { ::Elevenlabs::Types::RefreshTokenAuthResponse }, key: 'refresh_token_auth'
       member -> { ::Elevenlabs::Types::SlackBotAuthResponse }, key: 'slack_bot_auth'

@@ -21,6 +21,8 @@ module Elevenlabs
       VOICE_GENERATION = :voice_generation
       DUBBING_READ = :dubbing_read
       DUBBING_WRITE = :dubbing_write
+      LIPSYNC_READ = :lipsync_read
+      LIPSYNC_WRITE = :lipsync_write
       PRONUNCIATION_DICTIONARIES_READ = :pronunciation_dictionaries_read
       PRONUNCIATION_DICTIONARIES_WRITE = :pronunciation_dictionaries_write
       USER_READ = :user_read
@@ -52,6 +54,7 @@ module Elevenlabs
       GROUP_MEMBERS_MANAGE = :group_members_manage
       WORKSPACE_MEMBERS_READ = :workspace_members_read
       WORKSPACE_MEMBERS_INVITE = :workspace_members_invite
+      WORKSPACE_MEMBERS_UPDATE = :workspace_members_update
       WORKSPACE_MEMBERS_REMOVE = :workspace_members_remove
       TERMS_OF_SERVICE_ACCEPT = :terms_of_service_accept
       AUDIT_LOG_READ = :audit_log_read
