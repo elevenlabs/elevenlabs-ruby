@@ -10,6 +10,7 @@ module Elevenlabs
           discriminant :auth_type
           member -> { ::Elevenlabs::Types::OAuth2ClientCredsResponse }, key: 'oauth2_client_credentials'
           member -> { ::Elevenlabs::Types::RefreshTokenAuthResponse }, key: 'refresh_token_auth'
+          member -> { ::Elevenlabs::Types::OAuth2PasswordGrantResponse }, key: 'oauth2_password_grant'
           member -> { ::Elevenlabs::Types::BasicAuthResponse }, key: 'basic_auth'
           member -> { ::Elevenlabs::Types::BearerAuthResponse }, key: 'bearer_auth'
           member -> { ::Elevenlabs::Types::OAuth2JwtResponse }, key: 'oauth2_jwt'

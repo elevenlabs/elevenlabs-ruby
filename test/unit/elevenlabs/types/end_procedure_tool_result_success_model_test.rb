@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class EndProcedureToolResultSuccessModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'result_type' => 'end_procedure_success', 'status' => 'success', 'procedure_id' => 'test-value', 'procedure_name' => 'test-value', 'message' => 'test-value' }
+    wire = { 'result_type' => 'end_procedure_success', 'status' => 'success', 'procedure_id' => 'test-value', 'procedure_name' => 'test-value', 'completion_behavior' => 'continue', 'message' => 'test-value' }
 
     instance = ::Elevenlabs::Types::EndProcedureToolResultSuccessModel.new(wire)
 

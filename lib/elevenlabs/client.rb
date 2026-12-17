@@ -73,6 +73,10 @@ module Elevenlabs
       @dubbing ||= Dubbing::Client.new(client: @raw_client)
     end
 
+    def lipsync
+      @lipsync ||= Lipsync::Client.new(client: @raw_client)
+    end
+
     def models
       @models ||= Models::Client.new(client: @raw_client)
     end

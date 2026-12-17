@@ -54,6 +54,18 @@ module Elevenlabs
       KES = :KES
       PKR = :PKR
       GEL = :GEL
+      UYU = :UYU
+      CRC = :CRC
+      GTQ = :GTQ
+      BOB = :BOB
+      PYG = :PYG
+      MAD = :MAD
+      JOD = :JOD
+      BHD = :BHD
+      OMR = :OMR
+      ZMW = :ZMW
+      MKD = :MKD
+      NPR = :NPR
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

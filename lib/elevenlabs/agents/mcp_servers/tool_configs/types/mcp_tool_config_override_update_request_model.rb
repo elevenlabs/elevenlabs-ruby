@@ -26,6 +26,8 @@ module Elevenlabs
             field :tool_call_sound_behavior, -> { ::Elevenlabs::Types::ToolCallSoundBehavior }, optional: true, nullable: false
             # If set, overrides the server's execution_mode setting for this tool
             field :execution_mode, -> { ::Elevenlabs::Types::ToolExecutionMode }, optional: true, nullable: false
+            # If set, replaces the server's whole large_result_handling setting for this tool.
+            field :large_result_handling, -> { ::Elevenlabs::Types::LargeResultHandling }, optional: true, nullable: false
             # If set, overrides the server's response timeout for this MCP tool.
             field :response_timeout_secs, -> { Integer }, optional: true, nullable: true
             # Dynamic variable assignments for this MCP tool

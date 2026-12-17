@@ -13,7 +13,7 @@ module Elevenlabs
       field :status, -> { ::Elevenlabs::Types::DubbingLanguageResponseStatus }, optional: false, nullable: false
       # Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
       field :model_id, -> { String }, optional: true, nullable: true
-      # Voice settings applied to every speaker in this language, or null if the defaults apply.
+      # Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
       field :voice_settings, -> { ::Elevenlabs::Types::DubbingVoiceSettings }, optional: true, nullable: true
       # Signed output URLs; null until the target has produced an output (present once `completed`, and kept while `stale` — compare `output_revision` against `revision` to tell whether the output is up to date).
       field :outputs, -> { ::Elevenlabs::Types::DubbingLanguageOutputs }, optional: true, nullable: true

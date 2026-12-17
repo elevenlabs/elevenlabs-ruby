@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class EndProcedureToolConfigTest < Minitest::Test
   def test_round_trip
-    wire = { 'system_tool_type' => 'end_procedure', 'procedures' => { 'key' => { 'procedure_id' => 'test-value', 'version_id' => 'test-value' } } }
+    wire = { 'system_tool_type' => 'end_procedure', 'procedures' => { 'key' => { 'procedure_id' => 'test-value', 'version_id' => 'test-value' } }, 'completion_behavior' => 'continue' }
 
     instance = ::Elevenlabs::Types::EndProcedureToolConfig.new(wire)
 
