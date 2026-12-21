@@ -2,13 +2,14 @@
 
 module Elevenlabs
   module Types
-    module RealtimeConversationGroupSharingSummaryEveryoneRole
+    module ReceptionConversationStatus
       extend ::Elevenlabs::Internal::Types::Enum
 
-      ADMIN = :admin
-      EDITOR = :editor
-      COMMENTER = :commenter
-      VIEWER = :viewer
+      INITIATED = :initiated
+      IN_PROGRESS = :'in-progress'
+      PROCESSING = :processing
+      DONE = :done
+      FAILED = :failed
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

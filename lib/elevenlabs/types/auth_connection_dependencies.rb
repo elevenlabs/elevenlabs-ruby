@@ -7,6 +7,7 @@ module Elevenlabs
       field :tools, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AuthConnectionDependenciesToolsItem] }, optional: true, nullable: false
       field :mcp_servers, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::AuthConnectionDependenciesMcpServersItem] }, optional: true, nullable: false
       field :integration_connections, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DependentIntegrationConnectionIdentifier] }, optional: true, nullable: false
+      field :environment_variables, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::DependentEnvironmentVariableIdentifier] }, optional: true, nullable: false
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

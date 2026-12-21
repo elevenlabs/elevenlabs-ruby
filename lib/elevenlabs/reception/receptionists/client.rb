@@ -121,6 +121,10 @@ module Elevenlabs
         def transfer_rules
           @transfer_rules ||= TransferRules::Client.new(client: @client)
         end
+
+        def conversations
+          @conversations ||= Conversations::Client.new(client: @client)
+        end
       end
     end
   end

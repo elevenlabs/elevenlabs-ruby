@@ -5,7 +5,7 @@ module Elevenlabs
     module LiteralJsonSchemaPropertyType
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::Type11 }
+      member -> { ::Elevenlabs::Types::Type12 }
       member -> { ::Elevenlabs::Internal::Types::Array[String] }
 
       def self.load(str)

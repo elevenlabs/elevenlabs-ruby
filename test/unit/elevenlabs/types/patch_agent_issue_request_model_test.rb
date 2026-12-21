@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class PatchAgentIssueRequestModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'title' => 'test-value', 'qa_comment' => 'test-value', 'status' => 'open', 'assignee_user_id' => 'test-value', 'priority' => 'low' }
+    wire = { 'title' => 'test-value', 'qa_comment' => 'test-value', 'status' => 'open', 'assignee_user_id' => 'test-value', 'priority' => 'low', 'labels' => ['test-value'] }
 
     instance = ::Elevenlabs::Types::PatchAgentIssueRequestModel.new(wire)
 

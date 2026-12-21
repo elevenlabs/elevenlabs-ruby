@@ -2,8 +2,8 @@
 
 module Elevenlabs
   module Types
-    class RealtimeConversationGroupsResponseModel < ::Elevenlabs::Internal::Types::Model
-      field :conversation_groups, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::RealtimeConversationGroupResponseModel] }, optional: false, nullable: false
+    class ConversationGroupsResponseModel < ::Elevenlabs::Internal::Types::Model
+      field :conversation_groups, -> { ::Elevenlabs::Internal::Types::Array[::Elevenlabs::Types::ConversationGroupResponseModel] }, optional: false, nullable: false
       # Cursor to pass to the next request to fetch the following page.
       field :next_cursor, -> { String }, optional: true, nullable: true
       # Whether more conversation groups are available beyond this page.

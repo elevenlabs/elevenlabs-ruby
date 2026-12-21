@@ -7,6 +7,7 @@ module Elevenlabs
 
       NOT_FOUND = :not_found
       INVALID_ID = :invalid_id
+      NOT_ACTIVE = :not_active
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

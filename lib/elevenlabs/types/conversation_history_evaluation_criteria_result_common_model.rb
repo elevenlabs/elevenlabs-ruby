@@ -4,6 +4,7 @@ module Elevenlabs
   module Types
     class ConversationHistoryEvaluationCriteriaResultCommonModel < ::Elevenlabs::Internal::Types::Model
       field :criteria_id, -> { String }, optional: false, nullable: false
+      field :name, -> { String }, optional: true, nullable: true
       field :result, -> { ::Elevenlabs::Types::EvaluationSuccessResult }, optional: false, nullable: false
       field :rationale, -> { String }, optional: false, nullable: false
       field :scoring_mode, -> { ::Elevenlabs::Types::CriteriaScoringMode }, optional: true, nullable: false

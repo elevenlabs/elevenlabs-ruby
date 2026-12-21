@@ -16,7 +16,7 @@ module Elevenlabs
         # @param search [String, nil] If specified, only conversation groups whose title or description contains this string (case-insensitive) are returned.
         # @param cursor [String, nil] Used for fetching next page. Cursor is returned in the response.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
-        # @return [::Elevenlabs::Types::RealtimeConversationGroupsResponseModel]
+        # @return [::Elevenlabs::Types::ConversationGroupsResponseModel]
         # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def list_conversation_groups(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
@@ -34,7 +34,7 @@ module Elevenlabs
           response = @client.send(request)
           code = response.code.to_i
           if code.between?(200, 299)
-            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::RealtimeConversationGroupsResponseModel.load(body) }
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ConversationGroupsResponseModel.load(body) }
             result.validate! if result.respond_to?(:validate!)
             result
           else
@@ -46,13 +46,13 @@ module Elevenlabs
 
         # Create a realtime conversation group owned by the current user.
         #
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Realtime::Types::CreateRealtimeConversationGroupRequestModel}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Realtime::Types::CreateConversationGroupRequestModel}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
-        # @return [::Elevenlabs::Types::RealtimeConversationGroupResponseModel]
+        # @return [::Elevenlabs::Types::ConversationGroupResponseModel]
         # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def create_conversation_group(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
-          request_body = ::Elevenlabs::Agents::Realtime::Types::CreateRealtimeConversationGroupRequestModel.new(params)
+          request_body = ::Elevenlabs::Agents::Realtime::Types::CreateConversationGroupRequestModel.new(params)
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -64,7 +64,7 @@ module Elevenlabs
           response = @client.send(request)
           code = response.code.to_i
           if code.between?(200, 299)
-            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::RealtimeConversationGroupResponseModel.load(body) }
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ConversationGroupResponseModel.load(body) }
             result.validate! if result.respond_to?(:validate!)
             result
           else
@@ -78,7 +78,7 @@ module Elevenlabs
         #
         # @param conversation_group_id [String] The id of a realtime conversation group.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
-        # @return [::Elevenlabs::Types::RealtimeConversationGroupResponseModel]
+        # @return [::Elevenlabs::Types::ConversationGroupResponseModel]
         # @raise [ArgumentError] A required path parameter is missing or empty.
         # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def get_conversation_group(request_options: {}, **params)
@@ -93,7 +93,7 @@ module Elevenlabs
           response = @client.send(request)
           code = response.code.to_i
           if code.between?(200, 299)
-            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::RealtimeConversationGroupResponseModel.load(body) }
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ConversationGroupResponseModel.load(body) }
             result.validate! if result.respond_to?(:validate!)
             result
           else
@@ -106,15 +106,15 @@ module Elevenlabs
         # Rename or re-describe a realtime conversation group.
         #
         # @param conversation_group_id [String] The id of a realtime conversation group.
-        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Realtime::Types::UpdateRealtimeConversationGroupRequestModel}.
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Elevenlabs::Agents::Realtime::Types::UpdateConversationGroupRequestModel}.
         # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
-        # @return [::Elevenlabs::Types::RealtimeConversationGroupResponseModel]
+        # @return [::Elevenlabs::Types::ConversationGroupResponseModel]
         # @raise [ArgumentError] A required path parameter is missing or empty.
         # @raise [::Elevenlabs::Errors::ResponseError] The API answered with a non-2xx status.
         def update_conversation_group(request_options: {}, **params)
           params = ::Elevenlabs::Internal::Types::Utils.normalize_keys(params)
           raise ArgumentError, 'missing keyword: :conversation_group_id' if params[:conversation_group_id].to_s.empty?
-          request_body = ::Elevenlabs::Agents::Realtime::Types::UpdateRealtimeConversationGroupRequestModel.new(params.except(:conversation_group_id))
+          request_body = ::Elevenlabs::Agents::Realtime::Types::UpdateConversationGroupRequestModel.new(params.except(:conversation_group_id))
           request_body.validate! if request_body.respond_to?(:validate!)
           request = ::Elevenlabs::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
@@ -126,7 +126,7 @@ module Elevenlabs
           response = @client.send(request)
           code = response.code.to_i
           if code.between?(200, 299)
-            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::RealtimeConversationGroupResponseModel.load(body) }
+            result = ::Elevenlabs::Internal::Http::ResponseBody.decode(response) { |body| ::Elevenlabs::Types::ConversationGroupResponseModel.load(body) }
             result.validate! if result.respond_to?(:validate!)
             result
           else

@@ -4,7 +4,7 @@ module Elevenlabs
   module Agents
     module Realtime
       module Types
-        class CreateRealtimeConversationGroupRequestModel < ::Elevenlabs::Internal::Types::Model
+        class CreateConversationGroupRequestModel < ::Elevenlabs::Internal::Types::Model
           # Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
           field :title, -> { String }, optional: false, nullable: false
           # Optional description of the conversation group.

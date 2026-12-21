@@ -67,6 +67,8 @@ module Elevenlabs
       field :is_added_by_user, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
       # Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True.
       field :is_bookmarked, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
+      # Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+      field :add_blocked_reason, -> { ::Elevenlabs::Types::LibraryVoiceResponseAddBlockedReason }, optional: true, nullable: true
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))
