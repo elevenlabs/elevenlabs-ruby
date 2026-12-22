@@ -10,6 +10,7 @@ module Elevenlabs
       PROCESSING = :processing
       COMPLETED = :completed
       FAILED = :failed
+      REJECTED = :rejected
 
       def self.load(str)
         coerce(::JSON.parse(str, symbolize_names: true))

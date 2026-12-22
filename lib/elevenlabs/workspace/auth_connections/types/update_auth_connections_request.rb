@@ -11,6 +11,7 @@ module Elevenlabs
           member -> { ::Elevenlabs::Types::UpdateBasicAuthRequest }
           member -> { ::Elevenlabs::Types::UpdateBearerAuthRequest }
           member -> { ::Elevenlabs::Types::UpdateOAuth2JwtRequest }
+          member -> { ::Elevenlabs::Types::UpdateMtlsAuthRequest }
 
           def self.load(str)
             coerce(::JSON.parse(str, symbolize_names: true))

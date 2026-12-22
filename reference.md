@@ -1178,6 +1178,7 @@ Convert Studio Project
 **Parameters:**
 
 - `project_id` (required)
+- `regenerate_outdated`
 
 ### `elevenlabs.studio.projects.get_muted_tracks`
 
@@ -1217,6 +1218,7 @@ Convert Chapter
 
 - `project_id` (required)
 - `chapter_id` (required)
+- `regenerate_outdated`
 
 ### `elevenlabs.studio.projects.chapters.list`
 
@@ -2636,6 +2638,60 @@ Stream Conversation Turn Events
 - `turn_id` (required)
 - `last_event_id`
 
+### `elevenlabs.agents.conversations.list`
+
+`GET /v1/reception/conversations`
+
+List Conversations
+
+**Parameters:**
+
+- `agent_id`
+- `cursor`
+- `page_size`
+- `call_start_after_unix`
+- `call_start_before_unix`
+- `xi_workspace_id` (required)
+
+### `elevenlabs.agents.conversations.get`
+
+`GET /v1/reception/conversations/{conversation_id}`
+
+Get Conversation
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `xi_workspace_id` (required)
+
+### `elevenlabs.agents.conversations.get_recording`
+
+`GET /v1/reception/conversations/{conversation_id}/recording`
+
+Get Conversation Recording
+
+Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent on the first iteration and each chunk is yielded as it arrives, so playback or a file write can start before the server has finished. `read` on the Enumerator returns the whole body as one binary String. A non-2xx response raises its typed error from the first iteration or `read`, not from this call.
+
+**Parameters:**
+
+- `conversation_id` (required)
+- `xi_workspace_id` (required)
+
+### `elevenlabs.agents.conversations.list`
+
+`GET /v1/reception/customer-facing-agents/{agent_id}/conversations`
+
+List Receptionist Conversations
+
+**Parameters:**
+
+- `agent_id` (required)
+- `cursor`
+- `page_size`
+- `call_start_after_unix`
+- `call_start_before_unix`
+- `xi_workspace_id` (required)
+
 ## Agents Twilio
 
 ### `elevenlabs.agents.twilio.outbound_call`
@@ -3573,6 +3629,7 @@ Update Agent Issue
 - `status`
 - `assignee_user_id`
 - `priority`
+- `labels`
 
 ### `elevenlabs.agents.issues.delete`
 
@@ -3728,6 +3785,7 @@ Update Agent Issue (Deprecated)
 - `status`
 - `assignee_user_id`
 - `priority`
+- `labels`
 
 ### `elevenlabs.agents.triage_tickets.delete`
 
@@ -4978,6 +5036,19 @@ Rebase A Branch Onto Main
 - `conflict_resolutions`
 - `branch_tip_id`
 - `source_tip_id`
+
+### `elevenlabs.agents.branches.revert`
+
+`POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert`
+
+Revert A Branch To A Version
+
+**Parameters:**
+
+- `agent_id` (required)
+- `branch_id` (required)
+- `version_id` (required)
+- `expected_tip_version_id` (required)
 
 ## Agents Versions
 

@@ -13,10 +13,13 @@ module Elevenlabs
       field :assignee_user_id, -> { String }, optional: true, nullable: true
       # If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
       field :priority, -> { ::Elevenlabs::Types::AgentIssuePriority }, optional: true, nullable: false
+      # If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+      field :labels, -> { ::Elevenlabs::Internal::Types::Array[String] }, optional: true, nullable: true
 
       def validate!
         ::Elevenlabs::Validator.validate_string!(title, 'title', min_length: 1, max_length: 120)
         ::Elevenlabs::Validator.validate_string!(qa_comment, 'qa_comment', min_length: 1, max_length: 10_000)
+        ::Elevenlabs::Validator.validate_array!(labels, 'labels', max_items: 20)
       end
 
       def self.load(str)

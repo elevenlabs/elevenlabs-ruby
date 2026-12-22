@@ -8,7 +8,7 @@ require 'minitest/autorun'
 # from comes back out unchanged.
 class ConversationHistoryEvaluationCriteriaResultCommonModelTest < Minitest::Test
   def test_round_trip
-    wire = { 'criteria_id' => 'test-value', 'result' => 'success', 'rationale' => 'test-value', 'scoring_mode' => 'binary', 'score' => 1, 'max_score' => 1 }
+    wire = { 'criteria_id' => 'test-value', 'name' => 'test-value', 'result' => 'success', 'rationale' => 'test-value', 'scoring_mode' => 'binary', 'score' => 1, 'max_score' => 1 }
 
     instance = ::Elevenlabs::Types::ConversationHistoryEvaluationCriteriaResultCommonModel.new(wire)
 

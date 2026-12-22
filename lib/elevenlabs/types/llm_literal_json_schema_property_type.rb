@@ -5,7 +5,7 @@ module Elevenlabs
     module LlmLiteralJsonSchemaPropertyType
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::Type12 }
+      member -> { ::Elevenlabs::Types::Type13 }
       member -> { ::Elevenlabs::Internal::Types::Array[String] }
 
       def self.load(str)

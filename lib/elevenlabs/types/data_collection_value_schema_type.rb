@@ -5,7 +5,7 @@ module Elevenlabs
     module DataCollectionValueSchemaType
       extend ::Elevenlabs::Internal::Types::Union
 
-      member -> { ::Elevenlabs::Types::Type13 }
+      member -> { ::Elevenlabs::Types::Type14 }
       member -> { ::Elevenlabs::Internal::Types::Array[String] }
 
       def self.load(str)

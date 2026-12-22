@@ -11,6 +11,9 @@ module Elevenlabs
 
             # The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
             field :chapter_id, -> { String }, optional: false, nullable: false
+
+            # Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+            field :regenerate_outdated, -> { ::Elevenlabs::Internal::Types::Boolean }, optional: true, nullable: true
           end
         end
       end
