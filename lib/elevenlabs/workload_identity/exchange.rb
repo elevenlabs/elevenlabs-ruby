@@ -80,6 +80,7 @@ module Elevenlabs
         raise malformed unless token.is_a?(String) && !token.empty?
         raise malformed unless expires_in.is_a?(Numeric) && expires_in.positive? && expires_in.finite?
         raise malformed unless %w[issued_token_type token_type].all? { |k| fields[k].is_a?(String) && !fields[k].empty? }
+        raise Error.exchange_unavailable("unsupported token_type #{fields['token_type']}") unless fields['token_type'].casecmp?('Bearer')
 
         scope = fields['scope']
         scope = if scope.nil?

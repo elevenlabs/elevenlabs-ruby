@@ -158,6 +158,15 @@ module Elevenlabs
         assert_equal '', exchanger(server.url).exchange.scope
       end
 
+      def test_only_a_bearer_token_type_is_accepted
+        server = serve { |_r| token_answer(3600, 'token_type' => 'MAC') }
+        error = assert_raises(Error) { exchanger(server.url).exchange }
+        assert_equal 'ElevenLabs WIF exchange_unavailable: unsupported token_type MAC', error.message
+        server = serve { |_r| token_answer(3600, 'token_type' => 'bearer') }
+
+        assert_equal 'tok', exchanger(server.url).exchange.access_token
+      end
+
       def test_an_exchange_answer_over_1_mb_is_malformed
         server = serve { |_r| [200, {}, JSON.generate(token_answer[2]).sub('{', "{\"pad\":\"#{'x' * (1 << 20)}\",")] }
         error = assert_raises(Error) { exchanger(server.url).exchange }
