@@ -264,6 +264,27 @@ module Elevenlabs
         assert_raises(Error) { m.get }
       end
 
+      def test_callers_waiting_on_a_failed_refresh_share_its_outcome
+        set_clock(1000)
+        n = 0
+        server = serve do |_r|
+          next token_answer(600) if (n += 1) == 1
+
+          sleep(0.3)
+          [403, {}, {}]
+        end
+        m = manager(server)
+        m.get
+        set_clock(1400)
+
+        assert_equal ['tok'] * 4, Array.new(4) { Thread.new { m.get } }.map(&:value)
+        assert_equal 2, server.requests.length
+        set_clock(1595)
+
+        assert_equal 4, Array.new(4) { Thread.new { assert_raises(Error) { m.get } } }.map(&:value).length
+        assert_equal 3, server.requests.length
+      end
+
       def test_a_token_expired_on_arrival_is_exchange_unavailable
         set_clock(1000)
         server = serve do |_r|

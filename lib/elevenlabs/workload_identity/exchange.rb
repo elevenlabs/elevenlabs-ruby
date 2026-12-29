@@ -210,15 +210,22 @@ module Elevenlabs
         @token = nil
         @expires_at = 0.0
         @lifetime = 0.0
+        @generation = 0
+        @last_failure = nil
       end
 
       def get
         token = fresh_token
         return token if token
 
+        seen = @state.synchronize { @generation }
         @refresh.synchronize do
           token = fresh_token
           return token if token
+
+          # A refresh finished while this caller waited: share its failure instead of exchanging again.
+          failure = @state.synchronize { @last_failure if @generation != seen }
+          return usable_token(failure) if failure
 
           refresh
         end
@@ -249,6 +256,8 @@ module Elevenlabs
         return fallback(Error.exchange_unavailable('the issued token expired before it could be used')) if expires_at <= now
 
         @state.synchronize do
+          @generation += 1
+          @last_failure = nil
           @token = result.access_token
           @expires_at = expires_at
           @lifetime = result.expires_in
@@ -258,11 +267,21 @@ module Elevenlabs
       end
 
       def fallback(error)
+        @state.synchronize do
+          @generation += 1
+          @last_failure = error
+        end
+        token = usable_token(error)
+        @log.warn("ElevenLabs WIF token refresh failed (#{error.category}); using the current token")
+        token
+      end
+
+      # The cached token if it has more than the hard floor left, else raises `error`.
+      def usable_token(error)
         now = self.now
         token = @state.synchronize { @token if @token && @expires_at - now > HARD_FLOOR }
         raise error if token.nil?
 
-        @log.warn("ElevenLabs WIF token refresh failed (#{error.category}); using the current token")
         token
       end
 
