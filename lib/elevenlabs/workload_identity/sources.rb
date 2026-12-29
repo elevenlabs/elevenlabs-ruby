@@ -297,7 +297,7 @@ module Elevenlabs
         full = Env.get('AWS_CONTAINER_CREDENTIALS_FULL_URI')
         relative = Env.get('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI')
         if full || relative
-          target = full ? self.class.require_container_uri(full) : self.class.container_relative_url(relative)
+          target = relative ? self.class.container_relative_url(relative) : self.class.require_container_uri(full)
           authorization = self.class.container_authorization
           headers = authorization ? { 'Authorization' => authorization } : {}
           body = SourceHttp.send(:GET, target, headers, nil, metadata: true, where: describe, what: 'ECS credentials endpoint')

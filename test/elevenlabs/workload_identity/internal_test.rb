@@ -514,6 +514,14 @@ module Elevenlabs
         end
       end
 
+      def test_aws_prefers_the_relative_container_uri
+        ENV['AWS_REGION'] = 'us-east-1'
+        ENV['AWS_CONTAINER_CREDENTIALS_RELATIVE_URI'] = 'relative'
+        ENV['AWS_CONTAINER_CREDENTIALS_FULL_URI'] = 'http://127.0.0.1:9/creds'
+
+        assert_match(%r{RELATIVE_URI must be a path starting with /}, source_error(TokenSources.aws).message)
+      end
+
       def test_aws_container_token_file_comes_first
         ENV['AWS_CONTAINER_AUTHORIZATION_TOKEN'] = 'env-token'
 
