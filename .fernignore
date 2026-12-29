@@ -48,5 +48,11 @@ test/elevenlabs/speech_engine/session_test.rb
 test/elevenlabs/speech_engine/server_test.rb
 test/elevenlabs/speech_engine/resource_test.rb
 
+# Hand-written workload identity federation (require 'elevenlabs/workload_identity'). It prepends modules to the
+# generated client, RawClient and WebSocket connection, so no generated file changes.
+lib/elevenlabs/workload_identity.rb
+lib/elevenlabs/workload_identity/
+test/elevenlabs/workload_identity/
+
 # The org allowlist only permits rubygems/configure-rubygems-credentials pinned to a commit hash.
 .github/workflows/ci.yml

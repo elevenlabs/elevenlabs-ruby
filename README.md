@@ -321,6 +321,70 @@ Available environments:
 - `Elevenlabs::Environment::PRODUCTION_INDIA`
 - `Elevenlabs::Environment::PRODUCTION_SINGAPORE`
 
+## Workload identity federation
+
+Instead of storing an API key, a workload running on GitHub Actions, AWS, Google Cloud, Azure or Kubernetes can
+exchange its own identity token for a short-lived ElevenLabs access token. Set up a workload identity pool for the
+API key first, then pass the pool, the API key's resource name and a token source:
+
+```ruby
+require 'elevenlabs'
+require 'elevenlabs/workload_identity'
+
+client = Elevenlabs::Client.new(
+  workload_identity: Elevenlabs::WorkloadIdentity::Credentials.new(
+    pool: 'urn:elevenlabs-xi:workload_identity_federation:<pool id>',
+    resource: 'urn:elevenlabs-xi:api_key:<api key id>',
+    token_source: Elevenlabs::WorkloadIdentity::TokenSources.github_actions,
+  ),
+)
+```
+
+Workload identity isn't loaded by `require 'elevenlabs'`; require `elevenlabs/workload_identity` once, before
+creating clients. The client exchanges the source token on first use, caches the access token in memory (shared by
+all threads using the client) and refreshes it before it expires. It sends `Authorization: Bearer <token>`, never
+`xi-api-key`, and only to the client's `base_url`; any other host, such as a per-call `base_url`, gets no
+credential.
+
+Token sources (in `Elevenlabs::WorkloadIdentity::TokenSources`):
+
+- `file(path)` and `file(path, format: 'json', json_field: 'token')`: a token file, read on every exchange, such as a
+  Kubernetes projected service account token.
+- `env(name)`: an environment variable.
+- `github_actions`: the job's OIDC token (needs `permissions: id-token: write`).
+- `aws`: STS `GetWebIdentityToken`, signed with the workload's AWS credentials (env keys, ECS or EKS Pod Identity, or
+  EC2 instance metadata).
+- `gcp`: the attached service account's ID token from the GCE metadata server.
+- `azure(client_id: ...)`: a managed identity token from Azure VM IMDS.
+- Any object with `#call` that returns the token, such as a lambda: anything else. It gets 10 seconds per call.
+
+Built-in sources request a token for the pool unless you pass `audience:`. Multiple scopes go in one space-separated
+`scope:` string and narrow the token to some of the API key's permissions.
+
+The same settings can live in a config file:
+
+```json
+{
+  "type": "elevenlabs_workload_identity_federation",
+  "version": 1,
+  "pool": "urn:elevenlabs-xi:workload_identity_federation:<pool id>",
+  "resource": "urn:elevenlabs-xi:api_key:<api key id>",
+  "token_source": { "type": "file", "path": "/var/run/secrets/tokens/elevenlabs" }
+}
+```
+
+Load it with `Elevenlabs::WorkloadIdentity::Credentials.from_file(path)`, or set `ELEVENLABS_WIF_CONFIG` to its path
+and create the client without credentials. An `api_key:` or `ELEVENLABS_API_KEY` takes precedence over
+`ELEVENLABS_WIF_CONFIG`; passing both `api_key:` and `workload_identity:` is an error. A relative `path` is resolved
+against the config file's directory. The other `token_source` types are `env` (`name`), `github_actions`, `aws`,
+`gcp` and `azure` (each with an optional `audience`; `azure` also takes `client_id`).
+
+Failures raise `Elevenlabs::WorkloadIdentity::Error` (an `Elevenlabs::Errors::ApiError`); branch on `category`, never
+on the message: `config_invalid`, `source_token_unavailable`, `exchange_rejected`, `exchange_unavailable` or
+`token_rejected`. Pass a `logger:` (such as a `Logger`) to the client to see which credentials it uses and when it
+exchanges. The SDK's own requests for workload identity never follow redirects; the metadata servers are always
+reached without a proxy.
+
 ## Exception Handling
 
 When the API returns a non-success status code (4xx or 5xx), the SDK raises a subclass of
