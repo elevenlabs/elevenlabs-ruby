@@ -4,6 +4,7 @@ require 'ipaddr'
 require 'json'
 require 'net/http'
 require 'openssl'
+require 'timeout'
 require 'uri'
 
 module Elevenlabs
@@ -183,16 +184,19 @@ module Elevenlabs
         status = nil
         retry_after = nil
         begin
-          http.start do |conn|
-            conn.request(req) do |res|
-              status = res.code.to_i
-              retry_after = res['Retry-After']
-              res.read_body do |chunk|
-                raise ::Net::ReadTimeout if monotonic > deadline
+          # Net::HTTP's per-read timeouts restart on every byte; this bounds the whole request.
+          ::Timeout.timeout(timeout) do
+            http.start do |conn|
+              conn.request(req) do |res|
+                status = res.code.to_i
+                retry_after = res['Retry-After']
+                res.read_body do |chunk|
+                  raise ::Net::ReadTimeout if monotonic > deadline
 
-                room = max_bytes - received.bytesize
-                received << chunk.byteslice(0, [room, 0].max)
-                raise Stop if chunk.bytesize > room
+                  room = max_bytes - received.bytesize
+                  received << chunk.byteslice(0, [room, 0].max)
+                  raise Stop if chunk.bytesize > room
+                end
               end
             end
           end

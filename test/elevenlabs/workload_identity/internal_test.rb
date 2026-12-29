@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'socket'
 require_relative 'wif_test_case'
 require_relative 'fake_api'
 
@@ -171,6 +172,35 @@ module Elevenlabs
         server = serve { |_r| [200, {}, JSON.generate(token_answer[2]).sub('{', "{\"pad\":\"#{'x' * (1 << 20)}\",")] }
         error = assert_raises(Error) { exchanger(server.url).exchange }
         assert_equal 'ElevenLabs WIF exchange_unavailable: malformed 200 response', error.message
+      end
+
+      def test_one_deadline_covers_slowly_trickled_headers
+        server = TCPServer.new('127.0.0.1', 0)
+        stop = false
+        thread = Thread.new do
+          client = server.accept
+          client.readpartial(4096)
+          "HTTP/1.1 200 OK\r\nX-Slow: #{'a' * 100}".each_char do |c|
+            break if stop
+
+            client.write(c)
+            sleep 0.05
+          end
+        rescue StandardError
+          nil
+        ensure
+          client&.close
+        end
+        started = Http.monotonic
+        error = assert_raises(HttpFailure) do
+          Http.request('GET', "http://127.0.0.1:#{server.addr[1]}/", timeout: 0.5, max_bytes: 1024)
+        end
+        assert_equal 'timed out', error.message
+        assert_operator Http.monotonic - started, :<, 1.5
+      ensure
+        stop = true
+        thread&.join(2)
+        server&.close
       end
 
       def test_the_exchange_does_not_follow_redirects
