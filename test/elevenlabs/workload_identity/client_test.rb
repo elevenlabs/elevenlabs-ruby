@@ -236,6 +236,17 @@ module Elevenlabs
         other&.stop
       end
 
+      def test_the_token_exchange_does_not_count_against_the_connect_timeout
+        @api.exchange_answer = ->(n, _r) do
+          sleep(0.5)
+          [200, {}, { 'access_token' => "tok-#{n}", 'issued_token_type' => 'urn:ietf:params:oauth:token-type:access_token',
+                      'token_type' => 'Bearer', 'expires_in' => 3600 }]
+        end
+        wif_client.speech_to_text.realtime(model_id: 'm', connect_timeout: 0.3).close
+
+        assert_equal 'Bearer tok-1', @api.api_requests.last.header('authorization')
+      end
+
       def test_a_failed_handshake_exchange_raises_the_wif_error
         @api.exchange_answer = ->(_n, _r) { [403, {}, {}] }
         error = assert_raises(Error) { wif_client.speech_to_text.realtime(model_id: 'm') }

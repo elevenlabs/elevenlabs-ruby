@@ -141,7 +141,19 @@ module Elevenlabs
     module ConnectionHook
       private
 
+      # Builds the headers, and so fetches the token, before the connect deadline starts.
+      def establish
+        @wif_prefetched = handshake_headers
+        super
+      ensure
+        @wif_prefetched = nil
+      end
+
       def handshake_headers
+        prefetched = @wif_prefetched
+        @wif_prefetched = nil
+        return prefetched if prefetched
+
         previous = Thread.current[Hooks::HANDSHAKE]
         Thread.current[Hooks::HANDSHAKE] = nil
         headers = super
