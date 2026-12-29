@@ -58,7 +58,7 @@ module Elevenlabs
         source = @credentials.token_source
         return SourceHttp.check_jws(source.describe, source.fetch) if source.is_a?(BuiltInSource)
 
-        SourceHttp.check_jws('callback source', call_back(source))
+        SourceHttp.check_jws('callback source', @credentials.callback_runner.call(self.class.callback_timeout))
       end
 
       def self.with_jitter(seconds)
@@ -155,24 +155,44 @@ module Elevenlabs
 
         raise Error.exchange_unavailable("HTTP #{status}")
       end
+    end
 
-      # Runs a callback source with a deadline; a late callback is left to finish on its own thread.
-      def call_back(source)
-        result = nil
-        failure = nil
-        worker = Thread.new do
-          result = source.call
-        rescue Exception => e # rubocop:disable Lint/RescueException
-          failure = e
+    # @api private
+    # Runs a callback source with a deadline, at most one call at a time: a call that outlives its
+    # deadline keeps running, and later attempts wait on it instead of starting another.
+    class CallbackRunner
+      def initialize(callback)
+        @callback = callback
+        @lock = Mutex.new
+        @worker = nil
+      end
+
+      def call(timeout)
+        worker = @lock.synchronize do
+          @worker = start unless @worker&.alive?
+          @worker
         end
-        worker.report_on_exception = false
-        timeout = self.class.callback_timeout
         raise Error.source_unavailable("callback source did not answer within #{format('%g', timeout)} s") unless worker.join(timeout)
-        raise failure if failure.is_a?(Error)
-        raise Error.source_unavailable('callback source returned an error') if failure
-        raise Error.source_unavailable("callback source returned #{result.class}") unless result.is_a?(String)
 
-        result
+        @lock.synchronize { @worker = nil if @worker.equal?(worker) }
+        kind, value = worker.value
+        raise value if kind == :error && value.is_a?(Error)
+        raise Error.source_unavailable('callback source returned an error') if kind == :error
+        raise Error.source_unavailable("callback source returned #{value.class}") unless value.is_a?(String)
+
+        value
+      end
+
+      private
+
+      def start
+        thread = Thread.new do
+          [:ok, @callback.call]
+        rescue Exception => e # rubocop:disable Lint/RescueException
+          [:error, e]
+        end
+        thread.report_on_exception = false
+        thread
       end
     end
 

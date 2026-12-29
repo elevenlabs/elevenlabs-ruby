@@ -33,7 +33,11 @@ module Elevenlabs
         @scope = scope.nil? || scope.empty? ? nil : scope
         @token_source = token_source.is_a?(BuiltInSource) ? token_source.with_default_audience(pool) : token_source
         @origin = origin
+        @callback_runner = CallbackRunner.new(token_source) unless token_source.is_a?(BuiltInSource)
       end
+
+      # @api private
+      attr_reader :callback_runner
 
       def to_s = "WorkloadIdentityCredentials{pool=#{@pool} resource=#{@resource}}"
       alias inspect to_s

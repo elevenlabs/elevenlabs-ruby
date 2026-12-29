@@ -200,6 +200,27 @@ module Elevenlabs
         assert_equal 'ElevenLabs WIF source_token_unavailable: callback source did not answer within 0.05 s', error.message
       end
 
+      def test_a_hung_callback_is_not_called_again_until_it_returns
+        Exchanger.callback_timeout = 0.05
+        release = Queue.new
+        calls = 0
+        callback = -> do
+          calls += 1
+          release.pop
+          JWT
+        end
+        credentials = credentials(callback)
+
+        2.times { assert_raises(Error) { Exchanger.new('https://unused.test', credentials).exchange } }
+        assert_equal 1, calls
+        release << :go
+        sleep(0.05)
+        release << :go
+
+        assert_equal JWT, Exchanger.new('https://unused.test', credentials).fetch_source_token
+        assert_equal 2, calls
+      end
+
       def test_a_non_jws_source_token_is_refused
         assert_match(/callback source did not return a single JWS/, source_error(-> { 'a.b' }).message)
         assert_match(/callback source returned a token over 16 KB/, source_error(-> { "#{'a' * 16_384}.b.c" }).message)
