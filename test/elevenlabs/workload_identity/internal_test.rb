@@ -451,6 +451,10 @@ module Elevenlabs
           assert_match(/FULL_URI must be https, loopback, or an ECS or EKS container address/, source_error(TokenSources.aws).message)
         end
         ENV.delete('AWS_CONTAINER_CREDENTIALS_FULL_URI')
+
+        %w[http://169.254.170.2/v1/creds http://169.254.170.23/v1/credentials http://[fd00:ec2::23]/v1/credentials].each do |uri|
+          assert_equal uri, AwsSource.require_container_uri(uri)
+        end
         ['creds', '@evil.test/x', ':80/x', '/x'].each do |relative|
           ENV['AWS_CONTAINER_CREDENTIALS_RELATIVE_URI'] = relative
           next assert_equal('http://169.254.170.2/x', AwsSource.container_relative_url(relative)) if relative == '/x'
